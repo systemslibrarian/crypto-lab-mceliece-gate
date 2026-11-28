@@ -391,7 +391,7 @@ function renderPanel2(): string {
   <section class="panel" id="panel-2" aria-labelledby="p2-title">
     <h2 class="panel-title" id="p2-title">2. The Key Size Problem (Real Parameters)</h2>
 
-    <p>The smallest Classic McEliece parameter set — <strong>mceliece348864</strong> (NIST Level 1) — has a <strong>261,120-byte</strong> public key — ${formatBytes(mcelieceBytes)} for one public key.</p>
+    <p>The smallest submitted Classic McEliece parameter set — <strong>mceliece348864</strong> (submitted NIST Level 1; <strong>not included in the June 2026 ISO amendment</strong>) — has a <strong>261,120-byte</strong> public key — ${formatBytes(mcelieceBytes)} for one public key.</p>
 
     <h3 class="panel-subtitle">How Big Is ${formatBytes(mcelieceBytes)}?</h3>
     <div class="size-grid" role="list" aria-label="Public key size comparisons">
@@ -407,7 +407,7 @@ function renderPanel2(): string {
     <p class="panel-note">Every scheme except McEliece is under 1% of the largest bar, so those bars are drawn at a 2% minimum width to stay visible. The percentage beside each label is the real one — read those, not the bar lengths, when comparing the small schemes with one another. HQC-128 (called HQC-1 in the <a href="https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf" target="_blank" rel="noopener noreferrer">12 October 2026 HQC specification, Table 9</a>) has a 2,241-byte public key.</p>
 
     <h3 class="panel-subtitle">Public Key Hex Dump</h3>
-    <p>A live hex dump of the first 8 KB of a generated mceliece348864 public key — simulated bytes at the exact size the Classic McEliece specification defines. (Specified, not standardized: NIST did not standardize Classic McEliece — see the 2025 entry in Panel&nbsp;5.) Scroll to feel the scale.</p>
+    <p>A live hex dump of the first 8 KB of a generated mceliece348864 public key — simulated bytes at the exact size the Classic McEliece submission defines. This exact parameter set was <strong>not included in the June 2026 ISO amendment</strong>, and NIST did not standardize Classic McEliece — see the 2025 and 2026 entries in Panel&nbsp;5. Scroll to feel the scale.</p>
     <label for="pk-hex" class="sr-only">Public key hex dump (first 8192 bytes)</label>
     <textarea id="pk-hex" class="hex-dump" readonly aria-label="Public key hex dump, first 8192 bytes">Generating…</textarea>
 
@@ -570,8 +570,8 @@ function renderPanel5(): string {
   const events = [
     { year: "1978", text: "Robert McEliece proposes a code-based public-key cryptosystem using binary Goppa codes. First practical code-based encryption." },
     { year: "1986", text: "Harald Niederreiter publishes the dual formulation via syndrome decoding, establishing the twin pillars of code-based crypto." },
-    { year: "1992", text: "Sidelnikov-Shestakov attack breaks generalized Reed-Solomon McEliece but Goppa codes remain secure — structural choice validated." },
-    { year: "2008", text: "Bernstein, Lange, Peters improve information-set decoding. Best attacks remain exponential. Parameters adjusted, scheme unbroken." },
+    { year: "1992", text: "Sidelnikov-Shestakov attack breaks generalized Reed-Solomon McEliece variants; binary Goppa parameters resist that specific method. This does not validate the whole structural assumption." },
+    { year: "2008", text: "Bernstein, Lange, Peters improve information-set decoding. At the time, the best published generic attacks remained exponential and parameters were adjusted." },
     { year: "2017", text: "The later Classic McEliece KEM is submitted to NIST's PQC process. It advances through all four rounds." },
     { year: "2022", text: "NIST selects CRYSTALS-Kyber for standardization; it later becomes ML-KEM in FIPS 203 (2024). Classic McEliece continues as a Round 4 candidate." },
     { year: "2025", text: "NIST IR 8545 selects HQC for standardization, not Classic McEliece. The report describes ISO work then in progress." },
@@ -595,8 +595,8 @@ function renderPanel5(): string {
       ${timeline}
     </ul>
 
-    <h3 class="panel-subtitle">No Quantum Shortcut</h3>
-    <p>No known quantum speedup is better than square-root search acceleration (Grover-like). Unlike lattice problems, where sub-exponential quantum attacks remain an active area of research, syndrome decoding on random linear codes has no known path to polynomial quantum speedup.</p>
+    <h3 class="panel-subtitle">Known Quantum Attacks</h3>
+    <p>For <strong>generic information-set decoding (ISD)</strong>, known quantum improvements provide Grover-like or quantum-walk speedups rather than a known polynomial-time decoder. That is a statement about known generic attacks, not a theorem excluding arbitrary quantum structural attacks. Whether quantum computers materially accelerate the sparse-linear-algebra stage in the newer structural work remains an open question.</p>
 
     <h3 class="panel-subtitle">The Conservative Choice</h3>
     <p>Lattice cryptanalysis is younger and still in motion, but it is worth being exact about what has actually moved. The subfield and "overstretched" NTRU attacks (Albrecht&ndash;Bai&ndash;Ducas, CRYPTO 2016; Kirchner&ndash;Fouque, EUROCRYPT 2017) break NTRU instances whose modulus is very large relative to the dimension &mdash; the regime used by some FHE and graded-encoding constructions. They do <strong>not</strong> apply to ML-KEM's Module-LWE parameters, and citing them as progress against Kyber would be a category error.</p>
