@@ -438,6 +438,17 @@ describe("UI integration (jsdom)", () => {
     // The README dropped the unsourced government/defense usage claim on
     // 15 November 2026; the page must not keep repeating it.
     expect(page).not.toContain("government and defense research contexts");
+    // Review Findings 001/002/013/014/018/019: preserve standards and
+    // evidence boundaries in the rendered student lesson.
+    expect(page).toContain("not included in the June 2026 ISO amendment");
+    expect(page).toContain("binary Goppa parameters resist that specific method");
+    expect(page).not.toContain("structural choice validated");
+    expect(page).not.toContain("scheme unbroken");
+    expect(page).toContain("Known Quantum Attacks");
+    expect(page).toContain("generic information-set decoding (ISD)");
+    expect(page).toContain("not a theorem excluding arbitrary quantum structural attacks");
+    expect(page).toContain("sparse-linear-algebra stage");
+    expect(page).not.toContain("No Quantum Shortcut");
   });
 
   it("escapes HTML metacharacters in rendered output", async () => {
