@@ -39,6 +39,21 @@ See **[LIMITATIONS.md](LIMITATIONS.md)** for a precise breakdown of what is cryp
 - **Teaching model — this demo is not production McEliece:** the interactive code runs a genuine binary Goppa code with real Patterson decoding, but at toy GF(2⁴) parameters (n=16, k=8, t=2) so it is breakable by hand. It is not constant-time, does not implement the full submitted KEM API (implicit rejection / KDF), and the production-scale key bytes shown in Panel 2 are simulated at the exact specified size. See [LIMITATIONS.md](LIMITATIONS.md).
 - **Memory exposure of the private key:** 261 KB is the size of the mceliece348864 *public* key; its private key is 6,492 bytes ([Classic McEliece guide for implementors, 23 October 2022, Table 1](https://classic.mceliece.org/mceliece-impl-20221023.pdf)). The private key is small but long-lived; insecure memory handling (logging, serialization to localStorage, XHR transmission) exposes the trapdoor on any system that touches it.
 
+### Teaching format and implementation scope
+
+Panel 1 shows a 1978-style scrambled generator matrix. Panel 3 uses the toy
+unscrambled generator and sends a noisy codeword. The submitted Classic
+McEliece specification uses a systematic parity-check public-key block and
+syndrome-based encapsulation, with specified key derivation and implicit
+rejection ([§§4.2 and 5](https://classic.mceliece.org/mceliece-spec-20221023.pdf)).
+
+The browser's Patterson decoder is variable-time. Published engineering
+studies examine other decoder designs ([Fallnich et al., 2024](https://doi.org/10.46586/tches.v2024.i2.403-425)).
+[Alexei, Choudary and Drăgoi](https://opencryptology.org/2025/2043) report power
+leakage in specific unprotected Berlekamp–Massey implementations. Timing behavior
+and physical leakage each require evaluation on the implementation and platform
+being deployed.
+
 ## Real-World Usage
 
 - **NIST Round 4 outcome ([NIST IR 8545, March 2025](https://csrc.nist.gov/pubs/ir/8545/final)):** NIST selected HQC for standardization and cited public-key size and limited adoption interest in its decision on Classic McEliece. At the time, ISO work was ongoing. The [Classic McEliece project’s ISO history](https://classic.mceliece.org/iso.html) records publication of the ISO/IEC standard in June 2026.

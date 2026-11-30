@@ -305,13 +305,13 @@ function renderPanel1(code: ToyGoppaCode, sc: ScrambledGenerator): string {
 
     <p><strong>Error-correcting codes</strong> encode data so that even if errors are introduced, the original message can be recovered. Binary Goppa codes are a family of algebraic codes defined over GF(2<sup>m</sup>) by an irreducible Goppa polynomial g(z). Their algebraic structure is the <em>trapdoor</em>: the holder of (L, g) can correct up to <code>t</code> errors in polynomial time; everyone else sees a seemingly random linear code.</p>
 
-    <h3 class="panel-subtitle">The McEliece Construction</h3>
-    <p>The public key is formed as <code>G<sub>pub</sub> = S &middot; G<sub>goppa</sub> &middot; P</code>. The scramble matrix <strong>S</strong> and permutation matrix <strong>P</strong> conceal obvious structure in this view. Generic syndrome decoding is hard for random codes, but Classic McEliece also needs its masked Goppa keys to withstand <em>structural</em> attacks. A 2026 preprint builds on a public-key distinguisher and estimates key recovery below earlier information-set-decoding costs for its candidate parameters.</p>
+    <h3 class="panel-subtitle">The 1978-style teaching construction</h3>
+    <p>This panel forms a teaching public key as <code>G<sub>pub</sub> = S &middot; G<sub>goppa</sub> &middot; P</code>. The scramble matrix <strong>S</strong> and permutation matrix <strong>P</strong> conceal obvious structure in this view. Generic syndrome decoding is hard for random codes, but Classic McEliece also needs its masked Goppa keys to withstand <em>structural</em> attacks. A 2026 preprint builds on a public-key distinguisher and estimates key recovery below earlier information-set-decoding costs for its candidate parameters.</p>
 
     <div class="callout" role="note"><strong>Research status (October 6, 2026; version 0.5):</strong> <a href="https://eprint.iacr.org/2026/1984" target="_blank" rel="noopener noreferrer">Weis, ePrint 2026/1984</a> estimates each sparse linear-algebra run at 2<sup>89</sup>–2<sup>98</sup> bit operations without memory charges, 2<sup>107</sup>–2<sup>117</sup> with square-root charges for addressed memory, or 2<sup>117</sup>–2<sup>128</sup> with whole-memory accounting from the Classic McEliece security guide, across five candidate parameter sets. These are <strong>per-run costs</strong>: one recovery method needs 100–1,400 runs; the GIJS-based method needs one run. Production-scale estimates rest on four heuristic assumptions tested on small keys; completed recovery is on a toy-sized instance, not a production key. This is a preprint, not a practical break or a new standardization decision.</div>
 
     <h3 class="panel-subtitle">This Page's Live Toy Code — GF(2<sup>4</sup>), n=${code.n}, k=${code.k}, t=${code.t}</h3>
-    <p class="panel-note">Everything below is computed in your browser by the same code that powers Panel&nbsp;3. Real Classic McEliece uses GF(2<sup>12</sup>)/GF(2<sup>13</sup>) with thousands of columns; the structure is identical.</p>
+    <p class="panel-note">Everything below is computed in your browser by the same code that powers Panel&nbsp;3. The submitted Classic McEliece shares the binary Goppa idea and uses much larger parameters. Its public key encodes the non-identity block T of a systematic parity-check matrix. The <a href="https://classic.mceliece.org/mceliece-spec-20221023.pdf">submission specification, §§4.2 and 5</a>, defines the exact key and KEM formats.</p>
 
     <div class="param-grid">
       <div class="param-item"><span class="param-key">Field</span><span class="param-val">GF(2<sup>4</sup>) = GF(16), prim. poly z<sup>4</sup>+z+1</span></div>
@@ -334,7 +334,7 @@ function renderPanel1(code: ToyGoppaCode, sc: ScrambledGenerator): string {
         <pre aria-hidden="true">${renderBinMatrix(code.generator)}</pre>
       </div>
     </div>
-    <p class="panel-note">H is shown as hex nibbles (each GF(16) element is 4 bits). Each generator row is a codeword: <code>H&middot;G<sup>T</sup> = 0</code>. The public key in real McEliece is a scrambled version of <strong>G</strong>; the private key is <strong>(L, g)</strong>.</p>
+    <p class="panel-note">H is shown as hex nibbles (each GF(16) element is 4 bits). Each generator row is a codeword: <code>H&middot;G<sup>T</sup> = 0</code>. The historical-style view below scrambles <strong>G</strong>. In this model <strong>(L, g)</strong> provides the decoding trapdoor.</p>
 
     ${renderScrambleView(code, sc)}
   </section>`;
@@ -423,6 +423,9 @@ function renderPanel3(code: ToyGoppaCode): string {
     <h2 class="panel-title" id="p3-title">3. Encapsulation &amp; Decapsulation (Live Toy KEM)</h2>
 
     <p>This runs the <strong>real Goppa code from Panel&nbsp;1</strong> as a key-encapsulation mechanism. Alice picks a random message <code>m</code> and a weight-${code.t} error <code>e</code>, sends <code>C = m·G ⊕ e</code>, and the shared secret is <code>SHA-256(m ‖ e)</code>. Bob's trapdoor (L, g) lets him Patterson-decode <code>C</code> and recover the same secret in a handful of field operations. An attacker without it has to search — which at these toy parameters step&nbsp;3 below does successfully, in 137 patterns. The security claim is about cost, not impossibility: at real parameters that same search is out of reach.</p>
+
+    <p class="panel-note" id="toy-kem-boundary"><strong>Teaching KEM boundary:</strong> this panel uses the unscrambled generator and a noisy codeword. The submitted Classic McEliece KEM transmits a syndrome and uses specified key derivation and implicit rejection. The larger parameter sizes in Panel&nbsp;2 do not change this panel's algorithms.</p>
+    <p class="panel-note" id="implementation-boundary"><strong>Implementation security:</strong> this browser's Patterson trace is intentionally visible and variable-time. Production decoders can use other designs, including hardware designs that trade latency, area and implementation behavior. Separate evaluation is needed for timing and for physical leakage such as power. <a href="https://opencryptology.org/2025/2043">Alexei, Choudary and Drăgoi</a> describe leakage in specific unprotected Berlekamp–Massey implementations. That evidence applies to those implementations. See <a href="https://doi.org/10.46586/tches.v2024.i2.403-425">Fallnich et al. for decoder engineering</a>.</p>
 
     <div id="aria-live-status" class="aria-status" role="status" aria-live="polite"></div>
     <div id="error-status" class="error-status" role="alert" aria-live="assertive"></div>
