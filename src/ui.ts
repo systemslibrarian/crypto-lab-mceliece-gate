@@ -924,15 +924,16 @@ function initPanel3(code: ToyGoppaCode): void {
       // `trace.success` is the code's OWN check that the corrected vector has a
       // zero syndrome, i.e. that it landed on a codeword. Over a complete census
       // of all 65,536 received vectors it is false for all 30,464 vectors more
-      // than t away from a codeword — exactly the state the "Exceed correction
-      // radius" button exists to create. Those three labels below used to be
+      // than t away from a codeword — one possible outcome after pressing "Exceed correction
+      // radius." The other outcome is decoding to a different codeword. Those three labels below used to be
       // printed unconditionally, so in every one of those states the page called
       // a non-codeword a "Corrected codeword", called bits that were never sent a
       // "Recovered message", and called σ's roots "located error positions".
       const decoded = trace.success;
+      const originalCodeword = decoded && trace.corrected.every((bit, i) => bit === enc!.codeword[i]);
       const weight = currentWeight();
       show("out-decap", `
-        <p class="pchain-intro">Patterson turns the errors into the <em>roots of a polynomial</em>. Each step below moves closer to a polynomial whose roots are the error positions — ${decoded ? "which is exactly what happened here" : "which only works while the error weight stays within t; here it did not"} — open “why this step” to see what each transform buys you.</p>
+        <p class="pchain-intro">Patterson turns the errors into the <em>roots of a polynomial</em>. Each step below moves closer to a polynomial whose roots are the error positions — ${originalCodeword ? "which is what happened here" : "but past the correction radius these roots need not locate the errors Alice actually sent"} — open “why this step” to see what each transform buys you.</p>
         ${renderPattersonStep(
           "Syndrome S(z) = Σ 1/(z−α<sub>i</sub>):",
           polyStr(trace.syndrome),
@@ -955,19 +956,19 @@ function initPanel3(code: ToyGoppaCode): void {
           "Error locator σ(z) = α² + z·β²:",
           polyStr(trace.sigma),
           "the polynomial whose roots ARE the error positions",
-          decoded
+          originalCodeword
             ? "This is the payoff. σ(z) is assembled from the split so that σ(α<sub>i</sub>) = 0 exactly at the support elements α<sub>i</sub> where an error occurred. Evaluate it across the support set (table below) and every zero points at a flipped bit — errors located, no searching required."
-            : "That correspondence — σ(α<sub>i</sub>) = 0 exactly where an error occurred — holds only when the error weight is at most t. Past that radius the split still produces a σ(z), and it still has roots, but they are not the error positions: the corrected vector below has a non-zero syndrome, which is the code detecting that this σ is meaningless."
+            : "That correspondence — σ(α<sub>i</sub>) = 0 exactly where an error occurred — holds only when the error weight is at most t. Past that radius the roots are only candidates. If subtracting them gives a zero syndrome, the result is a codeword, but it may be a different codeword from the one Alice sent."
         )}
-        <p><strong>${decoded ? "Located error positions (roots of σ)" : "Roots of σ — no valid error pattern to locate"}:</strong> [${trace.errorPositions.join(", ")}]</p>
-        ${trace.errorPositions.length ? renderSigmaTable(code, trace.sigma, decoded) : ""}
+        <p><strong>${originalCodeword ? "Located error positions (roots of σ)" : "Roots of σ — candidate correction positions"}:</strong> [${trace.errorPositions.join(", ")}]</p>
+        ${trace.errorPositions.length ? renderSigmaTable(code, trace.sigma, originalCodeword) : ""}
         ${decoded
-          ? `<p><strong>Corrected codeword:</strong></p>
+          ? `<p><strong>${originalCodeword ? "Corrected codeword" : "Candidate codeword"}:</strong></p>
         ${renderBitVector(trace.corrected, correctedSet)}
-        <p><strong>Recovered message:</strong></p>
+        <p><strong>${originalCodeword ? "Recovered message" : "Message decoded from the different codeword"}:</strong></p>
         ${renderBitVector(trace.message)}
         <p><strong>Bob's shared secret K<sub>B</sub>:</strong> <span class="result-mono">${secretHex(sharedSecret)}</span></p>`
-          : `<p class="inline-warn" id="decode-failed-note" role="note">⚠ Patterson did <strong>not</strong> decode: the vector below still has a non-zero syndrome, so it is not a codeword. With error weight ${weight} against a correction radius of t = ${code.t} there is no weight-≤${code.t} pattern consistent with the syndrome, and σ(z)'s roots point at positions that were never flipped.</p>
+          : `<p class="inline-warn" id="decode-failed-note" role="note">⚠ Patterson did <strong>not</strong> decode: the vector below still has a non-zero syndrome, so it is not a codeword. With error weight ${weight} against a correction radius of t = ${code.t} there is no weight-≤${code.t} pattern consistent with the syndrome, and the roots of σ(z) do not identify the full set of flipped positions.</p>
         <p><strong>Vector after subtracting σ's roots — <em>not</em> a codeword:</strong></p>
         ${renderBitVector(trace.corrected, correctedSet)}
         <p><strong>Bits read from the information columns — <em>not</em> the message Alice sent:</strong></p>
@@ -977,7 +978,9 @@ function initPanel3(code: ToyGoppaCode): void {
           match
             ? "✓ K_A == K_B"
             : decoded
-              ? "✗ Decoded to a different codeword — secrets differ"
+              ? originalCodeword
+                ? "✗ Original codeword recovered, but the error pattern changed — secrets differ"
+                : "✗ Decoded to a different codeword — secrets differ"
               : `✗ Beyond the correction radius — error weight ${weight} > t = ${code.t}`
         }<span class="sr-only"> — shared secrets ${match ? "match" : "do not match"}</span></span></p>
       `);
@@ -990,7 +993,9 @@ function initPanel3(code: ToyGoppaCode): void {
         btnEncrypt.disabled = true;
         setStatus(
           decoded
-            ? `Patterson decoded, but to a different codeword — the shared secrets differ (error weight ${weight}).`
+            ? originalCodeword
+              ? "Patterson recovered the original codeword. The error pattern changed, so the shared secrets differ."
+              : `Patterson decoded, but to a different codeword — the shared secrets differ (error weight ${weight}).`
             : `Patterson did not decode: error weight ${weight} exceeds the correction radius t = ${code.t}.`
         );
       }
@@ -1005,7 +1010,7 @@ function initPanel3(code: ToyGoppaCode): void {
       const reason = err instanceof Error ? err.message : String(err);
       show("out-decap", `
         <p><strong>Result:</strong> <span class="match-badge fail">✗ Decapsulation raised an error</span></p>
-        <p>The decoder threw rather than returning a result: <code>${esc(reason)}</code>. This is not the over-radius lesson — that path returns a failed decode, not an exception.</p>
+        <p>The decoder threw rather than returning a result: <code>${esc(reason)}</code>. This is not the over-radius lesson — that path returns a result that can be unsuccessful or point to another codeword.</p>
       `);
       btnAttack.disabled = false;
       btnEncrypt.disabled = true;

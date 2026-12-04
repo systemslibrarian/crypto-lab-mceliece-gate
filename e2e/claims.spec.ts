@@ -158,3 +158,42 @@ test('the message round trip compares exact Unicode text before reporting succes
   await expect(status).toHaveText('Text comparison failed.');
   expect(await recovered.textContent()).toBe('x\uFFFDy');
 });
+
+test('recovering the original codeword can still give a different secret', async ({ page }) => {
+  await page.goto('.');
+  await page.locator('#btn-encap').click();
+  const errors = page.locator('#out-encap .bit-btn[aria-pressed="true"]');
+  await expect(errors).toHaveCount(2);
+  while (await errors.count()) await errors.first().click();
+  await expect(page.locator('#ct-weight')).toHaveText('0');
+  await page.locator('#btn-decap').click();
+  await expect(page.locator('#out-decap')).toContainText('Original codeword recovered, but the error pattern changed');
+  await expect(page.locator('#out-decap')).toContainText('Recovered message');
+  await expect(page.locator('#out-decap')).not.toContainText('different codeword');
+  await expect(page.locator('#btn-encrypt')).toBeDisabled();
+});
+
+test('a different valid toy codeword is labelled as a candidate', async ({ page }) => {
+  await page.addInitScript(() => {
+    const random = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = (array) => {
+      if (array instanceof Uint8Array && array.length === 1) {
+        array[0] = 1;
+        return array;
+      }
+      return random(array);
+    };
+  });
+  await page.goto('.');
+  await page.locator('#btn-encap').click();
+  const bits = page.locator('#out-encap .bit-btn.one');
+  await expect(bits.first()).toBeVisible();
+  while (await bits.count()) await bits.first().click();
+  await expect(page.locator('#ct-weight')).not.toHaveText('0');
+  await page.locator('#btn-decap').click();
+  const result = page.locator('#out-decap');
+  await expect(result).toContainText('Decoded to a different codeword');
+  await expect(result).toContainText('Message decoded from the different codeword');
+  await expect(result).not.toContainText('Recovered message');
+  await expect(page.locator('#btn-encrypt')).toBeDisabled();
+});
