@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test('key-size prose is derived from named fixed examples', async ({ page }) => {
@@ -6,7 +7,19 @@ test('key-size prose is derived from named fixed examples', async ({ page }) => 
   await expect(panel).toContainText('~221');
   await expect(panel).toContainText('~888');
   await expect(panel).toContainText('2.6 times');
-  await expect(panel).toContainText('fixed 100 KB profile-photo example');
+  await expect(panel).toContainText('fixed 100 kB profile-photo example');
+  await expect(panel.getByRole('heading', { name: 'How Big Is 255 KiB?' })).toBeVisible();
+  await expect(panel).toContainText('8,192 simulated bytes (8 KiB) out of 261,120 (255 KiB)');
+  const preview = panel.getByRole('textbox', { name: 'Simulated public-key preview, 8192 bytes' });
+  await expect(preview).not.toHaveValue('Generating…');
+  const byteGroups = (await preview.inputValue()).trim().split(/\s+/);
+  expect(byteGroups.every(word => /^[0-9a-f]{2}$/i.test(word))).toBe(true);
+  expect(byteGroups).toHaveLength(8192);
+  await expect(page.getByRole('status').filter({ hasText: 'Simulated preview ready.' })).toBeAttached();
+  const scan = await new AxeBuilder({ page }).include('#panel-2')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+
   await expect(panel).not.toContainText('average webpage');
 });
 

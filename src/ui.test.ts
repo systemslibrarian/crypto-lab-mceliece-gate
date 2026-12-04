@@ -212,7 +212,7 @@ describe("UI integration (jsdom)", () => {
     expect(panel).toContain("~221");
     expect(panel).toContain("~888");
     expect(panel).toContain("2.6 times");
-    expect(panel).toContain("fixed 100 KB profile-photo example");
+    expect(panel).toContain("fixed 100 kB profile-photo example");
     expect(panel).not.toContain("average webpage");
   });
 

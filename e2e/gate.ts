@@ -250,7 +250,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // nothing. Panel 2's key generation is awaited inside it, so the status line
   // reaching its final text is the signal that mount finished.
   await expect(page.locator('#aria-live-status')).toHaveText(
-    'Public key generated: 261,120 bytes.'
+    'Simulated preview ready. Showing 8,192 of 261,120 bytes.'
   );
   await expect(page.locator('#pk-hex')).not.toHaveValue('Generating…');
 
@@ -310,7 +310,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
  * WCAG 1.4.10 (Reflow, AA). axe has no rule for this at all, and this page is
  * the shape that breaks it: an eight-column comparison table carrying a hard
  * `min-width: 720px`, three `<pre>` blocks holding raw binary matrices, a
- * 16-column bit grid per matrix view, and an 8 KB hex dump. Each wide thing is
+ * 16-column bit grid per matrix view, and an 8 KiB hex preview. Each wide thing is
  * meant to scroll inside its own container; the assertion here is that none of
  * them scrolls the DOCUMENT.
  */

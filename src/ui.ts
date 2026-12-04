@@ -398,7 +398,7 @@ function renderPanel2(): string {
       ${renderSizeCards()}
     </div>
 
-    <p>One McEliece public key equals <strong>~${Math.round(mcelieceBytes / mlKemBytes)}</strong> ML-KEM-768 keys or <strong>~${Math.round(mcelieceBytes / rsaBytes)}</strong> RSA-2048 keys. It is about <strong>${(mcelieceBytes / photoBytes).toFixed(1)} times</strong> the fixed 100 KB profile-photo example above.</p>
+    <p>One McEliece public key equals <strong>~${Math.round(mcelieceBytes / mlKemBytes)}</strong> ML-KEM-768 keys or <strong>~${Math.round(mcelieceBytes / rsaBytes)}</strong> RSA-2048 keys. It is about <strong>${(mcelieceBytes / photoBytes).toFixed(1)} times</strong> the fixed 100 kB profile-photo example above.</p>
 
     <h3 class="panel-subtitle">Selected and candidate PQ KEMs by Public Key Size</h3>
     <ul class="bar-chart" aria-label="Public key size comparison bar chart">
@@ -406,10 +406,10 @@ function renderPanel2(): string {
     </ul>
     <p class="panel-note">Every scheme except McEliece is under 1% of the largest bar, so those bars are drawn at a 2% minimum width to stay visible. The percentage beside each label is the real one — read those, not the bar lengths, when comparing the small schemes with one another. HQC-128 (called HQC-1 in the <a href="https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf" target="_blank" rel="noopener noreferrer">12 October 2026 HQC specification, Table 9</a>) has a 2,241-byte public key.</p>
 
-    <h3 class="panel-subtitle">Public Key Hex Dump</h3>
-    <p>A live hex dump of the first 8 KB of a generated mceliece348864 public key — simulated bytes at the exact size the Classic McEliece submission defines. This exact parameter set was <strong>not included in the June 2026 ISO amendment</strong>, and NIST did not standardize Classic McEliece — see the 2025 and 2026 entries in Panel&nbsp;5. Scroll to feel the scale.</p>
-    <label for="pk-hex" class="sr-only">Public key hex dump (first 8192 bytes)</label>
-    <textarea id="pk-hex" class="hex-dump" readonly aria-label="Public key hex dump, first 8192 bytes">Generating…</textarea>
+    <h3 class="panel-subtitle">Simulated Public-Key Preview</h3>
+    <p>This preview shows 8,192 simulated bytes (8 KiB) out of 261,120 (255 KiB). These bytes illustrate the size of the submitted mceliece348864 public-key format. This exact parameter set was <strong>not included in the June 2026 ISO amendment</strong>, and NIST did not standardize Classic McEliece — see the 2025 and 2026 entries in Panel&nbsp;5. Scroll to feel the scale.</p>
+    <label for="pk-hex" class="sr-only">Simulated public-key preview (8,192 bytes)</label>
+    <textarea id="pk-hex" class="hex-dump" readonly aria-label="Simulated public-key preview, 8192 bytes">Generating…</textarea>
 
     <div class="callout">This is the price of ${MCELIECE_YEARS} years of cryptanalysis confidence.</div>
   </section>`;
@@ -705,12 +705,12 @@ function setError(text: string): void {
 }
 
 async function initPanel2(params: McElieceParams): Promise<void> {
-  setStatus("Generating mceliece348864 public key for the size visualization…");
+  setStatus("Building simulated bytes for the mceliece348864 size preview…");
   const keypair = await generateKeypair(params);
   const hex = toHex(keypair.publicKey.slice(0, 8192), true);
   const hexArea = q<HTMLTextAreaElement>("pk-hex");
   if (hexArea) hexArea.value = hex;
-  setStatus(`Public key generated: ${params.publicKeyBytes.toLocaleString()} bytes.`);
+  setStatus(`Simulated preview ready. Showing 8,192 of ${params.publicKeyBytes.toLocaleString()} bytes.`);
 }
 
 /**
