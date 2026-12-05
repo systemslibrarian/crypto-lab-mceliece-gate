@@ -418,11 +418,16 @@ function renderPanel2(): string {
 /* --- Panel 3: The toy KEM, working ---------------------------- */
 
 function renderPanel3(code: ToyGoppaCode): string {
+  const toySpace = syndromeSearchSpace(code.n, code.t);
+  const submitted = CLASSIC_MCELIECE_PARAMS[0];
+  const boundedPatterns = syndromeSearchSpace(submitted.n, submitted.t);
+  const exactWeightPatterns = boundedPatterns - syndromeSearchSpace(submitted.n, submitted.t - 1);
+  const exactWeightExponent = Math.round(Math.log2(exactWeightPatterns));
   return `
   <section class="panel" id="panel-3" aria-labelledby="p3-title">
     <h2 class="panel-title" id="p3-title">3. Encapsulation &amp; Decapsulation (Live Toy KEM)</h2>
 
-    <p>This runs the <strong>real Goppa code from Panel&nbsp;1</strong> as a key-encapsulation mechanism. Alice picks a random message <code>m</code> and a weight-${code.t} error <code>e</code>, sends <code>C = m·G ⊕ e</code>, and the shared secret is <code>SHA-256(m ‖ e)</code>. Bob's trapdoor (L, g) lets him Patterson-decode <code>C</code> and recover the same secret in a handful of field operations. An attacker without it has to search — which at these toy parameters step&nbsp;3 below does successfully, in 137 patterns. The security claim is about cost, not impossibility: at real parameters that same search is out of reach.</p>
+    <p>This runs the <strong>real Goppa code from Panel&nbsp;1</strong> as a key-encapsulation mechanism. Alice picks a random message <code>m</code> and a weight-${code.t} error <code>e</code>, sends <code>C = m·G ⊕ e</code>, and the shared secret is <code>SHA-256(m ‖ e)</code>. Bob's trapdoor (L, g) lets him use Patterson decoding and derive the same secret for an unmodified ciphertext. Step&nbsp;3 compares this with exhaustive search over the small set of candidate error patterns.</p>
 
     <p class="panel-note" id="toy-kem-boundary"><strong>Teaching KEM boundary:</strong> this panel uses the unscrambled generator and a noisy codeword. The submitted Classic McEliece KEM transmits a syndrome and uses specified key derivation and implicit rejection. The larger parameter sizes in Panel&nbsp;2 do not change this panel's algorithms.</p>
     <p class="panel-note" id="implementation-boundary"><strong>Implementation security:</strong> this browser's Patterson trace is intentionally visible and variable-time. Production decoders can use other designs, including hardware designs that trade latency, area and implementation behavior. Separate evaluation is needed for timing and for physical leakage such as power. <a href="https://opencryptology.org/2025/2043">Alexei, Choudary and Drăgoi</a> describe leakage in specific unprotected Berlekamp–Massey implementations. That evidence applies to those implementations. See <a href="https://doi.org/10.46586/tches.v2024.i2.403-425">Fallnich et al. for decoder engineering</a>.</p>
@@ -464,6 +469,11 @@ function renderPanel3(code: ToyGoppaCode): string {
         <span class="step-title">Attacker (no trapdoor)</span>
       </div>
       <p>This button runs brute-force decoding against the toy code. Real-parameter attackers can also target hidden Goppa structure; the 2026 preprint estimates a cheaper, still impractical key-recovery route. This demo does not implement that attack.</p>
+      <div class="panel-note" id="decoding-cost-scope">
+        <p><strong>Compare pattern counts.</strong> The toy search has ${toySpace.toLocaleString()} possible patterns of weight at most ${code.t}. The count includes the zero pattern. The search can stop at a match.</p>
+        <p>At the submitted mceliece348864 parameters, sampling exactly ${submitted.t} errors in ${submitted.n.toLocaleString()} positions gives about 2<sup>${exactWeightExponent}</sup> patterns. This counts possible inputs. Generic information-set decoding and conditional structural key-recovery estimates use different models and do not enumerate that entire set.</p>
+        <p>The secret Goppa structure lets the receiver decode without exhaustive search. This lab provides no operation count or runtime for a full-size decoder. See the <a href="https://classic.mceliece.org/mceliece-spec-20221023.pdf">Classic McEliece specification, §§4.4, 5.4 and 5.6</a>.</p>
+      </div>
       <div class="btn-row">
         <button id="btn-attack" class="btn btn-secondary" type="button" disabled aria-label="Run brute-force attack: brute-force syndrome decoding">Run brute-force attack</button>
       </div>
@@ -1041,19 +1051,10 @@ function initPanel3(code: ToyGoppaCode): void {
     setError("");
     setStatus("Running brute-force syndrome decoding…");
     const result = bruteForceSyndromeDecode(code, channel);
-    const toySpace = syndromeSearchSpace(code.n, code.t);
-    const realN = 3488;
-    const realT = 64;
-    const realSpace = syndromeSearchSpace(realN, realT);
-    const realExp = Math.round(Math.log2(realSpace));
     show("out-attack", `
       ${result
         ? `<p><strong>Brute force found:</strong> positions [${result.errorPositions.join(", ")}] after trying <strong>${result.searchSpace.toLocaleString()}</strong> patterns.</p>`
         : `<p><strong>Brute force found no weight-≤${code.t} solution</strong> (consistent with a tampered, undecodable ciphertext).</p>`}
-      <p>Toy search space (weight ≤ ${code.t}, n=${code.n}): <strong>${toySpace.toLocaleString()}</strong> patterns — trivial.</p>
-      <p>Real mceliece348864 (weight ≤ ${realT}, n=${realN}): <strong>≈ 2<sup>${realExp}</sup></strong> patterns to enumerate. The trapdoor turns this into a handful of field operations.</p>
-      <p class="panel-note"><strong>That 2<sup>${realExp}</sup> is the size of the haystack, not the cost of the attack.</strong> Nobody enumerates patterns one at a time: the best known attack is information-set decoding, which the Classic McEliece submission estimates at roughly 2<sup>143</sup> operations for this parameter set (NIST Level 1, the AES-128 tier). Parameters are chosen from the ISD figure, not from the search-space count — the two differ by hundreds of bits, and quoting the larger one as the security level would overstate it enormously.</p>
-      <div class="callout"><strong>That gap is the cryptosystem.</strong> Bob's (L, g) makes decoding polynomial; the attacker faces exponential syndrome decoding.</div>
     `);
     setStatus("Attacker comparison complete.");
   });

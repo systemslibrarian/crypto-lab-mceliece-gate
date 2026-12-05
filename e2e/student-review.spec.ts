@@ -10,12 +10,19 @@ test('student review: toy public key, ciphertext, and leakage boundaries', async
   await expect(page.locator('#implementation-boundary')).toContainText('physical leakage');
   await expect(page.locator('#implementation-boundary')).toContainText('specific unprotected Berlekamp–Massey implementations');
 
+  const costs = page.locator('#decoding-cost-scope');
+  await expect(costs).toContainText('137 possible patterns of weight at most 2');
+  await expect(costs).toContainText('exactly 64 errors in 3,488 positions');
+  await expect(costs.locator('sup')).toHaveText('456');
+  await expect(costs).toContainText('no operation count or runtime for a full-size decoder');
+  await expect(page.locator('#out-attack')).toBeEmpty();
+
   await page.locator('#btn-encap').click();
   await expect(page.locator('#ct-weight')).toHaveText('2');
   await page.locator('#btn-decap').click();
   await expect(page.locator('#out-decap')).toContainText('K_A == K_B');
   const result = await new AxeBuilder({ page })
-    .include('#toy-kem-boundary').include('#implementation-boundary')
+    .include('#toy-kem-boundary').include('#implementation-boundary').include('#decoding-cost-scope')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(result.violations).toEqual([]);
 });
