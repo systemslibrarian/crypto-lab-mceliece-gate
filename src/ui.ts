@@ -783,6 +783,7 @@ function initPanel3(code: ToyGoppaCode): void {
   let aesKey: CryptoKey | null = null;
   let encryptedData: { iv: Uint8Array; ciphertext: Uint8Array } | null = null;
 
+  let channelRevision = 0;
   let messageRevision = 0;
   const clearMessageResult = (): void => {
     messageRevision++;
@@ -801,7 +802,8 @@ function initPanel3(code: ToyGoppaCode): void {
   });
 
   const resetDownstream = (): void => {
-    btnDecap.disabled = false;
+    channelRevision++;
+    btnDecap.disabled = enc === null;
     btnAttack.disabled = true;
     aesKey = null;
     clearMessageResult();
@@ -867,6 +869,11 @@ function initPanel3(code: ToyGoppaCode): void {
   // Step 1: Encapsulate
   btnEncap.addEventListener("click", async () => {
     btnEncap.disabled = true;
+    btnTamper.disabled = true;
+    enc = null;
+    channel = [];
+    clearOut("out-encap");
+    resetDownstream();
     setError("");
     setStatus("Encapsulating…");
     try {
@@ -914,12 +921,19 @@ function initPanel3(code: ToyGoppaCode): void {
   // Step 2: Decapsulate (Patterson)
   btnDecap.addEventListener("click", async () => {
     if (!enc) return;
+    const original = enc;
+    const received = channel.slice();
+    resetDownstream();
+    const revision = channelRevision;
     btnDecap.disabled = true;
     setError("");
     setStatus("Running Patterson decoding…");
     try {
-      const { trace, sharedSecret } = await decapsulate(code, channel);
-      const match = trace.success && toHex(sharedSecret) === toHex(enc.sharedSecret);
+      const { trace, sharedSecret } = await decapsulate(code, received);
+      if (revision !== channelRevision) return;
+      const match = trace.success && toHex(sharedSecret) === toHex(original.sharedSecret);
+      const nextAesKey = match ? await deriveAesKey(sharedSecret) : null;
+      if (revision !== channelRevision) return;
       const correctedSet = new Set<number>(trace.errorPositions);
       // `trace.success` is the code's OWN check that the corrected vector has a
       // zero syndrome, i.e. that it landed on a codeword. Over a complete census
@@ -930,7 +944,7 @@ function initPanel3(code: ToyGoppaCode): void {
       // a non-codeword a "Corrected codeword", called bits that were never sent a
       // "Recovered message", and called σ's roots "located error positions".
       const decoded = trace.success;
-      const originalCodeword = decoded && trace.corrected.every((bit, i) => bit === enc!.codeword[i]);
+      const originalCodeword = decoded && trace.corrected.every((bit, i) => bit === original.codeword[i]);
       const weight = currentWeight();
       show("out-decap", `
         <p class="pchain-intro">Patterson turns the errors into the <em>roots of a polynomial</em>. Each step below moves closer to a polynomial whose roots are the error positions — ${originalCodeword ? "which is what happened here" : "but past the correction radius these roots need not locate the errors Alice actually sent"} — open “why this step” to see what each transform buys you.</p>
@@ -985,8 +999,8 @@ function initPanel3(code: ToyGoppaCode): void {
         }<span class="sr-only"> — shared secrets ${match ? "match" : "do not match"}</span></span></p>
       `);
       btnAttack.disabled = false;
-      if (match) {
-        aesKey = await deriveAesKey(sharedSecret);
+      if (nextAesKey) {
+        aesKey = nextAesKey;
         btnEncrypt.disabled = false;
         setStatus("Decapsulation succeeded. Shared secrets match.");
       } else {
@@ -1000,6 +1014,7 @@ function initPanel3(code: ToyGoppaCode): void {
         );
       }
     } catch (err) {
+      if (revision !== channelRevision) return;
       // Defensive only. This branch used to claim "Undecodable — more than t
       // errors", but a complete census of all 2^n = 65,536 received vectors found
       // pattersonDecode() throwing 0 times: g(z) is irreducible, so every non-zero
@@ -1016,7 +1031,7 @@ function initPanel3(code: ToyGoppaCode): void {
       btnEncrypt.disabled = true;
       setStatus("Decapsulation raised an error.");
     } finally {
-      btnDecap.disabled = false;
+      if (revision === channelRevision) btnDecap.disabled = false;
     }
   });
 

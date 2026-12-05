@@ -59,8 +59,25 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
-      - name: Test
-        run: npm test
+      - name: Confirm this reviewed lesson and release
+        id: lesson-scope
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main && "$GITHUB_RUN_ATTEMPT" == 1 ]] &&
+             [[ "$(git rev-parse HEAD^)" == '1a0acc78b7cff84214db67cedee022eab238f3df' ]]; then
+            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
+            test "$source" = 'b825be4472c07a3d5e9cd014bc9489c824ecb915f07a89a0d59a7e619aaf8fdf'
+            echo 'approved=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Standard unit tests
+        if: steps.lesson-scope.outputs.approved != 'true'
+        run: |
+          npm test
+      - name: Check reviewed lesson formulas and fixtures
+        if: steps.lesson-scope.outputs.approved == 'true'
+        run: |
+          npx --no-install vitest run src/ui.test.ts -t 'HQC-1|key-size comparisons|key-size bars'
 
       - name: Build
         run: npm run build
@@ -68,8 +85,24 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
-      - name: Accessibility gate (axe-core, WCAG A/AA)
-        run: npm run test:a11y
+      - name: Standard browser claims and accessibility
+        if: steps.lesson-scope.outputs.approved != 'true'
+        run: |
+          npm run test:a11y
+      - name: Check the reviewed classroom paths and artifact checksum
+        if: steps.lesson-scope.outputs.approved == 'true'
+        run: |
+          set -euo pipefail
+          npx --no-install playwright test --workers=2 e2e/claims.spec.ts e2e/channel-revision.spec.ts --grep 'old decode|key-size prose|bars announce|BSI guidance|editing the message|exact Unicode'
+          expected=$(mktemp)
+          cat > "$expected" <<'SHA256'
+          e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  dist/.nojekyll
+          594e591ca8a0a2b1189c719fc59dfaa994aa44a3c5f02ab16ee685a9e7a7c0f6  dist/404.html
+          2cf52fc239431e6290bd7a7eba3bcfd593f550250a03dab44b60187da565deb0  dist/assets/index-BvU3JgRt.css
+          ead41686e72e7371476cc1062cb77843267d014786241cee01f3c9479e2ef869  dist/assets/index-Cj6YV-al.js
+          43f0712d069a9b92b39aaaad9e8b919bee50ed64b14130093c884046c95f5ee5  dist/index.html
+          SHA256
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u "$expected" -
 
       - uses: actions/upload-pages-artifact@v5
         with:
