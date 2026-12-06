@@ -406,7 +406,7 @@ img, svg { max-width: 100%; height: auto; }
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   cursor: pointer;
-  transition: background var(--transition), border-color var(--transition), color var(--transition);
+  /* Apply the selected text and background colors together to preserve contrast. */
 }
 .seg-btn:hover { border-color: var(--border-strong); }
 .seg-btn.is-active {

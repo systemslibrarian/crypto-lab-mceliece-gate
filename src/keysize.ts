@@ -22,7 +22,7 @@ export function yearsSince(year: number, now = new Date().getFullYear()): number
 export const MCELIECE_YEARS = yearsSince(MCELIECE_ORIGIN_YEAR);
 
 export const SIZE_COMPARISONS: KeyComparisonEntry[] = [
-  { name: "Classic McEliece mceliece348864 public key", bytes: 261120, note: "Classic McEliece submission parameter set (not NIST-standardized)" },
+  { name: "Classic McEliece mceliece348864 public key", bytes: 261120, note: "Submitted Level 1 set, excluded from the June 2026 ISO amendment" },
   { name: "ML-KEM-768 public key", bytes: 1184, note: "NIST FIPS 203" },
   { name: "RSA-2048 public key", bytes: 294, note: "DER SubjectPublicKeyInfo typical" },
   { name: "Illustrative webpage payload", bytes: 50000, note: "Fixed 50 KB example, not a web-wide average" },

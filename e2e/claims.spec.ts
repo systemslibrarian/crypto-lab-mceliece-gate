@@ -3,6 +3,14 @@ import { expect, test } from '@playwright/test';
 
 test('key-size prose is derived from named fixed examples', async ({ page }) => {
   await page.goto('.');
+  const selectedSet = page.locator('#panel-2 .size-card').filter({ hasText: 'mceliece348864' });
+  await expect(selectedSet).toContainText('Submitted Level 1 set, excluded from the June 2026 ISO amendment');
+  const comparison = page.locator('#panel-4');
+  await expect(comparison).toContainText('Among the parameter sets in this table');
+  await expect(comparison).toContainText('This submitted Level 1 set was excluded from the June 2026 ISO amendment');
+  const comparedSet = comparison.getByRole('row').filter({ hasText: 'Classic McEliece 348864' });
+  await expect(comparedSet.getByRole('cell', { name: '261,120 B', exact: true })).toBeVisible();
+  await expect(comparedSet.getByRole('cell', { name: '96 B', exact: true })).toBeVisible();
   const panel = page.locator('#panel-2');
   await expect(panel).toContainText('~221');
   await expect(panel).toContainText('~888');

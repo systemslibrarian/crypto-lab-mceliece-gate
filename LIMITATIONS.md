@@ -29,7 +29,8 @@ and which are illustrative, so it can be trusted by a technical audience.
   `crypto.subtle` — real AES-256-GCM, real SHA-256, real `getRandomValues`.
 - **Specified parameter sizes.** Every key/ciphertext size shown (e.g. the
   261,120-byte mceliece348864 public key) is the exact value from the Classic
-  McEliece submission (which NIST did not standardize — see NIST IR 8545).
+  McEliece submission. NIST did not standardize Classic McEliece (NIST IR 8545).
+  The June 2026 ISO amendment excludes the submitted mceliece348864 set.
 
 ## ⚠️ Simulated or simplified
 

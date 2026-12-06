@@ -542,7 +542,7 @@ function renderPanel4(): string {
   <section class="panel" id="panel-4" aria-labelledby="p4-title">
     <h2 class="panel-title" id="p4-title">4. The Tradeoff Visualization</h2>
 
-    <p>Classic McEliece has the <strong>smallest ciphertext</strong> of any code-based KEM but the <strong>largest public key</strong> by orders of magnitude.</p>
+    <p>Among the parameter sets in this table, <strong>mceliece348864</strong> has the smallest ciphertext and the largest public key. This submitted Level 1 set was excluded from the June 2026 ISO amendment.</p>
 
     <p><strong>Where these numbers come from.</strong> The two kinds of column have different provenance and are labelled separately rather than presented as one measurement set. <em>Sizes</em> are specification figures — for Classic McEliece these are the Round 4 values (specification of 23 October 2022), in which the 32-byte confirmation hash was dropped from the ciphertext and it fell from 128 bytes to 96; older Round 3 write-ups still quote 128. HQC-128/1 uses the <a href="https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf" target="_blank" rel="noopener noreferrer">12 October 2026 HQC specification, Table 9</a> (2,241-byte public key, 4,433-byte ciphertext). <em>Cycle counts</em> are archived Round 3 submission reference benchmarks on Haswell, not performance measurements of those current specification versions or a current deployment ranking.</p>
 

@@ -61,6 +61,7 @@ test('student review: a zero syndrome proves code membership and every matrix ha
   const rowMix = page.locator('#scramble-mixed');
   await rowMix.press('Enter');
   await expect(rowMix).toHaveAttribute('aria-pressed', 'true');
+  await expect(rowMix).toHaveCSS('transition-duration', '0s');
   await summary.press('Enter');
   expect(readRows(await view.locator('details pre').innerText())).not.toEqual(generator);
   const result = await new AxeBuilder({ page }).include('#panel-1')
