@@ -162,9 +162,9 @@ function renderSigmaTable(code: ToyGoppaCode, sigma: Poly, decoded: boolean): st
   </details>`;
 }
 
-/** Large binary matrices are decorative; the card heading describes them. */
+/** Format binary matrix rows for the text view. */
 function renderBinMatrix(rows: number[][]): string {
-  return rows.map((r) => r.join("")).join("\n");
+  return rows.map((r) => r.join(" ")).join("\n");
 }
 
 function renderGFMatrix(rows: number[][]): string {
@@ -234,7 +234,8 @@ function renderMatrixGrid(rows: number[][], label: string): string {
           .join("")}</div>`
     )
     .join("");
-  return `<div class="mgrid" role="img" tabindex="0" aria-label="${esc(label)}">${cells}</div>`;
+  return `<div class="mgrid" role="img" aria-label="${esc(label)}">${cells}</div>
+  <details class="matrix-rows"><summary>Read matrix rows as text</summary><pre>${renderBinMatrix(rows)}</pre></details>`;
 }
 
 /**
@@ -248,8 +249,8 @@ function renderScrambleView(code: ToyGoppaCode, sc: ScrambledGenerator): string 
   const onesPub = sc.gPub.reduce((a, r) => a + r.reduce((x, b) => x + b, 0), 0);
   return `
   <div class="scramble" id="scramble-view">
-    <h3 class="panel-subtitle">Watch the visible structure disappear: G<sub>pub</sub> = S · G · P</h3>
-    <p>This is the step that makes the public code <em>look random</em>. Bob's structured Goppa generator <strong>G</strong> is multiplied by a random invertible matrix <strong>S</strong> (which mixes the rows) and a permutation <strong>P</strong> (which shuffles the columns). The result <strong>G<sub>pub</sub></strong> spans the exact same code — so Bob can still decode — but its Goppa structure is no longer visible, so an attacker sees only a random-looking linear code. Both matrices below are computed live in your browser.</p>
+    <h3 class="panel-subtitle">Mix the rows and permute the columns: G<sub>pub</sub> = S · G · P</h3>
+    <p>This is the step that makes the public code <em>look random</em>. Bob's structured Goppa generator <strong>G</strong> is multiplied by a random invertible matrix <strong>S</strong> (which mixes the rows) and a permutation <strong>P</strong> (which shuffles the columns). Row mixing leaves the set of codewords unchanged. Column permutation relabels the coordinates and gives an equivalent code with the same distance. Bob can reverse the permutation to decode in the original coordinates. Each view is computed live in your browser.</p>
     <div class="scramble-toggle" role="group" aria-label="Choose which view of the generator to show">
       <button type="button" class="seg-btn is-active" id="scramble-bob" aria-pressed="true">Bob sees: structured G</button>
       <button type="button" class="seg-btn" id="scramble-mixed" aria-pressed="false">Step: S · G (rows mixed)</button>
@@ -281,7 +282,7 @@ function renderPrimer(): string {
       </div>
       <div class="primer-term">
         <dt>Syndrome</dt>
-        <dd>The fingerprint the parity check leaves when bits are wrong. Multiply a received vector by the parity-check matrix <code>H</code>: a clean codeword gives all zeros; errors give a non-zero pattern that <em>depends only on where the errors are</em>. That pattern is the syndrome — the clue you decode from.</dd>
+        <dd>The fingerprint the parity check leaves when bits are wrong. Multiply a received vector by the parity-check matrix <code>H</code>. The syndrome depends only on the error pattern because every codeword has zero syndrome. Within this toy code’s correction radius, a nonzero error pattern gives a nonzero syndrome. A zero syndrome tells you that the received vector is a codeword. With enough errors it could be a different codeword.</dd>
       </div>
       <div class="primer-term">
         <dt>Trapdoor</dt>
@@ -306,7 +307,7 @@ function renderPanel1(code: ToyGoppaCode, sc: ScrambledGenerator): string {
     <p><strong>Error-correcting codes</strong> encode data so that even if errors are introduced, the original message can be recovered. Binary Goppa codes are a family of algebraic codes defined over GF(2<sup>m</sup>) by an irreducible Goppa polynomial g(z). Their algebraic structure is the <em>trapdoor</em>: the holder of (L, g) can correct up to <code>t</code> errors in polynomial time; everyone else sees a seemingly random linear code.</p>
 
     <h3 class="panel-subtitle">The 1978-style teaching construction</h3>
-    <p>This panel forms a teaching public key as <code>G<sub>pub</sub> = S &middot; G<sub>goppa</sub> &middot; P</code>. The scramble matrix <strong>S</strong> and permutation matrix <strong>P</strong> conceal obvious structure in this view. Generic syndrome decoding is hard for random codes, but Classic McEliece also needs its masked Goppa keys to withstand <em>structural</em> attacks. A 2026 preprint builds on a public-key distinguisher and estimates key recovery below earlier information-set-decoding costs for its candidate parameters.</p>
+    <p>This panel forms a teaching public key as <code>G<sub>pub</sub> = S &middot; G<sub>goppa</sub> &middot; P</code>. The scramble matrix <strong>S</strong> and permutation matrix <strong>P</strong> conceal obvious structure in this view. Generic syndrome decoding is hard for random codes, but Classic McEliece also needs its masked Goppa keys to withstand <em>structural</em> attacks. A public-key distinguisher tests whether a key looks like one from a particular code family. A distinguisher alone gives no decoder, key recovery, or proof that the one-way decoding problem can be solved. The cited 2026 preprint estimates a separate key-recovery method under additional assumptions. See <a href="https://arxiv.org/abs/2610.31196">Fernandez, pp. 4–8 and 17–18</a>, for the distinction.</p>
 
     <div class="callout" role="note"><strong>Research status (October 6, 2026; version 0.5):</strong> <a href="https://eprint.iacr.org/2026/1984" target="_blank" rel="noopener noreferrer">Weis, ePrint 2026/1984</a> estimates each sparse linear-algebra run at 2<sup>89</sup>–2<sup>98</sup> bit operations without memory charges, 2<sup>107</sup>–2<sup>117</sup> with square-root charges for addressed memory, or 2<sup>117</sup>–2<sup>128</sup> with whole-memory accounting from the Classic McEliece security guide, across five candidate parameter sets. These are <strong>per-run costs</strong>: one recovery method needs 100–1,400 runs; the GIJS-based method needs one run. Production-scale estimates rest on four heuristic assumptions tested on small keys; completed recovery is on a toy-sized instance, not a production key. This is a preprint, not a practical break or a new standardization decision.</div>
 
@@ -323,15 +324,15 @@ function renderPanel1(code: ToyGoppaCode, sc: ScrambledGenerator): string {
     <div class="matrix-grid" role="list" aria-label="Live matrices of the toy Goppa code">
       <div class="matrix-card" role="listitem">
         <h4>Parity-check H over GF(16) — ${code.t}×${code.n}</h4>
-        <pre aria-hidden="true">${renderGFMatrix(code.parityGF)}</pre>
+        <pre>${renderGFMatrix(code.parityGF)}</pre>
       </div>
       <div class="matrix-card" role="listitem">
         <h4>Binary H — ${code.parityBin.length}×${code.n}</h4>
-        <pre aria-hidden="true">${renderBinMatrix(code.parityBin)}</pre>
+        <pre>${renderBinMatrix(code.parityBin)}</pre>
       </div>
       <div class="matrix-card" role="listitem">
         <h4>Generator G — ${code.k}×${code.n}</h4>
-        <pre aria-hidden="true">${renderBinMatrix(code.generator)}</pre>
+        <pre>${renderBinMatrix(code.generator)}</pre>
       </div>
     </div>
     <p class="panel-note">H is shown as hex nibbles (each GF(16) element is 4 bits). Each generator row is a codeword: <code>H&middot;G<sup>T</sup> = 0</code>. The historical-style view below scrambles <strong>G</strong>. In this model <strong>(L, g)</strong> provides the decoding trapdoor.</p>
@@ -757,7 +758,7 @@ function initScrambleView(code: ToyGoppaCode, sc: ScrambledGenerator): void {
       btn: atk,
       matrix: sc.gPub,
       label: `Scrambled public generator G_pub, ${code.k} by ${code.n}`,
-      caption: `<strong>Attacker sees G<sub>pub</sub> = S · G · P.</strong> The permutation P has now shuffled the columns too. No visible Goppa structure — just a random-looking code. This is the public key. The identity block has gone too, but that part carries no secret: Classic McEliece publishes a systematic-form key and relies on (L, g) staying hidden. Set bits: ${ones(sc.gPub)}.`
+      caption: `<strong>Attacker sees G<sub>pub</sub> = S · G · P.</strong> The permutation P has now relabeled the coordinates. This is the teaching public generator in the permuted coordinates. The identity block has gone too, but that part carries no secret: Classic McEliece publishes a systematic-form key and relies on (L, g) staying hidden. Set bits: ${ones(sc.gPub)}.`
     }
   } as const;
 
