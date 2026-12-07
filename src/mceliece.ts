@@ -175,18 +175,24 @@ export async function deriveAesKey(sharedSecret: Uint8Array): Promise<CryptoKey>
   return crypto.subtle.importKey("raw", toArrayBuffer(material), { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
 }
 
+export const AES_GCM_TAG_BYTES = 16;
+
 export async function encryptMessage(key: CryptoKey, message: string): Promise<{ iv: Uint8Array; ciphertext: Uint8Array }> {
   const iv = randomBytes(12);
   const plaintext = encoder.encode(message);
   const ciphertext = new Uint8Array(
-    await crypto.subtle.encrypt({ name: "AES-GCM", iv: toArrayBuffer(iv) }, key, toArrayBuffer(plaintext))
+    await crypto.subtle.encrypt(
+      { name: "AES-GCM", iv: toArrayBuffer(iv), tagLength: AES_GCM_TAG_BYTES * 8 },
+      key,
+      toArrayBuffer(plaintext)
+    )
   );
   return { iv, ciphertext };
 }
 
 export async function decryptMessage(key: CryptoKey, iv: Uint8Array, ciphertext: Uint8Array): Promise<string> {
   const plaintext = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: toArrayBuffer(iv) },
+    { name: "AES-GCM", iv: toArrayBuffer(iv), tagLength: AES_GCM_TAG_BYTES * 8 },
     key,
     toArrayBuffer(ciphertext)
   );

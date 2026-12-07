@@ -816,9 +816,9 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#btn-decrypt')).toBeDisabled();
   await page.click('#btn-encrypt');
   await expect(page.locator('#out-aes')).toBeVisible();
-  await expect(page.locator('#out-aes')).toContainText('Ciphertext length:');
+  await expect(page.locator('#out-aes')).toContainText('Web Crypto output length:');
   await expect(page.locator('#btn-decrypt')).toBeEnabled();
-  await scanAt('message encrypted under the recovered shared secret');
+  await scanAt('message encrypted under the sender key');
 
   await page.click('#btn-decrypt');
   await expect(page.locator('#out-aes')).toContainText('Decrypted:');
@@ -834,7 +834,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.fill('#aes-message', 'restored');
   await page.click('#btn-encrypt');
   await expect(page.locator('#error-status')).toBeEmpty();
-  await expect(page.locator('#out-aes')).toContainText('Ciphertext length:');
+  await expect(page.locator('#out-aes')).toContainText('Web Crypto output length:');
   await scanAt('alert cleared by a successful re-encrypt');
 
   // ── The tamper path: over the radius, and everything downstream relocks ──

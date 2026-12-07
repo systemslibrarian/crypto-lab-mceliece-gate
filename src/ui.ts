@@ -1,4 +1,5 @@
 import {
+  AES_GCM_TAG_BYTES,
   CLASSIC_MCELIECE_PARAMS,
   deriveAesKey,
   decryptMessage,
@@ -487,7 +488,8 @@ function renderPanel3(code: ToyGoppaCode): string {
         <span class="step-number" aria-hidden="true">4</span>
         <span class="step-title">AES-256-GCM Wrap (KEM + DEM)</span>
       </div>
-      <p>The recovered shared secret keys AES-256-GCM to encrypt and decrypt a message end-to-end.</p>
+      <p>Alice derives an AES-256-GCM key from her encapsulated secret and encrypts. Bob derives his key from his recovered secret and authenticates and decrypts the message.</p>
+      <p>The encrypted payload has the same byte length as the UTF-8 input. Web Crypto appends a 16-byte authentication tag. The demo generates and shows the 12-byte IV separately.</p>
       <div class="input-group">
         <label for="aes-message">Message to encrypt</label>
         <textarea id="aes-message" rows="2">Classic McEliece: binary Goppa codes since 1978.</textarea>
@@ -792,7 +794,7 @@ function initPanel3(code: ToyGoppaCode): void {
   let enc: ToyEncapsulation | null = null;
   let channel: number[] = []; // what Bob receives (possibly tampered)
   let tampered = false;
-  let aesKey: CryptoKey | null = null;
+  let aesKeys: { sender: CryptoKey; receiver: CryptoKey } | null = null;
   let encryptedData: { iv: Uint8Array; ciphertext: Uint8Array } | null = null;
 
   let channelRevision = 0;
@@ -801,13 +803,13 @@ function initPanel3(code: ToyGoppaCode): void {
     messageRevision++;
     encryptedData = null;
     btnDecrypt.disabled = true;
-    btnEncrypt.disabled = aesKey === null;
+    btnEncrypt.disabled = aesKeys === null;
     clearOut("out-aes");
   };
 
   q<HTMLTextAreaElement>("aes-message")?.addEventListener("input", () => {
     clearMessageResult();
-    if (aesKey) {
+    if (aesKeys) {
       setError("");
       setStatus("Message edited. Encrypt the current text to start a new round trip.");
     }
@@ -817,7 +819,7 @@ function initPanel3(code: ToyGoppaCode): void {
     channelRevision++;
     btnDecap.disabled = enc === null;
     btnAttack.disabled = true;
-    aesKey = null;
+    aesKeys = null;
     clearMessageResult();
     clearOut("out-decap");
     clearOut("out-attack");
@@ -944,7 +946,9 @@ function initPanel3(code: ToyGoppaCode): void {
       const { trace, sharedSecret } = await decapsulate(code, received);
       if (revision !== channelRevision) return;
       const match = trace.success && toHex(sharedSecret) === toHex(original.sharedSecret);
-      const nextAesKey = match ? await deriveAesKey(sharedSecret) : null;
+      const keys = match
+        ? await Promise.all([deriveAesKey(original.sharedSecret), deriveAesKey(sharedSecret)])
+        : null;
       if (revision !== channelRevision) return;
       const correctedSet = new Set<number>(trace.errorPositions);
       // `trace.success` is the code's OWN check that the corrected vector has a
@@ -1011,8 +1015,9 @@ function initPanel3(code: ToyGoppaCode): void {
         }<span class="sr-only"> — shared secrets ${match ? "match" : "do not match"}</span></span></p>
       `);
       btnAttack.disabled = false;
-      if (nextAesKey) {
-        aesKey = nextAesKey;
+      if (keys) {
+        const [sender, receiver] = keys;
+        aesKeys = { sender, receiver };
         btnEncrypt.disabled = false;
         setStatus("Decapsulation succeeded. Shared secrets match.");
       } else {
@@ -1069,16 +1074,20 @@ function initPanel3(code: ToyGoppaCode): void {
     setError("");
     const msg = q<HTMLTextAreaElement>("aes-message")?.value ?? "";
     if (!msg) { setError("Enter a message to encrypt."); btnEncrypt.disabled = false; return; }
-    if (!aesKey) { setError("No AES key derived — decapsulate successfully first."); return; }
+    if (!aesKeys) { setError("No AES key derived — decapsulate successfully first."); return; }
     setStatus("Encrypting with AES-256-GCM…");
     try {
-      const sealed = await encryptMessage(aesKey, msg);
+      const sealed = await encryptMessage(aesKeys.sender, msg);
       if (revision !== messageRevision) return;
       encryptedData = sealed;
+      const payloadLength = sealed.ciphertext.length - AES_GCM_TAG_BYTES;
+      const payloadPreview = sealed.ciphertext.subarray(0, Math.min(64, payloadLength));
+      const tag = sealed.ciphertext.subarray(payloadLength);
       show("out-aes", `
-        <p><strong>AES-256-GCM IV:</strong> <span class="result-mono">${toHex(encryptedData.iv)}</span></p>
-        <p><strong>Ciphertext:</strong> <span class="result-mono">${toHex(encryptedData.ciphertext.slice(0, 64))}${encryptedData.ciphertext.length > 64 ? "…" : ""}</span></p>
-        <p><strong>Ciphertext length:</strong> ${encryptedData.ciphertext.length} bytes</p>
+        <p><strong>AES-256-GCM IV (${sealed.iv.length} bytes):</strong> <span class="result-mono">${toHex(sealed.iv)}</span></p>
+        <p><strong>Encrypted payload (${payloadLength} ${payloadLength === 1 ? "byte" : "bytes"}):</strong> <span class="result-mono">${toHex(payloadPreview)}${payloadLength > payloadPreview.length ? "…" : ""}</span></p>
+        <p><strong>Authentication tag (${tag.length} bytes):</strong> <span class="result-mono">${toHex(tag)}</span></p>
+        <p><strong>Web Crypto output length:</strong> ${sealed.ciphertext.length} bytes including the tag</p>
       `);
       btnDecrypt.disabled = false;
       setStatus("Encrypted. Click Decrypt to verify the round-trip.");
@@ -1094,10 +1103,10 @@ function initPanel3(code: ToyGoppaCode): void {
     const revision = messageRevision;
     btnDecrypt.disabled = true;
     setError("");
-    if (!aesKey || !encryptedData) { setError("Encrypt a message first."); return; }
+    if (!aesKeys || !encryptedData) { setError("Encrypt a message first."); return; }
     setStatus("Decrypting…");
     try {
-      const plaintext = await decryptMessage(aesKey, encryptedData.iv, encryptedData.ciphertext);
+      const plaintext = await decryptMessage(aesKeys.receiver, encryptedData.iv, encryptedData.ciphertext);
       if (revision !== messageRevision) return;
       const outEl = q<HTMLDivElement>("out-aes");
       if (outEl) {

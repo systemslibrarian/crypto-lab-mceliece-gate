@@ -1,6 +1,52 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test('student review: AES wrap uses both parties and distinguishes the payload, tag and IV', async ({ page }) => {
+  await page.addInitScript(() => {
+    const subtle = crypto.subtle;
+    const encrypt = subtle.encrypt.bind(subtle);
+    const decrypt = subtle.decrypt.bind(subtle);
+    let sender: CryptoKey | undefined;
+    subtle.encrypt = (algorithm, key, data) => {
+      sender = key;
+      return encrypt(algorithm, key, data);
+    };
+    subtle.decrypt = (algorithm, key, data) => {
+      document.body.dataset.distinctAesKeys = String(sender !== undefined && sender !== key);
+      return decrypt(algorithm, key, data);
+    };
+  });
+  await page.goto('./');
+  const open = page.locator('#btn-decrypt');
+  await expect(open).toBeDisabled();
+  await page.locator('#btn-encap').press('Enter');
+  const decapsulate = page.locator('#btn-decap');
+  await expect(decapsulate).toBeEnabled();
+  await decapsulate.press('Enter');
+  const message = page.locator('#aes-message');
+  const encrypt = page.locator('#btn-encrypt');
+  await expect(encrypt).toBeEnabled();
+  await message.fill('Café 🔐');
+  await encrypt.press('Enter');
+  const out = page.locator('#out-aes');
+  await expect(out.getByText('Encrypted payload (10 bytes):', { exact: true })).toBeVisible();
+  await expect(out.getByText('Authentication tag (16 bytes):', { exact: true })).toBeVisible();
+  await expect(out.getByText('AES-256-GCM IV (12 bytes):', { exact: true })).toBeVisible();
+  await expect(out).toContainText('Web Crypto output length: 26 bytes including the tag');
+  await open.press('Enter');
+  await expect(out).toContainText('Decrypted: Café 🔐');
+  await expect(page.locator('body')).toHaveAttribute('data-distinct-aes-keys', 'true');
+  await message.fill('A');
+  await expect(out).toBeEmpty();
+  await expect(open).toBeDisabled();
+  await encrypt.press('Enter');
+  await expect(out).toContainText('Encrypted payload (1 byte)');
+  await expect(out).toContainText('Web Crypto output length: 17 bytes including the tag');
+  const result = await new AxeBuilder({ page }).include('#step-aes')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
+});
+
 test('student review: toy public key, ciphertext, and leakage boundaries', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./');
