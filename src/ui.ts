@@ -225,7 +225,7 @@ function renderWhyMatters(): string {
  * SEE structure (or its loss). Row weights are shown so the eye can track
  * how row-mixing changes each row. Exposed to AT as one summarized image.
  */
-function renderMatrixGrid(rows: number[][], label: string): string {
+function renderMatrixGrid(rows: number[][], label: string, rowsExpanded = false): string {
   const cells = rows
     .map(
       (r) =>
@@ -235,7 +235,7 @@ function renderMatrixGrid(rows: number[][], label: string): string {
     )
     .join("");
   return `<div class="mgrid" role="img" aria-label="${esc(label)}">${cells}</div>
-  <details class="matrix-rows"><summary>Read matrix rows as text</summary><pre>${renderBinMatrix(rows)}</pre></details>`;
+  <details class="matrix-rows"${rowsExpanded ? " open" : ""}><summary>Read matrix rows as text</summary><pre>${renderBinMatrix(rows)}</pre></details>`;
 }
 
 /**
@@ -769,7 +769,8 @@ function initScrambleView(code: ToyGoppaCode, sc: ScrambledGenerator): void {
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-pressed", String(active));
     });
-    figure.innerHTML = renderMatrixGrid(v.matrix, v.label);
+    const rowsExpanded = figure.querySelector<HTMLDetailsElement>(".matrix-rows")?.open;
+    figure.innerHTML = renderMatrixGrid(v.matrix, v.label, rowsExpanded);
     caption.innerHTML = v.caption;
     setStatus(v.label);
   };

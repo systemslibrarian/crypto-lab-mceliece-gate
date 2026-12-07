@@ -62,8 +62,14 @@ test('student review: a zero syndrome proves code membership and every matrix ha
   await rowMix.press('Enter');
   await expect(rowMix).toHaveAttribute('aria-pressed', 'true');
   await expect(rowMix).toHaveCSS('transition-duration', '0s');
-  await summary.press('Enter');
+  await expect(view.locator('details pre')).toBeVisible();
   expect(readRows(await view.locator('details pre').innerText())).not.toEqual(generator);
+  await view.locator('#scramble-bob').press('Enter');
+  await expect(view.locator('details pre')).toBeVisible();
+  expect(readRows(await view.locator('details pre').innerText())).toEqual(generator);
+  await summary.press('Enter');
+  await view.locator('#scramble-mixed').press('Enter');
+  await expect(view.locator('details pre')).toBeHidden();
   const result = await new AxeBuilder({ page }).include('#panel-1')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(result.violations).toEqual([]);
