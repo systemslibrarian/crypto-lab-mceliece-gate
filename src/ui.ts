@@ -489,7 +489,7 @@ function renderPanel3(code: ToyGoppaCode): string {
         <span class="step-title">AES-256-GCM Wrap (KEM + DEM)</span>
       </div>
       <p>Alice derives an AES-256-GCM key from her encapsulated secret and encrypts. Bob derives his key from his recovered secret and authenticates and decrypts the message.</p>
-      <p>The encrypted payload has the same byte length as the UTF-8 input. Web Crypto appends a 16-byte authentication tag. The demo generates and shows the 12-byte IV separately.</p>
+      <p>The encrypted payload has the same byte length as the UTF-8 input. Web Crypto appends a 16-byte authentication tag, even when the input is empty. The demo generates and shows the 12-byte IV separately.</p>
       <div class="input-group">
         <label for="aes-message">Message to encrypt</label>
         <textarea id="aes-message" rows="2">Classic McEliece: binary Goppa codes since 1978.</textarea>
@@ -1073,7 +1073,6 @@ function initPanel3(code: ToyGoppaCode): void {
     btnEncrypt.disabled = true;
     setError("");
     const msg = q<HTMLTextAreaElement>("aes-message")?.value ?? "";
-    if (!msg) { setError("Enter a message to encrypt."); btnEncrypt.disabled = false; return; }
     if (!aesKeys) { setError("No AES key derived — decapsulate successfully first."); return; }
     setStatus("Encrypting with AES-256-GCM…");
     try {
@@ -1085,9 +1084,10 @@ function initPanel3(code: ToyGoppaCode): void {
       const tag = sealed.ciphertext.subarray(payloadLength);
       show("out-aes", `
         <p><strong>AES-256-GCM IV (${sealed.iv.length} bytes):</strong> <span class="result-mono">${toHex(sealed.iv)}</span></p>
-        <p><strong>Encrypted payload (${payloadLength} ${payloadLength === 1 ? "byte" : "bytes"}):</strong> <span class="result-mono">${toHex(payloadPreview)}${payloadLength > payloadPreview.length ? "…" : ""}</span></p>
+        <p><strong>Encrypted payload (${payloadLength} ${payloadLength === 1 ? "byte" : "bytes"}):</strong> <span class="result-mono">${payloadLength === 0 ? "empty" : toHex(payloadPreview)}${payloadLength > payloadPreview.length ? "…" : ""}</span></p>
         <p><strong>Authentication tag (${tag.length} bytes):</strong> <span class="result-mono">${toHex(tag)}</span></p>
         <p><strong>Web Crypto output length:</strong> ${sealed.ciphertext.length} bytes including the tag</p>
+        <div id="aes-decrypted"></div>
       `);
       btnDecrypt.disabled = false;
       setStatus("Encrypted. Click Decrypt to verify the round-trip.");
@@ -1104,15 +1104,16 @@ function initPanel3(code: ToyGoppaCode): void {
     btnDecrypt.disabled = true;
     setError("");
     if (!aesKeys || !encryptedData) { setError("Encrypt a message first."); return; }
+    clearOut("aes-decrypted");
     setStatus("Decrypting…");
     try {
       const plaintext = await decryptMessage(aesKeys.receiver, encryptedData.iv, encryptedData.ciphertext);
       if (revision !== messageRevision) return;
-      const outEl = q<HTMLDivElement>("out-aes");
+      const outEl = q<HTMLDivElement>("aes-decrypted");
       if (outEl) {
         const p = document.createElement("p");
         const strong = document.createElement("strong");
-        strong.textContent = "Decrypted: ";
+        strong.textContent = plaintext.length === 0 ? "Decrypted empty message (0 UTF-8 bytes)." : "Decrypted: ";
         const span = document.createElement("span");
         span.textContent = plaintext; // user-originated text — set safely
         p.appendChild(strong);
@@ -1126,7 +1127,10 @@ function initPanel3(code: ToyGoppaCode): void {
         setStatus("Text comparison failed.");
       }
     } catch (err) {
-      if (revision === messageRevision) setError(err instanceof Error ? err.message : "Decryption failed");
+      if (revision === messageRevision) {
+        setError(err instanceof Error ? err.message : "Decryption failed");
+        setStatus("Decryption did not complete.");
+      }
     } finally {
       if (revision === messageRevision) btnDecrypt.disabled = false;
     }

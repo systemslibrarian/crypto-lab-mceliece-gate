@@ -1,6 +1,42 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test('student review: an empty AES payload has a tag and retry retires the old result', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  await page.locator('#btn-encap').press('Enter');
+  const decapsulate = page.locator('#btn-decap');
+  await expect(decapsulate).toBeEnabled();
+  await decapsulate.press('Enter');
+  await page.locator('#aes-message').fill('');
+  const encrypt = page.locator('#btn-encrypt');
+  const decrypt = page.locator('#btn-decrypt');
+  const output = page.locator('#out-aes');
+  await expect(encrypt).toBeEnabled();
+  await encrypt.press('Enter');
+  await expect(output).toContainText('Encrypted payload (0 bytes): empty');
+  await expect(output).toContainText('Authentication tag (16 bytes)');
+  await expect(output).toContainText('Web Crypto output length: 16 bytes including the tag');
+  await decrypt.press('Enter');
+  await expect(output).toContainText('Decrypted empty message (0 UTF-8 bytes).');
+  await page.evaluate(() => {
+    const original = crypto.subtle.decrypt;
+    crypto.subtle.decrypt = async () => {
+      crypto.subtle.decrypt = original;
+      throw new Error('Classroom decryption failed');
+    };
+  });
+  await decrypt.press('Enter');
+  await expect(page.getByText('Classroom decryption failed', { exact: true })).toBeVisible();
+  await expect(output).not.toContainText('Decrypted empty message');
+  await expect(output).toContainText('Authentication tag (16 bytes)');
+  await decrypt.press('Enter');
+  await expect(output.getByText('Decrypted empty message (0 UTF-8 bytes).', { exact: true })).toHaveCount(1);
+  const result = await new AxeBuilder({ page }).include('#step-aes')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
+});
+
 test('student review: AES wrap uses both parties and distinguishes the payload, tag and IV', async ({ page }) => {
   await page.addInitScript(() => {
     const subtle = crypto.subtle;
