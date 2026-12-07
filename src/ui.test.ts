@@ -393,11 +393,8 @@ describe("UI integration (jsdom)", () => {
     ).toBe(smallLabels.length);
   });
 
-  /**
-   * Regression: "46 years" was written into seven places on the page and is now
-   * two years stale. It must be computed from 1978, not typed.
-   */
-  it("computes the years of cryptanalysis rather than hard-coding them", async () => {
+  /** Derive the age of the original proposal and name each comparison milestone. */
+  it("dates the original proposal and separates history from security", async () => {
     const { initUi } = await import("./ui");
     const root = document.createElement("div");
     document.body.appendChild(root);
@@ -405,8 +402,10 @@ describe("UI integration (jsdom)", () => {
 
     const expected = new Date().getFullYear() - 1978;
     const page = root.textContent ?? "";
-    expect(page).toContain(`${expected} years of cryptanalysis`);
-    expect(page).toContain(`Why ${expected} Years Matters`);
+    expect(page).toContain(`The original proposal was ${expected} calendar years ago.`);
+    expect(page).toContain("From 1978 Public-Key Encryption to Classic McEliece");
+    expect(page).toContain("1978 McEliece PKE proposal");
+    expect(page).toContain("2017 NIST submission");
     expect(page).toContain("1978 McEliece construction was public-key encryption");
     expect(page).toContain("Classic McEliece KEM");
     expect(page).toContain("HQC for standardization, not Classic McEliece");
@@ -421,7 +420,12 @@ describe("UI integration (jsdom)", () => {
     // The comparison table's own column must agree with the prose.
     const cells = Array.from(document.querySelectorAll(".comparison-table tbody tr"))
       .map((tr) => Array.from(tr.querySelectorAll("td")).at(-1)?.textContent ?? "");
-    expect(cells[0], "the McEliece row must show the computed span").toBe(`${expected} years`);
+    expect(cells).toEqual([
+      "1978 McEliece PKE proposal",
+      "2017 NIST submission",
+      "2017 NIST submission",
+      "2017 NIST submission",
+    ]);
     expect(page, "no stale literal may remain").not.toMatch(/\b46 years\b/);
     // Sidelnikov-Shestakov, "On insecurity of cryptosystems based on
     // generalized Reed-Solomon codes", Discrete Mathematics and Applications

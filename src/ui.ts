@@ -7,7 +7,7 @@ import {
   toHex,
   type McElieceParams
 } from "./mceliece";
-import { COMPARISON_ROWS, cryptanalysisYears, formatCycles } from "./compare";
+import { COMPARISON_ROWS, formatCycles } from "./compare";
 import {
   KEM_PUBLIC_KEY_BENCHMARKS,
   MCELIECE_348864_PUBLIC_KEY_BYTES,
@@ -412,7 +412,7 @@ function renderPanel2(): string {
     <label for="pk-hex" class="sr-only">Simulated public-key preview (8,192 bytes)</label>
     <textarea id="pk-hex" class="hex-dump" readonly aria-label="Simulated public-key preview, 8192 bytes">Generating…</textarea>
 
-    <div class="callout">This is the price of ${MCELIECE_YEARS} years of cryptanalysis confidence.</div>
+    <div class="callout">These are the storage and transmission costs of one submitted public key.</div>
   </section>`;
 }
 
@@ -515,7 +515,7 @@ function renderComparisonRows(): string {
       <td>${formatCycles(r.encapCycles)}</td>
       <td>${formatCycles(r.decapCycles)}</td>
       <td>${esc(r.securityAssumption)}</td>
-      <td>${cryptanalysisYears(r)}</td>
+      <td>${esc(r.historicalReference)}</td>
     </tr>`;
   }).join("");
 }
@@ -558,7 +558,7 @@ function renderPanel4(): string {
             <th scope="col">Encap</th>
             <th scope="col">Decap</th>
             <th scope="col">Security assumption</th>
-            <th scope="col">Cryptanalysis</th>
+            <th scope="col">Historical reference</th>
           </tr>
         </thead>
         <tbody>
@@ -567,7 +567,7 @@ function renderPanel4(): string {
       </table>
     </div>
 
-    <div class="callout"><strong>Key insight:</strong> McEliece has the smallest ciphertext among major code-based contenders but by far the largest public key. The "years of cryptanalysis" column tells the story — ${MCELIECE_YEARS} years vs ${cryptanalysisYears(COMPARISON_ROWS.find((r) => r.scheme === "ML-KEM-512")!)} for lattice-based alternatives.</div>
+    <div class="callout"><strong>Key insight:</strong> The dates identify historical milestones: the <a href="https://ntrs.nasa.gov/api/citations/19780016269/downloads/19780016269.pdf#page=123">original 1978 McEliece proposal</a> and the <a href="https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization/round-1-submissions">2017 NIST submissions</a>. Evaluating security calls for current cryptanalytic evidence for the specific parameter set.</div>
 
     <div class="callout" role="note" data-testid="bsi-guidance"><strong>BSI deployment guidance — October 1, 2026:</strong> <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/Classic-McEliece_261001.html" target="_blank" rel="noopener noreferrer">BSI advises against using Classic McEliece in new developments or when planning new cryptographic applications.</a> BSI reports no current practical attack on its recommended parameter sets. This is deployment guidance, not an ISO withdrawal or a change to NIST’s 2025 decision; earlier TR-02102-1 recommendations were limited to hybrid use.</div>
 
@@ -602,9 +602,9 @@ function renderPanel5(): string {
 
   return `
   <section class="panel" id="panel-5" aria-labelledby="p5-title">
-    <h2 class="panel-title" id="p5-title">5. Why ${MCELIECE_YEARS} Years Matters</h2>
+    <h2 class="panel-title" id="p5-title">5. From 1978 Public-Key Encryption to Classic McEliece</h2>
 
-    <p>The <strong>1978 McEliece construction was public-key encryption</strong>. Today's <strong>Classic McEliece KEM</strong> builds on that code-based line; it was submitted to NIST in 2017. The years below describe research on the underlying construction, not the age of this KEM.</p>
+    <p>The <strong>1978 McEliece construction was public-key encryption</strong>. Today's <strong>Classic McEliece KEM</strong> builds on that code-based line; it was submitted to NIST in 2017. The original proposal was ${MCELIECE_YEARS} calendar years ago. The timeline traces how the design and the evidence changed.</p>
 
     <ul class="timeline" aria-label="Classic McEliece cryptanalysis timeline">
       ${timeline}

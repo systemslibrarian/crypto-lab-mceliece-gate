@@ -6,14 +6,7 @@ export interface KeyComparisonEntry {
 
 export const MCELIECE_348864_PUBLIC_KEY_BYTES = 261120;
 
-/**
- * McEliece (1978) is the origin of the code-based assumption; Kyber/ML-KEM's
- * Module-LWE line starts with the 2017 NIST submission. The page used to hard-code
- * "46 years" in seven places, which was right when it was written and is wrong now.
- * Derive it so the claim cannot drift away from the calendar again.
- */
 export const MCELIECE_ORIGIN_YEAR = 1978;
-export const MLKEM_ORIGIN_YEAR = 2017;
 
 export function yearsSince(year: number, now = new Date().getFullYear()): number {
   return now - year;

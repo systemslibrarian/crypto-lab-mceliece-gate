@@ -218,3 +218,13 @@ test('a different valid toy codeword is labelled as a candidate', async ({ page 
   await expect(result).not.toContainText('Recovered message');
   await expect(page.locator('#btn-encrypt')).toBeDisabled();
 });
+
+test('history dates name the construction or the submission used as their reference', async ({ page }) => {
+  await page.goto('./');
+  const table = page.getByRole('table', { name: 'mceliece348864 vs ML-KEM-512 vs BIKE-L1 vs HQC-128' });
+  await expect(table.getByRole('columnheader', { name: 'Historical reference' })).toBeVisible();
+  await expect(table.getByRole('row').filter({ hasText: 'Classic McEliece' })).toContainText('1978 McEliece PKE proposal');
+  await expect(table.getByRole('row').filter({ hasText: 'ML-KEM-512' })).toContainText('2017 NIST submission');
+  await expect(page.locator('#panel-4')).toContainText('current cryptanalytic evidence for the specific parameter set');
+  await expect(page.locator('#panel-5')).toContainText('1978 McEliece construction was public-key encryption');
+});
