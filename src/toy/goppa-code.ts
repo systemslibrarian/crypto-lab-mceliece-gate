@@ -277,7 +277,7 @@ export function pattersonDecode(code: ToyGoppaCode, received: number[]): DecodeT
   const { g } = code;
   const syndrome = syndromePolynomial(code, received);
 
-  // No syndrome ⇒ already a codeword (zero errors).
+  // A zero syndrome establishes code membership, so the decoder changes no bits.
   if (isZero(syndrome)) {
     const corrected = received.slice();
     return {

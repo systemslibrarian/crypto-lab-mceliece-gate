@@ -962,19 +962,21 @@ function initPanel3(code: ToyGoppaCode): void {
       const decoded = trace.success;
       const originalCodeword = decoded && trace.corrected.every((bit, i) => bit === original.codeword[i]);
       const weight = currentWeight();
+      const zeroSyndrome = trace.T === null;
       show("out-decap", `
-        <p class="pchain-intro">Patterson turns the errors into the <em>roots of a polynomial</em>. Each step below moves closer to a polynomial whose roots are the error positions — ${originalCodeword ? "which is what happened here" : "but past the correction radius these roots need not locate the errors Alice actually sent"} — open “why this step” to see what each transform buys you.</p>
+        ${zeroSyndrome ? "" : `<p class="pchain-intro">Patterson looks for an error locator whose roots identify bit corrections. Open “why this step” to see how each transform contributes. Past the correction radius, the locator may describe a correction to a different codeword.</p>`}
         ${renderPattersonStep(
-          "Syndrome S(z) = Σ 1/(z−α<sub>i</sub>):",
+          "Syndrome S(z) = Σ<sub>error positions i</sub> 1/(z−α<sub>i</sub>) mod g:",
           polyStr(trace.syndrome),
           "the error's parity signature",
-          "S(z) is the syndrome expressed as a polynomial: it depends only on <em>where</em> the errors are, not on the message. It is the fingerprint the parity check leaves — everything that follows is extracting the error positions back out of this one polynomial."
+          "The transmitted codeword contributes zero to the syndrome, so the syndrome depends on the error pattern. Different patterns can share a syndrome. The correction-radius guarantee lets the decoder distinguish the patterns in range."
         )}
+        ${zeroSyndrome ? `<p class="pchain-intro">Zero syndrome: the received vector is already a codeword. Code membership alone cannot identify Alice’s original codeword. The decoder skips inversion, square root and the Euclidean split. The decoder uses the constant locator σ(z) = 1 and flips no bits.</p>` : ""}
         ${trace.T ? renderPattersonStep(
           "T(z) = S(z)<sup>−1</sup> mod g:",
           polyStr(trace.T),
-          "invert so errors become roots",
-          "Inverting the syndrome modulo the Goppa polynomial g(z) flips the problem inside-out: the error positions, which were poles of S, become things we can solve for as roots. This is the move that makes the trapdoor work — it needs g(z), which only the key holder has."
+          "prepare the key equation",
+          "The decoder uses the private Goppa polynomial g(z) to invert the nonzero syndrome. This produces an input to the square-root and split steps. The resulting locator, computed after those steps, is what the decoder evaluates for roots."
         ) : ""}
         ${trace.R ? renderPattersonStep(
           "R(z) = √(T+z) mod g:",
@@ -982,7 +984,7 @@ function initPanel3(code: ToyGoppaCode): void {
           "factor the locator into a solvable size",
           "Taking the square root of T(z)+z (a real operation in a characteristic-2 field) sets up a split via the extended Euclidean algorithm into two smaller polynomials α and β. Splitting keeps their degrees within the correction radius t, so the locator we build next is guaranteed solvable when there are ≤ t errors."
         ) : ""}
-        ${renderPattersonStep(
+        ${zeroSyndrome ? "" : renderPattersonStep(
           "Error locator σ(z) = α² + z·β²:",
           polyStr(trace.sigma),
           "the polynomial whose roots ARE the error positions",

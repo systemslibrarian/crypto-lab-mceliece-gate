@@ -188,10 +188,18 @@ test('recovering the original codeword can still give a different secret', async
   while (await errors.count()) await errors.first().click();
   await expect(page.locator('#ct-weight')).toHaveText('0');
   await page.locator('#btn-decap').click();
+  const trace = page.locator('#out-decap');
+  await expect(trace).toContainText('Zero syndrome: the received vector is already a codeword.');
+  await expect(trace).toContainText('The decoder skips inversion, square root and the Euclidean split.');
+  await expect(trace).toContainText('The decoder uses the constant locator σ(z) = 1 and flips no bits.');
+  await expect(trace.locator('.pstep')).toHaveCount(1);
   await expect(page.locator('#out-decap')).toContainText('Original codeword recovered, but the error pattern changed');
   await expect(page.locator('#out-decap')).toContainText('Recovered message');
   await expect(page.locator('#out-decap')).not.toContainText('different codeword');
   await expect(page.locator('#btn-encrypt')).toBeDisabled();
+  const { violations } = await new AxeBuilder({ page }).include('#out-decap')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
 });
 
 test('a different valid toy codeword is labelled as a candidate', async ({ page }) => {
@@ -213,6 +221,8 @@ test('a different valid toy codeword is labelled as a candidate', async ({ page 
   await expect(page.locator('#ct-weight')).not.toHaveText('0');
   await page.locator('#btn-decap').click();
   const result = page.locator('#out-decap');
+  await expect(result).toContainText('Zero syndrome: the received vector is already a codeword.');
+  await expect(result).toContainText('Code membership alone cannot identify Alice’s original codeword.');
   await expect(result).toContainText('Decoded to a different codeword');
   await expect(result).toContainText('Message decoded from the different codeword');
   await expect(result).not.toContainText('Recovered message');
