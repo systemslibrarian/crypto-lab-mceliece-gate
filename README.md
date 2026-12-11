@@ -57,7 +57,7 @@ being deployed.
 ## Real-World Usage
 
 - **NIST Round 4 outcome ([NIST IR 8545, March 2025](https://csrc.nist.gov/pubs/ir/8545/final)):** NIST selected HQC for standardization and cited public-key size and limited adoption interest in its decision on Classic McEliece. At the time, ISO work was ongoing. The [Classic McEliece project’s ISO history](https://classic.mceliece.org/iso.html) records publication of the ISO/IEC standard in June 2026.
-- **PQCRYPTO EU project:** recommended Classic McEliece as the conservative KEM of choice in its 2015 post-quantum migration guidance for high-value data.
+- **PQCRYPTO EU project (September 2015):** its [initial recommendations, §4](https://pqcrypto.eu.org/docs/initial-recommendations.pdf#page=8) list McBits’ binary-Goppa McEliece parameters (n = 6,960, k = 5,413, t = 119) under public-key encryption. The later Classic McEliece KEM submission to NIST dates to 2017.
 - **Open Quantum Safe (liboqs):** the [liboqs README](https://github.com/open-quantum-safe/liboqs/blob/main/README.md) lists Classic McEliece among its KEMs (implementation sourced from PQClean), describes the library as meant for research and prototyping with prototype TLS integration through the OQS OpenSSL 3 provider, and states that it does not recommend relying on the library in production.
 - **German BSI guidance:** earlier TR-02102-1 recommendations covered hybrid use; the [October 1, 2026 notice](https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/Classic-McEliece_261001.html) now advises against new McEliece developments and planned applications. This does not establish a practical attack on its recommended parameter sets.
 

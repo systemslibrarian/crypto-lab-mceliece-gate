@@ -156,3 +156,45 @@ test('student review: a zero syndrome proves code membership and every matrix ha
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(result.violations).toEqual([]);
 });
+
+test('student review: encapsulation keeps focus and accepts one request while pending', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  await page.evaluate(() => {
+    const digest = crypto.subtle.digest.bind(crypto.subtle);
+    crypto.subtle.digest = async (algorithm, data) => {
+      const calls = Number(document.body.dataset.digestCalls ?? 0) + 1;
+      document.body.dataset.digestCalls = String(calls);
+      if (calls === 1) {
+        await new Promise<void>((resolve) => {
+          document.addEventListener('finish-first-digest', () => resolve(), { once: true });
+        });
+        throw new Error('Classroom digest failed');
+      }
+      return digest(algorithm, data);
+    };
+  });
+  const encapsulate = page.getByRole('button', { name: 'Encapsulate: run encapsulation' });
+  const status = page.locator('#aria-live-status');
+  await encapsulate.press('Enter');
+  await expect(page.locator('body')).toHaveAttribute('data-digest-calls', '1');
+  await expect(status).toHaveText('Encapsulating…');
+  await expect(encapsulate).toBeFocused();
+  await expect(encapsulate).toHaveAttribute('aria-busy', 'true');
+  await page.keyboard.press('Space');
+  await expect(page.locator('body')).toHaveAttribute('data-digest-calls', '1');
+  await expect(page.locator('#out-encap')).toBeEmpty();
+  await page.evaluate(() => document.dispatchEvent(new Event('finish-first-digest')));
+  await expect(page.locator('#error-status')).toHaveText('Classroom digest failed');
+  await expect(status).toHaveText('Encapsulation did not complete.');
+  await expect(encapsulate).toBeFocused();
+  await expect(encapsulate).toBeEnabled();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#ct-weight')).toHaveText('2');
+  await expect(encapsulate).toBeFocused();
+  await expect(page.locator('body')).toHaveAttribute('data-digest-calls', '2');
+
+  const result = await new AxeBuilder({ page }).include('#step-encap')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
+});

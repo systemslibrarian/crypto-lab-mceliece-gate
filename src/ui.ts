@@ -882,7 +882,9 @@ function initPanel3(code: ToyGoppaCode): void {
 
   // Step 1: Encapsulate
   btnEncap.addEventListener("click", async () => {
-    btnEncap.disabled = true;
+    if (btnEncap.getAttribute("aria-busy") === "true") return;
+    btnEncap.setAttribute("aria-busy", "true");
+    btnEncap.setAttribute("aria-disabled", "true");
     btnTamper.disabled = true;
     enc = null;
     channel = [];
@@ -900,8 +902,10 @@ function initPanel3(code: ToyGoppaCode): void {
       setStatus(`Encapsulated. ${enc.errorPositions.length} errors injected. Proceed to decapsulation.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Encapsulation failed");
+      setStatus("Encapsulation did not complete.");
     } finally {
-      btnEncap.disabled = false;
+      btnEncap.removeAttribute("aria-busy");
+      btnEncap.removeAttribute("aria-disabled");
     }
   });
 
