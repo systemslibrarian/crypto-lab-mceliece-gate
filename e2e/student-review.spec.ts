@@ -1,6 +1,21 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test('student review: research cost models account for the same computation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  const note = page.locator('#research-cost-model');
+  await expect(note).toContainText('same estimated computation');
+  await expect(note).toContainText('28–30 in the base-2 exponent');
+  await expect(note).toContainText('charge for memory differently');
+  await expect(note).toContainText('measures only its toy calculation');
+  const { violations } = await new AxeBuilder({ page })
+    .include('#research-cost-model')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(violations).toEqual([]);
+});
+
 test('student review: an empty AES payload has a tag and retry retires the old result', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./');
