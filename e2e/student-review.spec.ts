@@ -8,6 +8,9 @@ test('student review: research cost models account for the same computation', as
   await expect(note).toContainText('same estimated computation');
   await expect(note).toContainText('28–30 in the base-2 exponent');
   await expect(note).toContainText('charge for memory differently');
+  await expect(note).toContainText('For mceliece348864, the estimated gap below its targeted NIST level is comparable to the spread between models');
+  await expect(note).toContainText('For the four larger submitted sets, every model leaves the estimate far below the targeted level');
+  await expect(note).toContainText('Both conclusions depend on the full-size assumptions');
   await expect(note).toContainText('measures only its toy calculation');
   const { violations } = await new AxeBuilder({ page })
     .include('#research-cost-model')
