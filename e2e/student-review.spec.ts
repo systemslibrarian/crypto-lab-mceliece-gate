@@ -216,3 +216,20 @@ test('student review: encapsulation keeps focus and accepts one request while pe
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(result.violations).toEqual([]);
 });
+
+test('student review: distinguishes all-post-quantum and traditional hybrids', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+
+  const panel = page.locator('#panel-4');
+  const hybrid = panel.getByRole('listitem').filter({ hasText: 'Hybrid key-establishment designs' });
+  await expect(hybrid).toContainText('Classic McEliece plus ML-KEM combines two post-quantum components');
+  await expect(hybrid).toContainText('includes a traditional component, such as elliptic-curve Diffie–Hellman');
+  await expect(hybrid).toContainText('Both designs require a combiner');
+  await expect(hybrid).toContainText('avoid for new applications (BSI)');
+  await expect(panel.getByRole('link', { name: 'RFC 9794 §3' }))
+    .toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc9794.html#section-3');
+  const { violations } = await new AxeBuilder({ page }).include('#panel-4')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(violations).toEqual([]);
+});

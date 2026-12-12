@@ -19,7 +19,7 @@ For a given parameter set, the nonzero-operation count with free memory and the 
 - **Studying long-horizon archival encryption:** explore code-based diversity and its costs; BSI currently advises against selecting Classic McEliece for new applications.
 - **Studying high-assurance government or defense designs:** examine historical McEliece use cases alongside the October 2026 BSI restriction on new applications.
 - **Store-now / decrypt-later threat models:** study classical structural research as well as quantum attacks; this educational example is not a recommendation to deploy McEliece.
-- **Hybrid design education:** compare distinct assumptions and combiner requirements while respecting BSI’s advice against new McEliece applications.
+- **Hybrid design education:** Classic McEliece and ML-KEM are both post-quantum components with different assumptions. A post-quantum/traditional hybrid also needs a traditional component, for example elliptic-curve Diffie–Hellman. Both designs require a combiner. See [RFC 9794 §3](https://www.rfc-editor.org/rfc/rfc9794.html#section-3). BSI advises against new applications of Classic McEliece.
 - **Not for bandwidth-constrained TLS or IoT:** a 261 KB public key is prohibitive in handshake protocols or constrained devices — use ML-KEM (FIPS 203) instead.
 - **Do NOT treat this as production McEliece:** it is a teaching demo running a toy GF(2⁴) Goppa code, not constant-time, and not the full submitted KEM API.
 

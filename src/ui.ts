@@ -528,7 +528,7 @@ function renderUseCases(): string {
   const cases = [
     { title: "Long-term archival encryption", desc: "Data that must remain secret for 50+ years. Evaluate structural-attack estimates and algorithmic diversity as well as key size.", rec: "moderate", recLabel: "McEliece: avoid for new applications (BSI)" },
     { title: "Government / military high-assurance", desc: "Maximum cryptanalytic confidence required. Review current attack estimates and deployment guidance before choosing parameters.", rec: "moderate", recLabel: "McEliece: avoid for new applications (BSI)" },
-    { title: "Hybrid PQ where key size is acceptable", desc: "Combined classical + PQ deployment. McEliece adds a code-based assumption alongside lattice-based.", rec: "moderate", recLabel: "McEliece: avoid for new applications (BSI)" },
+    { title: "Hybrid key-establishment designs", desc: "Classic McEliece plus ML-KEM combines two post-quantum components with different assumptions. A post-quantum/traditional hybrid instead includes a traditional component, such as elliptic-curve Diffie–Hellman. Both designs require a combiner.", rec: "moderate", recLabel: "McEliece: avoid for new applications (BSI)" },
     { title: "Store now, decrypt later threat model", desc: "Adversary records today, breaks crypto later. Code-based diversity can help, but evaluate current structural-attack estimates and key size.", rec: "moderate", recLabel: "McEliece: avoid for new applications (BSI)" },
     { title: "General TLS / web traffic", desc: "Latency and bandwidth constrained. ML-KEM is the practical choice here.", rec: "weak", recLabel: "McEliece: poor fit — use ML-KEM" },
     { title: "IoT / constrained devices", desc: "Memory and bandwidth extremely limited. McEliece key sizes are prohibitive.", rec: "weak", recLabel: "McEliece: poor fit — use ML-KEM" }
@@ -576,6 +576,7 @@ function renderPanel4(): string {
     <div class="callout" role="note" data-testid="bsi-guidance"><strong>BSI deployment guidance — October 1, 2026:</strong> <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/Classic-McEliece_261001.html" target="_blank" rel="noopener noreferrer">BSI advises against using Classic McEliece in new developments or when planning new cryptographic applications.</a> BSI reports no current practical attack on its recommended parameter sets. This is deployment guidance, not an ISO withdrawal or a change to NIST’s 2025 decision; earlier TR-02102-1 recommendations were limited to hybrid use.</div>
 
     <h3 class="panel-subtitle">Historical Use Cases and Current Deployment Guidance</h3>
+    <p>See <a href="https://www.rfc-editor.org/rfc/rfc9794.html#section-3">RFC 9794 §3</a> for the distinction between post-quantum/traditional and all-post-quantum hybrids.</p>
     <div class="use-case-grid" role="list" aria-label="Use case matrix">
       ${renderUseCases()}
     </div>
