@@ -126,8 +126,8 @@ describe("UI integration (jsdom)", () => {
 
     const caption = () => document.getElementById("scramble-caption")?.textContent ?? "";
     const structured = caption();
-    expect(structured).toContain("just systematic form");
-    expect(structured).toContain("Classic McEliece publishes its key that way");
+    expect(structured).toContain("The rightmost 8 columns form an identity matrix");
+    expect(structured).toContain("non-identity block of a systematic parity-check matrix");
     expect(structured).toMatch(/support L and polynomial g/);
 
     const note = root.textContent ?? "";
@@ -136,6 +136,8 @@ describe("UI integration (jsdom)", () => {
     (document.getElementById("scramble-atk") as HTMLButtonElement).click();
     const attacker = caption();
     expect(attacker).toContain("relies on (L, g) staying hidden");
+    (document.getElementById("scramble-bob") as HTMLButtonElement).click();
+    expect(caption().trim()).toBe(structured.trim());
 
     expect(root.textContent ?? "").not.toContain("the systematic structure Bob's trapdoor relies on");
   });

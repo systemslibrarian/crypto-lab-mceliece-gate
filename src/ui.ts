@@ -239,6 +239,10 @@ function renderMatrixGrid(rows: number[][], label: string, rowsExpanded = false)
   <details class="matrix-rows"${rowsExpanded ? " open" : ""}><summary>Read matrix rows as text</summary><pre>${renderBinMatrix(rows)}</pre></details>`;
 }
 
+function structuredGeneratorCaption(code: ToyGoppaCode, setBits: number): string {
+  return `<strong>Structured G (${code.k}×${code.n}).</strong> The rightmost ${code.k} columns form an identity matrix. They are the information positions in this systematic generator. Bob's trapdoor is the Goppa support <em>L</em> and polynomial <em>g</em>. Classic McEliece instead encodes the non-identity block of a systematic parity-check matrix. Total set bits: ${setBits}.`;
+}
+
 /**
  * S·G·P scrambling, shown for real. Renders the structured generator G that
  * Bob holds and, on toggle, the scrambled public generator G_pub = S·G·P the
@@ -262,7 +266,7 @@ function renderScrambleView(code: ToyGoppaCode, sc: ScrambledGenerator): string 
         ${renderMatrixGrid(code.generator, `Structured generator G, ${code.k} by ${code.n}, filled cells are ones`)}
       </div>
       <p class="scramble-caption" id="scramble-caption" aria-live="polite">
-        <strong>Structured G (${code.k}×${code.n}).</strong> Note the tidy identity block on the left: that is just systematic form, a layout anyone can restore from a public matrix by Gaussian elimination — Classic McEliece publishes its key that way. Bob's trapdoor is the Goppa structure (support L and polynomial g) behind the right-hand columns. Total set bits: ${onesG}.
+        ${structuredGeneratorCaption(code, onesG)}
       </p>
     </div>
     <p class="panel-note">S is invertible, so multiplying by it only re-expresses the same set of codewords; P just relabels bit positions. The obvious structure is <em>hidden</em>, not destroyed. A matrix looking random in this toy display does not prove computational indistinguishability: structural attacks may use patterns the display cannot show. (Attacker's G<sub>pub</sub> has ${onesPub} set bits, and the tidy identity block is gone — but losing that block is a change of layout, not the hiding: what has to stay secret is which Goppa code this is.)</p>
@@ -751,7 +755,7 @@ function initScrambleView(code: ToyGoppaCode, sc: ScrambledGenerator): void {
       btn: bob,
       matrix: code.generator,
       label: `Structured generator G, ${code.k} by ${code.n}`,
-      caption: `<strong>Structured G (${code.k}×${code.n}).</strong> Note the tidy identity block on the left: that is just systematic form, a layout anyone can restore from a public matrix by Gaussian elimination — Classic McEliece publishes its key that way. Bob's trapdoor is the Goppa structure (support L and polynomial g) behind the right-hand columns. Total set bits: ${ones(code.generator)}.`
+      caption: structuredGeneratorCaption(code, ones(code.generator))
     },
     mixed: {
       btn: mixed,

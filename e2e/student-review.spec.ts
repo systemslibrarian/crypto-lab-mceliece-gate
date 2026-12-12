@@ -154,10 +154,14 @@ test('student review: a zero syndrome proves code membership and every matrix ha
 
   const view = page.locator('#scramble-view');
   const summary = view.getByText('Read matrix rows as text');
+  expect(generator.map((row) => row.slice(8))).toEqual(
+    Array.from({ length: 8 }, (_, row) => Array.from({ length: 8 }, (_, col) => Number(row === col)))
+  );
   await summary.focus();
   await summary.press('Enter');
   await expect(view.locator('details pre')).toBeVisible();
   expect(readRows(await view.locator('details pre').innerText())).toEqual(generator);
+  await expect(view.locator('#scramble-caption')).toContainText('The rightmost 8 columns form an identity matrix');
   const rowMix = page.locator('#scramble-mixed');
   await rowMix.press('Enter');
   await expect(rowMix).toHaveAttribute('aria-pressed', 'true');
@@ -167,6 +171,7 @@ test('student review: a zero syndrome proves code membership and every matrix ha
   await view.locator('#scramble-bob').press('Enter');
   await expect(view.locator('details pre')).toBeVisible();
   expect(readRows(await view.locator('details pre').innerText())).toEqual(generator);
+  await expect(view.locator('#scramble-caption')).toContainText('The rightmost 8 columns form an identity matrix');
   await summary.press('Enter');
   await view.locator('#scramble-mixed').press('Enter');
   await expect(view.locator('details pre')).toBeHidden();
