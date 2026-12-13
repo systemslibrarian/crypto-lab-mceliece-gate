@@ -33,6 +33,8 @@ A **30-second primer** opens the page, defining the four load-bearing terms in n
 
 The comparison uses **2,241 bytes** for the HQC-128/HQC-1 public key and **4,433 bytes** for its ciphertext, from the [HQC team's 12 October 2026 specification, Table 9](https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf). The cycle counts remain archived Round 3 reference benchmarks; they are labeled separately from these current sizes and are not benchmarks of the revised HQC specification. HQC is selected for NIST standardization, while BIKE and Classic McEliece were not selected in NIST's 2025 Round 4 decision.
 
+Panel 3 hashes one message byte followed by two error-vector bytes, packed least-significant bit first within each byte. The hex result previews the first eight digest bytes. The 8-bit message and exact-weight-two error vector have only 30,720 possible pairs. This classroom bound applies even when the wrap uses AES-256-GCM.
+
 See **[LIMITATIONS.md](LIMITATIONS.md)** for a precise breakdown of what is cryptographically real versus simulated.
 
 ## What Can Go Wrong
@@ -40,7 +42,7 @@ See **[LIMITATIONS.md](LIMITATIONS.md)** for a precise breakdown of what is cryp
 - **Key reuse across encapsulations:** the KEM permits reuse of a public key, but many sessions under one key can lower the generic multi-instance decoding work factor (see [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/)). Each encapsulation must sample fresh randomness; reusing an error vector can undermine the KEM's security. Rotation limits the multi-instance effect but does not address structural key recovery.
 - **Public key substitution (no binding to identity):** Classic McEliece KEMs do not authenticate the public key — an attacker who can substitute their own key performs a classic MitM. Key infrastructure (certificates, pre-shared fingerprints) must bind the public key to an identity.
 - **Parameter set downgrade:** mceliece348864 was submitted at NIST Level 1 using the then-known attack estimates. Protocol negotiation that allows fallback to smaller (non-submitted) parameters further undermines security; the 2026 structural estimates also require separate consideration for the submitted sets.
-- **Teaching model — this demo is not production McEliece:** the interactive code runs a genuine binary Goppa code with real Patterson decoding, but at toy GF(2⁴) parameters (n=16, k=8, t=2) so it is breakable by hand. It is not constant-time, does not implement the full submitted KEM API (implicit rejection / KDF), and the production-scale key bytes shown in Panel 2 are simulated at the exact specified size. See [LIMITATIONS.md](LIMITATIONS.md).
+- **Teaching model:** the interactive code runs a binary Goppa code with Patterson decoding at GF(2⁴) parameters (n=16, k=8, t=2). It exposes variable-time steps, has its own toy key derivation, and omits implicit rejection. Panel 2 labels the specified public-key size and shows a simulated excerpt. See [LIMITATIONS.md](LIMITATIONS.md).
 - **Memory exposure of the private key:** 261,120 bytes (255 KiB or 261.12 kB) is the size of the mceliece348864 *public* key; its private key is 6,492 bytes ([Classic McEliece guide for implementors, 23 October 2022, Table 1](https://classic.mceliece.org/mceliece-impl-20221023.pdf)). The private key is small but long-lived; insecure memory handling (logging, serialization to localStorage, XHR transmission) exposes the trapdoor on any system that touches it.
 
 ### Teaching format and implementation scope

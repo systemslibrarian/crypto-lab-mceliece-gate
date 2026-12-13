@@ -13,7 +13,9 @@ and which are illustrative, so it can be trusted by a technical audience.
 - **Patterson decoding.** `pattersonDecode` is the real algorithm: syndrome
   polynomial `S(z) = Σ 1/(z − αᵢ) mod g`, inverse, square root in
   `GF(16)[z]/g(z)`, the extended-Euclidean split, and the error locator
-  `σ(z) = α(z)² + z·β(z)²`. Its roots are the error positions.
+  `σ(z) = α(z)² + z·β(z)²`. Within the correction radius the roots
+  identify the flipped positions. Beyond it the roots describe candidate
+  corrections, and decoding may fail or select another codeword.
 - **The toy trapdoor gap.** The same ciphertext is decoded two ways: with `(L, g)`
   via Patterson and without it via brute-force syndrome decoding. This shows
   the toy generic-decoding contrast, not a proof that production masked Goppa

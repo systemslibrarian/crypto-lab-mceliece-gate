@@ -128,17 +128,15 @@ function renderPattersonStep(
 /**
  * σ(z) evaluated over the whole support set.
  *
- * When decoding succeeded the roots ARE the error positions. When it did not —
- * i.e. the corrected vector is not a codeword, which is the case in every
- * over-radius state — they are merely the roots of a locator that had no valid
- * solution to find, so the column must not assert a bit was flipped there.
+ * Only a correction back to the original codeword identifies the actual
+ * flipped positions in this walkthrough.
  */
-function renderSigmaTable(code: ToyGoppaCode, sigma: Poly, decoded: boolean): string {
+function renderSigmaTable(code: ToyGoppaCode, sigma: Poly, originalCodeword: boolean): string {
   const rows = code.support
     .map((a, i) => {
       const v = polyEval(sigma, a);
       const root = v === 0;
-      const mark = root ? (decoded ? "✓ error" : "root — not a located error") : "—";
+      const mark = root ? (originalCodeword ? "✓ error" : "candidate root") : "—";
       return `<tr class="${root ? "row-root" : ""}">
         <th scope="row">${i}</th>
         <td>${toNibble(a)}</td>
@@ -147,15 +145,18 @@ function renderSigmaTable(code: ToyGoppaCode, sigma: Poly, decoded: boolean): st
       </tr>`;
     })
     .join("");
-  const summary = decoded
+  const summary = originalCodeword
     ? "Show σ(z) evaluated over every support element α<sub>i</sub> — this is how the trapdoor locates errors"
-    : "Show σ(z) evaluated over every support element α<sub>i</sub> — decoding failed, so these roots do not mark real errors";
+    : "Show σ(z) evaluated over every support element α<sub>i</sub> — roots are candidate corrections";
+  const caption = originalCodeword
+    ? "σ(z) evaluated at each support element. Zero values mark the flipped positions."
+    : "σ(z) evaluated at each support element. Zero values mark candidate corrections.";
   return `
   <details class="sigma-details">
     <summary>${summary}</summary>
     <div class="table-wrap" role="region" aria-label="Error locator evaluated over the support set" tabindex="0">
       <table class="sigma-table">
-        <caption class="sr-only">σ(z) evaluated at each support element; zero values mark error positions</caption>
+        <caption class="sr-only">${caption}</caption>
         <thead><tr><th scope="col">i</th><th scope="col">α<sub>i</sub></th><th scope="col">σ(α<sub>i</sub>)</th><th scope="col">root?</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
@@ -427,6 +428,7 @@ function renderPanel2(): string {
 
 function renderPanel3(code: ToyGoppaCode): string {
   const toySpace = syndromeSearchSpace(code.n, code.t);
+  const toySecretInputs = 2 ** code.k * (toySpace - syndromeSearchSpace(code.n, code.t - 1));
   const submitted = CLASSIC_MCELIECE_PARAMS[0];
   const boundedPatterns = syndromeSearchSpace(submitted.n, submitted.t);
   const exactWeightPatterns = boundedPatterns - syndromeSearchSpace(submitted.n, submitted.t - 1);
@@ -438,6 +440,7 @@ function renderPanel3(code: ToyGoppaCode): string {
     <p>This runs the <strong>real Goppa code from Panel&nbsp;1</strong> as a key-encapsulation mechanism. Alice picks a random message <code>m</code> and a weight-${code.t} error <code>e</code>, sends <code>C = m·G ⊕ e</code>, and the shared secret is <code>SHA-256(m ‖ e)</code>. Bob's trapdoor (L, g) lets him use Patterson decoding and derive the same secret for an unmodified ciphertext. Step&nbsp;3 compares this with exhaustive search over the small set of candidate error patterns.</p>
 
     <p class="panel-note" id="toy-kem-boundary"><strong>Teaching KEM boundary:</strong> this panel uses the unscrambled generator and a noisy codeword. The submitted Classic McEliece KEM transmits a syndrome and uses specified key derivation and implicit rejection. The larger parameter sizes in Panel&nbsp;2 do not change this panel's algorithms.</p>
+    <p class="panel-note" id="toy-secret-encoding"><strong>Check the toy digest:</strong> Pack the message bits into one byte and the error-vector bits into two bytes, least-significant bit first within each byte. SHA-256 hashes those three bytes in that order. The result shows the first 8 of 32 digest bytes. The classroom input has only ${toySecretInputs.toLocaleString()} possible message-and-error pairs, so its security is limited by those inputs even when the wrap uses AES-256-GCM.</p>
     <p class="panel-note" id="implementation-boundary"><strong>Implementation security:</strong> this browser's Patterson trace is intentionally visible and variable-time. Production decoders can use other designs, including hardware designs that trade latency, area and implementation behavior. Separate evaluation is needed for timing and for physical leakage such as power. <a href="https://opencryptology.org/2025/2043">Alexei, Choudary and Drăgoi</a> describe leakage in specific unprotected Berlekamp–Massey implementations. That evidence applies to those implementations. See <a href="https://doi.org/10.46586/tches.v2024.i2.403-425">Fallnich et al. for decoder engineering</a>.</p>
 
     <div id="aria-live-status" class="aria-status" role="status" aria-live="polite"></div>
@@ -463,7 +466,7 @@ function renderPanel3(code: ToyGoppaCode): string {
         <span class="step-number" aria-hidden="true">2</span>
         <span class="step-title">Decapsulation (Bob — has the trapdoor)</span>
       </div>
-      <p>Patterson's algorithm: build syndrome S(z), invert it, take a square root, split via the extended Euclidean algorithm, and form the error locator σ(z). Its roots are the error positions.</p>
+      <p>For a nonzero syndrome, Patterson's algorithm inverts S(z), takes a square root, splits via the extended Euclidean algorithm, and forms the error locator σ(z). Within the correction radius, its roots identify the flipped positions.</p>
       <div class="btn-row">
         <button id="btn-decap" class="btn btn-primary" type="button" disabled aria-label="Decapsulate: run Patterson decapsulation">Decapsulate</button>
       </div>
@@ -1000,7 +1003,7 @@ function initPanel3(code: ToyGoppaCode): void {
         ${zeroSyndrome ? "" : renderPattersonStep(
           "Error locator σ(z) = α² + z·β²:",
           polyStr(trace.sigma),
-          "the polynomial whose roots ARE the error positions",
+          originalCodeword ? "identify the flipped positions" : "locate candidate corrections",
           originalCodeword
             ? "This is the payoff. σ(z) is assembled from the split so that σ(α<sub>i</sub>) = 0 exactly at the support elements α<sub>i</sub> where an error occurred. Evaluate it across the support set (table below) and every zero points at a flipped bit — errors located, no searching required."
             : "That correspondence — σ(α<sub>i</sub>) = 0 exactly where an error occurred — holds only when the error weight is at most t. Past that radius the roots are only candidates. If subtracting them gives a zero syndrome, the result is a codeword, but it may be a different codeword from the one Alice sent."

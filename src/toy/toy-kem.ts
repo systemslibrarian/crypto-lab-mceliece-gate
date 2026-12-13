@@ -8,8 +8,8 @@
      Decapsulate (Bob):    Patterson-decode C → recover (m, e)
                            shared key  K = SHA-256(m ‖ e)
 
-   This mirrors how Classic McEliece derives a session key from a
-   decoded error vector — only the parameters are toy-sized.
+   The submitted Classic McEliece KEM sends a syndrome and applies
+   its own key derivation and implicit-rejection rules.
    ================================================================ */
 
 import {

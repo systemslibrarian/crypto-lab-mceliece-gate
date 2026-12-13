@@ -1,5 +1,39 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { createHash } from 'node:crypto';
+
+test('the ordinary toy digest matches its exact input bytes and preview', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('.');
+  const encoding = page.locator('#toy-secret-encoding');
+  await expect(encoding).toContainText('30,720 possible message-and-error pairs');
+  await expect(encoding).toContainText('first 8 of 32 digest bytes');
+  await expect(page.locator('#btn-decap')).toBeDisabled();
+  await page.locator('#btn-encap').press('Enter');
+  const output = page.locator('#out-encap');
+  const ciphertext = output.locator('.bit-btn');
+  await expect(ciphertext).toHaveCount(16);
+  const bits = await output.locator('.bit-cell').allTextContents();
+  const message = bits.slice(0, 8).reduce((byte, bit, index) => byte | (Number(bit) << index), 0);
+  const error = (await ciphertext.evaluateAll(buttons => buttons.map(b => b.getAttribute('aria-pressed') === 'true')))
+    .reduce((word, bit, index) => word | (Number(bit) << index), 0);
+  const prefix = createHash('sha256').update(Buffer.from([message, error & 255, error >> 8]))
+    .digest('hex').slice(0, 16);
+  await expect(output).toContainText(prefix);
+
+  await page.locator('#btn-decap').press('Enter');
+  const result = page.locator('#out-decap');
+  await expect(result).toContainText('K_A == K_B');
+  await expect(result).toContainText(prefix);
+  await result.locator('.sigma-details summary').press('Enter');
+  await expect(result.locator('caption')).toContainText('Zero values mark the flipped positions');
+  const scan = await new AxeBuilder({ page }).include('#toy-secret-encoding').include('#out-decap')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
+  await ciphertext.first().press('Enter');
+  await expect(result).not.toContainText('K_A == K_B');
+  await expect(page.locator('#btn-encrypt')).toBeDisabled();
+});
 
 test('key-size prose is derived from named fixed examples', async ({ page }) => {
   await page.goto('.');
