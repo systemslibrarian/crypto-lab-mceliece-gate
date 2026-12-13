@@ -237,4 +237,13 @@ test('history dates name the construction or the submission used as their refere
   await expect(table.getByRole('row').filter({ hasText: 'ML-KEM-512' })).toContainText('2017 NIST submission');
   await expect(page.locator('#panel-4')).toContainText('current cryptanalytic evidence for the specific parameter set');
   await expect(page.locator('#panel-5')).toContainText('1978 McEliece construction was public-key encryption');
+  const milestone = page.locator('#panel-5 .timeline-item').filter({ hasText: 'Hemmert and Wiemers' });
+  await expect(milestone).toContainText('August 2026');
+  await expect(milestone).toContainText('experiments use smaller parameters');
+  await expect(milestone).toContainText('estimates the cost of distinguishing and does not recover private keys');
+  const source = page.getByRole('link', { name: /Hemmert and Wiemers/ });
+  await expect(source).toHaveAttribute('href', 'https://doi.org/10.1007/978-3-032-35398-6_7');
+  const axe = await new AxeBuilder({ page }).include('#panel-5')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(axe.violations).toEqual([]);
 });

@@ -599,6 +599,7 @@ function renderPanel5(): string {
     { year: "2022", text: "NIST selects CRYSTALS-Kyber for standardization; it later becomes ML-KEM in FIPS 203 (2024). Classic McEliece continues as a Round 4 candidate." },
     { year: "2025", text: "NIST IR 8545 selects HQC for standardization, not Classic McEliece. The report describes ISO work then in progress." },
     { year: "June 2026", text: "ISO/IEC standardizes Classic McEliece in Amendment 2 to ISO/IEC 18033-2. This is a separate decision from NIST’s selection of HQC." },
+    { year: "August 2026", text: "Hemmert and Wiemers publish a distinguisher at CRYPTO 2026. It tells certain alternant and Goppa codes apart from general linear codes. Their experiments use smaller parameters. Their Classic McEliece analysis estimates the cost of distinguishing and does not recover private keys." },
     { year: "October 2026", text: "Weis (ePrint 2026/1984) estimates structural key recovery below generic ISD costs for the candidate sets. A toy key is recovered; full-size estimates include heuristics and do not show a practical break." },
     { year: "November 24, 2026", text: "In their revised preprint, Chai and Fan report recovering private keys for three more public TII Track-2 challenges (TII-237, TII-235 and TII-185). Practical key recovery at Classic McEliece parameters remains undemonstrated. The full-size costs in the October entry are heuristic estimates. The browser runs only the toy GF(16) Goppa demonstration." }
   ];
@@ -618,6 +619,7 @@ function renderPanel5(): string {
     <ul class="timeline" aria-label="Classic McEliece cryptanalysis timeline">
       ${timeline}
     </ul>
+    <p class="panel-note">For the August milestone, see <a href="https://doi.org/10.1007/978-3-032-35398-6_7">Hemmert and Wiemers, <em>Distinguishing Goppa Codes Using Higher-Order Vanishing</em></a>. Distinguishing a code reveals structure. Decoding or recovering a private key requires additional evidence.</p>
 
     <h3 class="panel-subtitle">Known Quantum Attacks</h3>
     <p>For <strong>generic information-set decoding (ISD)</strong>, known quantum improvements provide Grover-like or quantum-walk speedups rather than a known polynomial-time decoder. That is a statement about known generic attacks, not a theorem excluding arbitrary quantum structural attacks. Whether quantum computers materially accelerate the sparse-linear-algebra stage in the newer structural work remains an open question.</p>
