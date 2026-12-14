@@ -1100,9 +1100,11 @@ function initPanel3(code: ToyGoppaCode): void {
       const payloadLength = sealed.ciphertext.length - AES_GCM_TAG_BYTES;
       const payloadPreview = sealed.ciphertext.subarray(0, Math.min(64, payloadLength));
       const tag = sealed.ciphertext.subarray(payloadLength);
+      const isPreview = payloadLength > payloadPreview.length;
+      const previewLabel = isPreview ? `, first ${payloadPreview.length} shown` : "";
       show("out-aes", `
         <p><strong>AES-256-GCM IV (${sealed.iv.length} bytes):</strong> <span class="result-mono">${toHex(sealed.iv)}</span></p>
-        <p><strong>Encrypted payload (${payloadLength} ${payloadLength === 1 ? "byte" : "bytes"}):</strong> <span class="result-mono">${payloadLength === 0 ? "empty" : toHex(payloadPreview)}${payloadLength > payloadPreview.length ? "…" : ""}</span></p>
+        <p><strong>Encrypted payload (${payloadLength} ${payloadLength === 1 ? "byte" : "bytes"}${previewLabel}):</strong> <span class="result-mono">${payloadLength === 0 ? "empty" : toHex(payloadPreview)}${isPreview ? "…" : ""}</span></p>
         <p><strong>Authentication tag (${tag.length} bytes):</strong> <span class="result-mono">${toHex(tag)}</span></p>
         <p><strong>Web Crypto output length:</strong> ${sealed.ciphertext.length} bytes including the tag</p>
         <div id="aes-decrypted"></div>

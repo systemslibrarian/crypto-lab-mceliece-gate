@@ -101,6 +101,40 @@ test('student review: AES wrap uses both parties and distinguishes the payload, 
   expect(result.violations).toEqual([]);
 });
 
+test('student review: long AES payload labels exactly how many bytes are shown', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  await page.locator('#btn-encap').press('Enter');
+  const decapsulate = page.locator('#btn-decap');
+  await expect(decapsulate).toBeEnabled();
+  await decapsulate.press('Enter');
+  const encrypt = page.locator('#btn-encrypt');
+  await expect(encrypt).toBeEnabled();
+  const input = page.locator('#aes-message');
+  const out = page.locator('#out-aes');
+  const open = page.locator('#btn-decrypt');
+  await input.fill('x'.repeat(64));
+  await encrypt.press('Enter');
+  const full = out.locator('p').filter({ hasText: 'Encrypted payload (64 bytes):' });
+  await expect(full.locator('.result-mono')).toHaveText(/^[0-9a-f]{128}$/);
+  await expect(out).toContainText('80 bytes including the tag');
+
+  const longer = 'x'.repeat(63) + 'é';
+  await input.fill(longer);
+  await expect(out).toBeEmpty();
+  await expect(open).toBeDisabled();
+  await encrypt.press('Enter');
+  const preview = out.locator('p').filter({ hasText: 'Encrypted payload (65 bytes, first 64 shown):' });
+  await expect(preview.locator('.result-mono')).toHaveText(/^[0-9a-f]{128}…$/);
+  await expect(out).toContainText('Authentication tag (16 bytes)');
+  await expect(out).toContainText('81 bytes including the tag');
+  await open.press('Enter');
+  await expect(out.locator('#aes-decrypted span')).toHaveText(longer);
+  const result = await new AxeBuilder({ page }).include('#step-aes')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
+});
+
 test('student review: toy public key, ciphertext, and leakage boundaries', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./');
