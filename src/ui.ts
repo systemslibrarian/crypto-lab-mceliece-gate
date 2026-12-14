@@ -187,7 +187,7 @@ function renderHeader(): string {
     <div class="cl-hero-main">
       <h1 class="cl-hero-title">Classic McEliece</h1>
       <p class="cl-hero-sub">Code-based KEM · Binary Goppa codes</p>
-      <p class="cl-hero-desc">Watch a real binary Goppa code encapsulate, break, and Patterson-decode in your browser, alongside the real Classic McEliece key sizes.</p>
+      <p class="cl-hero-desc">Follow a classroom encapsulation and Patterson decoding over a small binary Goppa code, then compare the submitted Classic McEliece key sizes.</p>
     </div>
     <aside class="cl-hero-why" aria-label="Why it matters">
       <span class="cl-hero-why-label">WHY IT MATTERS</span>
@@ -217,7 +217,7 @@ function renderWhyMatters(): string {
   return `
   <section class="why-matters" aria-label="What is real in this demo">
     <div class="disclosure" role="note">
-      <strong>What is real here:</strong> the interactive code in Panel&nbsp;1 and Panel&nbsp;3 is a genuine binary Goppa code over GF(2<sup>4</sup>) with real Patterson decoding — only the parameters are toy-sized so each step is visible. Panel&nbsp;2 uses the exact submission parameter sizes (with simulated bytes) to convey real-world scale. This is a teaching model, not a production Classic McEliece implementation — see <a href="https://github.com/systemslibrarian/crypto-lab-mceliece-gate/blob/main/LIMITATIONS.md">LIMITATIONS.md</a>.
+      <strong>What the browser computes:</strong> Panels&nbsp;1 and&nbsp;3 use a binary Goppa code over GF(2<sup>4</sup>) and Patterson decoding. The classroom encapsulation sends a noisy codeword and uses its own key derivation. The submitted Classic McEliece KEM sends a syndrome and specifies separate derivation and implicit rejection rules. Panel&nbsp;2 shows submitted parameter sizes with simulated bytes. See <a href="https://github.com/systemslibrarian/crypto-lab-mceliece-gate/blob/main/LIMITATIONS.md">LIMITATIONS.md</a>.
     </div>
   </section>`;
 }
@@ -982,10 +982,10 @@ function initPanel3(code: ToyGoppaCode): void {
       show("out-decap", `
         ${zeroSyndrome ? "" : `<p class="pchain-intro">Patterson looks for an error locator whose roots identify bit corrections. Open “why this step” to see how each transform contributes. Past the correction radius, the locator may describe a correction to a different codeword.</p>`}
         ${renderPattersonStep(
-          "Syndrome S(z) = Σ<sub>error positions i</sub> 1/(z−α<sub>i</sub>) mod g:",
+          "Syndrome S(z) = Σ<sub>positions i with received bit rᵢ = 1</sub> 1/(z−α<sub>i</sub>) mod g:",
           polyStr(trace.syndrome),
           "the error's parity signature",
-          "The transmitted codeword contributes zero to the syndrome, so the syndrome depends on the error pattern. Different patterns can share a syndrome. The correction-radius guarantee lets the decoder distinguish the patterns in range."
+          "Bob sums over the 1 bits of the received vector r. Because the codeword contributes zero, this sum equals the syndrome of the unknown error pattern. Different patterns can share a syndrome. Within the correction radius, the syndrome identifies at most one pattern."
         )}
         ${zeroSyndrome ? `<p class="pchain-intro">Zero syndrome: the received vector is already a codeword. Code membership alone cannot identify Alice’s original codeword. The decoder skips inversion, square root and the Euclidean split. The decoder uses the constant locator σ(z) = 1 and flips no bits.</p>` : ""}
         ${trace.T ? renderPattersonStep(

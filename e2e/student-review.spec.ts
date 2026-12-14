@@ -161,6 +161,25 @@ test('student review: toy public key, ciphertext, and leakage boundaries', async
   expect(result.violations).toEqual([]);
 });
 
+test('student review: the syndrome trace starts from the received bits', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  const scope = page.getByRole('region', { name: 'What is real in this demo' });
+  await expect(scope).toContainText('classroom encapsulation sends a noisy codeword');
+  await expect(scope).toContainText('submitted Classic McEliece KEM sends a syndrome');
+  await page.locator('#btn-encap').press('Enter');
+  await page.locator('#btn-decap').press('Enter');
+  const trace = page.locator('#out-decap');
+  await expect(trace).toContainText('positions i with received bit rᵢ = 1');
+  const explanation = trace.locator('details summary').first();
+  await explanation.press('Enter');
+  await expect(trace.getByText(/Bob sums over the 1 bits/)).toBeVisible();
+  await expect(trace).toContainText('this sum equals the syndrome of the unknown error pattern');
+  const result = await new AxeBuilder({ page }).include('.why-matters').include('#out-decap')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
+});
+
 test('student review: a zero syndrome proves code membership and every matrix has readable rows', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./');

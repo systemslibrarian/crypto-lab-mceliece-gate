@@ -11,11 +11,14 @@ and which are illustrative, so it can be trusted by a technical audience.
   Goppa polynomial `g(z)`, the parity-check matrix `H[j][i] = αᵢʲ / g(αᵢ)`
   expanded to binary, and a generator matrix computed as the null space of `H`.
 - **Patterson decoding.** `pattersonDecode` is the real algorithm: syndrome
-  polynomial `S(z) = Σ 1/(z − αᵢ) mod g`, inverse, square root in
+  polynomial `S(z) = Σ_{i: rᵢ=1} 1/(z − αᵢ) mod g` from the received bits `r`,
+  inverse, square root in
   `GF(16)[z]/g(z)`, the extended-Euclidean split, and the error locator
   `σ(z) = α(z)² + z·β(z)²`. Within the correction radius the roots
   identify the flipped positions. Beyond it the roots describe candidate
-  corrections, and decoding may fail or select another codeword.
+  corrections, and decoding may fail or select another codeword. The codeword's
+  syndrome is zero, so the received word and the unknown error pattern have the
+  same syndrome.
 - **The toy trapdoor gap.** The same ciphertext is decoded two ways: with `(L, g)`
   via Patterson and without it via brute-force syndrome decoding. This shows
   the toy generic-decoding contrast, not a proof that production masked Goppa
