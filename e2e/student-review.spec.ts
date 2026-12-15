@@ -220,7 +220,15 @@ test('student review: a zero syndrome proves code membership and every matrix ha
   await expect(rowMix).toHaveAttribute('aria-pressed', 'true');
   await expect(rowMix).toHaveCSS('transition-duration', '0s');
   await expect(view.locator('details pre')).toBeVisible();
-  expect(readRows(await view.locator('details pre').innerText())).not.toEqual(generator);
+  const mixed = readRows(await view.locator('details pre').innerText());
+  expect(mixed).not.toEqual(generator);
+  const codewords = (rows: number[][]) => {
+    const packed = rows.map(row => row.reduce((word, bit, i) => word | (bit << i), 0));
+    return new Set(Array.from({ length: 2 ** rows.length }, (_, choice) =>
+      packed.reduce((word, row, i) => word ^ ((choice & (1 << i)) ? row : 0), 0)));
+  };
+  expect(codewords(generator).size).toBe(256);
+  expect(codewords(mixed)).toEqual(codewords(generator));
   await view.locator('#scramble-bob').press('Enter');
   await expect(view.locator('details pre')).toBeVisible();
   expect(readRows(await view.locator('details pre').innerText())).toEqual(generator);
@@ -231,6 +239,23 @@ test('student review: a zero syndrome proves code membership and every matrix ha
   const result = await new AxeBuilder({ page }).include('#panel-1')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(result.violations).toEqual([]);
+});
+
+test('student review: the fixed-seed matrix example repeats after reload', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('./');
+  const view = page.locator('#scramble-view');
+  await expect(view).toContainText('uses a fixed teaching seed');
+  await expect(view).toContainText('Reloading repeats the same matrices');
+  const readPublicMatrix = async () => {
+    await view.locator('#scramble-atk').press('Enter');
+    await view.locator('summary').press('Enter');
+    return view.locator('pre').innerText();
+  };
+  const first = await readPublicMatrix();
+  expect(first.trim().split('\n')).toHaveLength(8);
+  await page.reload();
+  expect(await readPublicMatrix()).toBe(first);
 });
 
 test('student review: encapsulation keeps focus and accepts one request while pending', async ({ page }) => {

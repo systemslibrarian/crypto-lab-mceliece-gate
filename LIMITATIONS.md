@@ -25,7 +25,7 @@ and which are illustrative, so it can be trusted by a technical audience.
   keys are indistinguishable from random or immune to structural key recovery.
 - **Public-key scrambling `G_pub = S·G·P`.** `scrambleGenerator` builds a real
   invertible binary `S` (a product of elementary row operations) and a real
-  column permutation `P`, then computes `S·G·P` live. Panel 1 lets you toggle
+  column permutation `P` from a fixed teaching seed, then computes `S·G·P` live. The matrices repeat on reload. Panel 1 lets you toggle
   between the structured `G` Bob holds and the scrambled `G_pub` an attacker
   sees, watching the systematic identity block dissolve. `S` is verified
   invertible and every `G_pub` row is verified to remain a codeword of the

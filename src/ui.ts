@@ -256,7 +256,7 @@ function renderScrambleView(code: ToyGoppaCode, sc: ScrambledGenerator): string 
   return `
   <div class="scramble" id="scramble-view">
     <h3 class="panel-subtitle">Mix the rows and permute the columns: G<sub>pub</sub> = S · G · P</h3>
-    <p>This is the step that makes the public code <em>look random</em>. Bob's structured Goppa generator <strong>G</strong> is multiplied by a random invertible matrix <strong>S</strong> (which mixes the rows) and a permutation <strong>P</strong> (which shuffles the columns). Row mixing leaves the set of codewords unchanged. Column permutation relabels the coordinates and gives an equivalent code with the same distance. Bob can reverse the permutation to decode in the original coordinates. Each view is computed live in your browser.</p>
+    <p>This is the step that makes the public code <em>look random</em>. The browser uses a fixed teaching seed to choose the invertible row mixer <strong>S</strong> and the column permutation <strong>P</strong>. Reloading repeats the same matrices. Row mixing leaves the set of codewords unchanged. Column permutation relabels the coordinates and gives an equivalent code with the same distance. Bob can reverse the permutation to decode in the original coordinates. Each view is computed live in your browser.</p>
     <div class="scramble-toggle" role="group" aria-label="Choose which view of the generator to show">
       <button type="button" class="seg-btn is-active" id="scramble-bob" aria-pressed="true">Bob sees: structured G</button>
       <button type="button" class="seg-btn" id="scramble-mixed" aria-pressed="false">Step: S · G (rows mixed)</button>
