@@ -303,6 +303,18 @@ test('student review: encapsulation keeps focus and accepts one request while pe
   await expect(page.locator('#out-encap')).toBeEmpty();
   await page.evaluate(() => document.dispatchEvent(new Event('finish-first-digest')));
   await expect(page.locator('#error-status')).toHaveText('Classroom digest failed');
+  // The only route that raises #error-status from the page is a real failure
+  // like this one (d6ef5d0 made an empty message encrypt), so the alert's own
+  // styling is scanned here, at the moment it is showing, at phone width.
+  const errorStatus = page.locator('#error-status');
+  await expect(errorStatus).toBeVisible();
+  await expect(errorStatus).toHaveAttribute('role', 'alert');
+  await page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.playState === 'finished' || a.playState === 'idle'));
+  const alertScan = await new AxeBuilder({ page }).include('#error-status')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(alertScan.violations).toEqual([]);
+  expect(alertScan.passes.some((rule) => rule.id === 'color-contrast')).toBe(true);
   await expect(status).toHaveText('Encapsulation did not complete.');
   await expect(encapsulate).toBeFocused();
   await expect(encapsulate).toBeEnabled();
@@ -311,6 +323,10 @@ test('student review: encapsulation keeps focus and accepts one request while pe
   await expect(encapsulate).toBeFocused();
   await expect(page.locator('body')).toHaveAttribute('data-digest-calls', '2');
 
+  // .btn fades opacity over 0.2s; a button just re-enabled measures a blended
+  // mid-fade colour (3.95:1 here) that no reader sees. Scan the settled page.
+  await page.waitForFunction(() =>
+    document.getAnimations().every((a) => a.playState === 'finished' || a.playState === 'idle'));
   const result = await new AxeBuilder({ page }).include('#step-encap')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(result.violations).toEqual([]);
