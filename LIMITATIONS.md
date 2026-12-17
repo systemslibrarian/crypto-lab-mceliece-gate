@@ -53,7 +53,10 @@ and which are illustrative, so it can be trusted by a technical audience.
   simulation for scale, separate from the toy code's public generator.
 - **No constant-time guarantees.** The decoder branches on secret-dependent
   data and is not side-channel hardened. Timing regularity and physical
-  leakage resistance need separate evaluation. The report by [Alexei,
+  leakage resistance need separate evaluation. [Fallnich et al., §§2.2.1–2.3](https://doi.org/10.46586/tches.v2024.i2.403-425)
+  use inversionless Berlekamp–Massey in a constant-time hardware decoding
+  core for mceliece6960119. Full decapsulation also requires plaintext checks
+  and SHAKE256. The report by [Alexei,
   Choudary and Drăgoi](https://opencryptology.org/2025/2043) concerns specific
   unprotected Berlekamp–Massey implementations. Use a vetted implementation
   and evaluate its leakage on the target platform.

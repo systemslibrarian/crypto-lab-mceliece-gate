@@ -161,6 +161,22 @@ test('student review: toy public key, ciphertext, and leakage boundaries', async
   expect(result.violations).toEqual([]);
 });
 
+test('student review: hardware decoder evidence is scoped to its core and parameter set', async ({ page }) => {
+  await page.goto('.');
+  const boundary = page.locator('#implementation-boundary');
+  await expect(boundary).toContainText('Patterson trace is intentionally visible and variable-time');
+  await expect(boundary).toContainText('inversionless Berlekamp–Massey in a constant-time hardware decoding core for mceliece6960119');
+  await expect(boundary).toContainText('Full decapsulation also needs plaintext checks and SHAKE256');
+  await expect(boundary).toContainText('Timing behavior and physical leakage such as power need separate evaluation');
+  await expect(boundary.getByRole('link', { name: 'Fallnich et al., §§2.2.1–2.3' }))
+    .toHaveAttribute('href', 'https://doi.org/10.46586/tches.v2024.i2.403-425');
+  const { violations } = await new AxeBuilder({ page })
+    .include('#implementation-boundary')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(violations).toEqual([]);
+});
+
 test('student review: the syndrome trace starts from the received bits', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./');

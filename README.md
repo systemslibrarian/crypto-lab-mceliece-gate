@@ -35,6 +35,8 @@ The comparison uses **2,241 bytes** for the HQC-128/HQC-1 public key and **4,433
 
 Panel 3 hashes one message byte followed by two error-vector bytes, packed least-significant bit first within each byte. The hex result previews the first eight digest bytes. The 8-bit message and exact-weight-two error vector have only 30,720 possible pairs. This classroom bound applies even when the wrap uses AES-256-GCM.
 
+The Patterson trace is one decoder design. [Fallnich et al., §§2.2.1–2.3](https://doi.org/10.46586/tches.v2024.i2.403-425) use inversionless Berlekamp–Massey for a constant-time hardware decoding core for mceliece6960119. Full decapsulation also requires plaintext checks and SHAKE256.
+
 See **[LIMITATIONS.md](LIMITATIONS.md)** for a precise breakdown of what is cryptographically real versus simulated.
 
 ## What Can Go Wrong
