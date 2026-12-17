@@ -354,16 +354,14 @@ function renderPanel1(code: ToyGoppaCode, sc: ScrambledGenerator): string {
 function renderSizeCards(): string {
   const max = Math.max(...SIZE_COMPARISONS.map((e) => e.bytes));
   return SIZE_COMPARISONS.map((e) => {
-    // Width is floored at 2% so a sub-1% bar stays visible; the LABEL must still
-    // be the real proportion. Announcing the floor turned RSA-2048's 0.11% into
-    // "2%" and made five of the six KEM bars below claim the same size.
     const width = barWidthPercent(e.bytes, max);
     const pct = percentOfMax(e.bytes, max);
+    const belowMinimum = (e.bytes / max) * 100 < 2;
     return `
     <div class="size-card" role="listitem">
       <h4>${esc(e.name)}</h4>
       <span class="size-card-value">${e.bytes.toLocaleString()} bytes (${formatBytes(e.bytes)}) · ${pct} of the largest</span>
-      <div class="meter" role="img" aria-label="Relative size: ${pct} of the largest key shown">
+      <div class="meter" role="img" aria-label="Relative size: ${pct} of the largest key shown${belowMinimum ? ", drawn at the 2 percent minimum bar width" : ""}">
         <span class="meter-fill" style="width:${width}%"></span>
       </div>
       <span class="size-card-note">${esc(e.note)}</span>
@@ -395,7 +393,7 @@ function renderPanel2(): string {
   const mcelieceBytes = MCELIECE_348864_PUBLIC_KEY_BYTES;
   const mlKemBytes = KEM_PUBLIC_KEY_BENCHMARKS.find((entry) => entry.name === "ML-KEM-768")!.bytes;
   const rsaBytes = SIZE_COMPARISONS.find((entry) => entry.name === "RSA-2048 public key")!.bytes;
-  const photoBytes = SIZE_COMPARISONS.find((entry) => entry.name === "Typical profile photo")!.bytes;
+  const photoBytes = SIZE_COMPARISONS.find((entry) => entry.name === "Illustrative profile photo")!.bytes;
   return `
   <section class="panel" id="panel-2" aria-labelledby="p2-title">
     <h2 class="panel-title" id="p2-title">2. The Key Size Problem (Real Parameters)</h2>
@@ -403,9 +401,10 @@ function renderPanel2(): string {
     <p>The smallest submitted Classic McEliece parameter set — <strong>mceliece348864</strong> (submitted NIST Level 1; <strong>not included in the June 2026 ISO amendment</strong>) — has a <strong>261,120-byte</strong> public key — ${formatBytes(mcelieceBytes)} for one public key.</p>
 
     <h3 class="panel-subtitle">How Big Is ${formatBytes(mcelieceBytes)}?</h3>
-    <div class="size-grid" role="list" aria-label="Public key size comparisons">
+    <div class="size-grid" role="list" aria-label="Public key size comparisons" aria-describedby="size-grid-note">
       ${renderSizeCards()}
     </div>
+    <p class="panel-note" id="size-grid-note">Values below 2% of the largest key are drawn at a 2% minimum width so the bars stay visible. Use the displayed percentages or byte counts to compare those smaller entries.</p>
 
     <p>One McEliece public key equals <strong>~${Math.round(mcelieceBytes / mlKemBytes)}</strong> ML-KEM-768 keys or <strong>~${Math.round(mcelieceBytes / rsaBytes)}</strong> RSA-2048 keys. It is about <strong>${(mcelieceBytes / photoBytes).toFixed(1)} times</strong> the fixed 100 kB profile-photo example above.</p>
 

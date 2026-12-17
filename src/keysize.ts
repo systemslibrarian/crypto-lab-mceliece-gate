@@ -19,7 +19,7 @@ export const SIZE_COMPARISONS: KeyComparisonEntry[] = [
   { name: "ML-KEM-768 public key", bytes: 1184, note: "NIST FIPS 203" },
   { name: "RSA-2048 public key", bytes: 294, note: "DER SubjectPublicKeyInfo typical" },
   { name: "Illustrative webpage payload", bytes: 50000, note: "Fixed 50 KB example, not a web-wide average" },
-  { name: "Typical profile photo", bytes: 100000, note: "Compressed JPEG example" }
+  { name: "Illustrative profile photo", bytes: 100000, note: "Fixed 100 kB compressed JPEG example" }
 ];
 
 export const KEM_PUBLIC_KEY_BENCHMARKS = [

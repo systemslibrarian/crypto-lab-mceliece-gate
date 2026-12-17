@@ -51,6 +51,18 @@ test('key-size prose is derived from named fixed examples', async ({ page }) => 
   await expect(panel).toContainText('2.6 times');
   await expect(panel).toContainText('fixed 100 kB profile-photo example');
   await expect(panel.getByRole('heading', { name: 'How Big Is 255 KiB?' })).toBeVisible();
+  const comparisons = panel.getByRole('list', { name: 'Public key size comparisons' });
+  await expect(comparisons).toHaveAccessibleDescription(/drawn at a 2% minimum width/);
+  const rsa = comparisons.getByRole('listitem').filter({ hasText: 'RSA-2048 public key' });
+  const mlKem = comparisons.getByRole('listitem').filter({ hasText: 'ML-KEM-768 public key' });
+  await expect(rsa.getByRole('img')).toHaveAccessibleName(
+    'Relative size: 0.11% of the largest key shown, drawn at the 2 percent minimum bar width',
+  );
+  await expect(mlKem.getByRole('img')).toHaveAccessibleName(
+    'Relative size: 0.45% of the largest key shown, drawn at the 2 percent minimum bar width',
+  );
+  const photo = comparisons.getByRole('listitem').filter({ hasText: 'Illustrative profile photo' });
+  await expect(photo.getByRole('img')).toHaveAccessibleName('Relative size: 38% of the largest key shown');
   await expect(panel).toContainText('8,192 simulated bytes (8 KiB) out of 261,120 (255 KiB)');
   const preview = panel.getByRole('textbox', { name: 'Simulated public-key preview, 8192 bytes' });
   await expect(preview).not.toHaveValue('Generating…');
