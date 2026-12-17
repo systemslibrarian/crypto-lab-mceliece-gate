@@ -13,14 +13,14 @@ import {
  *
  * The lab is driven along everything it teaches: the arrival state, where all
  * four output areas are absent, five of Panel 3's six buttons are locked and the
- * document contains no `<details>` at all; both skip links focused; all three
- * branches of Panel 1's G / S·G / G_pub fork; encapsulation, then the error
+ * document's only `<details>` is Panel 1's shut matrix-rows disclosure; both
+ * skip links focused; all three branches of Panel 1's G / S·G / G_pub fork, then
+ * all three again with that disclosure opened through its own `<summary>`; encapsulation, then the error
  * weight walked over the correction radius by hand and back (which is the only
  * route to `#ct-warn`); Patterson decapsulation on the success path, with every
  * "why this step" note and the σ root table opened through their own
  * `<summary>`; the brute-force attacker; AES-256-GCM encrypt and decrypt; the
- * empty-message `role="alert"`, which is the only state that paints
- * `#error-status`; then "Exceed correction radius", which relocks everything
+ * empty-message round trip (an empty payload still carries its tag); then "Exceed correction radius", which relocks everything
  * downstream, and a second decapsulation that FAILS — the only state on the page
  * that paints the `--error` match badge; and finally every injected error
  * cleared to weight 0. Each of those states is scanned, in both themes, at

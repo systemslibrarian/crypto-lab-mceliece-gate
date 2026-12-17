@@ -103,10 +103,14 @@ test('the intro does not claim impossibility that step 3 refutes on the same pag
   await expect(panel.locator('p').first()).toContainText('has to search');
 
   // The real-parameter figure must be labelled a search space, not a security level.
-  await expect(page.locator('#out-attack')).toContainText(
-    'size of the haystack, not the cost of the attack',
+  // Since ee4ba24 that figure lives in the static #decoding-cost-scope note beside
+  // step 3 rather than in the attack output, and says so as "counts possible
+  // inputs" that information-set decoding does not enumerate.
+  const scope = page.locator('#decoding-cost-scope');
+  await expect(scope).toContainText('This counts possible inputs.');
+  await expect(scope).toContainText(
+    'Generic information-set decoding and conditional structural key-recovery estimates use different models and do not enumerate that entire set.',
   );
-  await expect(page.locator('#out-attack')).toContainText('information-set decoding');
 });
 
 /**

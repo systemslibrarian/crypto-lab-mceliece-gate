@@ -437,9 +437,11 @@ img, svg { max-width: 100%; height: auto; }
 }
 .mgrid-row { display: flex; gap: 3px; }
 .mgrid-cell {
-  width: 1.125rem;
-  height: 1.125rem;
-  flex: 0 0 auto;
+  /* Shrinks (down to the row's share) instead of overflowing: the grid is a
+     role="img" with no keyboard stop, so it must never become a scroller. */
+  flex: 0 1 1.125rem;
+  min-width: 0;
+  aspect-ratio: 1;
   border-radius: 3px;
   background: var(--bg-surface-alt);
   border: 1px solid var(--border);

@@ -224,10 +224,12 @@ export const LOCKED_CONTROLS = [
  *
  * The defaults are asserted at length because this lab ships almost entirely
  * EMPTY below Panel 2: all four `.output-area` panels are behind
- * `display: none`, five of Panel 3's six buttons ship `disabled`, and there is
- * not a single `<details>` element in the document — every disclosure this page
- * has is created by the decapsulation renderer. That is a real state, it is the
- * first one every reader sees, and the gate this replaces never scanned it.
+ * `display: none`, five of Panel 3's six buttons ship `disabled`, and the only
+ * `<details>` in the document is Panel 1's shut "Read matrix rows as text"
+ * disclosure (the text alternative for the `role="img"` generator grid, added in
+ * 910c6be) — every other disclosure this page has is created by the
+ * decapsulation renderer. That is a real state, it is the first one every reader
+ * sees, and the gate this replaces never scanned it.
  */
 export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // A click on a control that never becomes actionable otherwise burns the whole
@@ -260,11 +262,13 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('#btn-encap')).toBeEnabled();
   await expect(page.locator('#error-status')).toBeEmpty();
 
-  // Every `<details>` on this page is minted by the decapsulation renderer, so
-  // the arrival document has none at all. The gate this replaces set
-  // `open = true` on "every <details>" — a loop that, at the only moment it ran
-  // on the arrival state, had nothing to iterate.
-  await expect(page.locator('details')).toHaveCount(0);
+  // Panel 1's generator grid carries one disclosure, its text alternative,
+  // and it ships shut. Every other `<details>` on this page is minted by the
+  // decapsulation renderer, so the arrival document has exactly this one. The
+  // gate this replaces set `open = true` on "every <details>" instead of
+  // opening each through its own summary.
+  await expect(page.locator('details')).toHaveCount(1);
+  await expect(page.locator('#scramble-figure > details.matrix-rows:not([open])')).toHaveCount(1);
 
   // ── Panel 1's three-way fork ships on its first branch ───────────────────
   await expect(page.locator('#scramble-bob')).toHaveAttribute('aria-pressed', 'true');
@@ -656,9 +660,10 @@ export async function scan(page: Page, label: string): Promise<void> {
 /**
  * Open every VISIBLE shut disclosure by clicking its summary.
  *
- * There is no `<details>` on this page until decapsulation has run: the three or
- * four `.pstep-why` annotations and the `.sigma-details` root table are all
- * minted by the Patterson renderer. `:visible` is load-bearing because
+ * Apart from Panel 1's matrix-rows disclosure, which the Panel 1 drive opens
+ * itself, there is no `<details>` on this page until decapsulation has run: the
+ * three or four `.pstep-why` annotations and the `.sigma-details` root table are
+ * all minted by the Patterson renderer. `:visible` is load-bearing because
  * `.sigma-details` only exists when σ actually had roots, and every one of them
  * lives inside `#out-decap`, which is `display: none` until that same run.
  */
@@ -685,7 +690,7 @@ async function weight(page: Page): Promise<number> {
  *
  *  - IT STARTS EMPTY, AND THE EMPTY STATE IS SCANNED FIRST. All four output
  *    areas ship `display: none`, five of Panel 3's six buttons ship `disabled`,
- *    and the document contains no `<details>` at all. The gate this replaces
+ *    and the only `<details>` is Panel 1's shut matrix-rows disclosure. The gate this replaces
  *    forced every one of those open before its single scan, so it never measured
  *    the state a reader arrives in.
  *
@@ -700,9 +705,9 @@ async function weight(page: Page): Promise<number> {
  *    over-radius failure path (`.match-badge.fail`, `--error` on `--error-bg`) —
  *    two whole inks that no other state on the page paints. The brute-force
  *    attacker has the same two outcomes. The AES step has a third state the
- *    happy path never reaches: `#error-status`, a `role="alert"` painted in
- *    `--error` directly on the panel, which only appears when Encrypt is pressed
- *    with an empty message.
+ *    happy path never reaches: an empty message, which since d6ef5d0 encrypts
+ *    to an empty payload plus its 16-byte tag and decrypts to its own
+ *    "Decrypted empty message" line (it used to raise `#error-status`).
  *
  *  - THE ERROR-WEIGHT EXTREMES, NOT JUST THE DEFAULT. `#ct-warn` is `hidden`
  *    while the weight is ≤ t and shown above it, and the ciphertext bit buttons
@@ -747,12 +752,29 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.click('#scramble-atk');
   await expect(page.locator('#scramble-atk')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#scramble-caption')).toContainText('shuffled the columns');
+  await expect(page.locator('#scramble-caption')).toContainText('relabeled the coordinates');
   await scanAt('generator view: G_pub as the attacker sees it');
 
   await page.click('#scramble-bob');
   await expect(page.locator('#scramble-bob')).toHaveAttribute('aria-pressed', 'true');
   await scanAt('generator view: back to the structured G');
+
+  // The grid's text alternative, opened by its own summary. The open state
+  // survives a view switch, so every branch is scanned with the rows showing.
+  const rows = page.locator('#scramble-figure > details.matrix-rows');
+  await rows.locator('summary').click();
+  await expect(rows.locator('pre')).toBeVisible();
+  await scanAt('generator view: structured G, rows as text open');
+  for (const [btn, name] of [
+    ['#scramble-mixed', 'S · G'],
+    ['#scramble-atk', 'G_pub'],
+    ['#scramble-bob', 'structured G again'],
+  ] as const) {
+    await page.click(btn);
+    await expect(page.locator(btn)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#scramble-figure > details.matrix-rows[open] pre')).toBeVisible();
+    await scanAt(`generator view: ${name}, rows as text open`);
+  }
 
   // ── Panel 3, step 1: encapsulate ────────────────────────────────────────
   for (const sel of LOCKED_CONTROLS) await expect(page.locator(sel)).toBeDisabled();
@@ -824,18 +846,27 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#out-aes')).toContainText('Decrypted:');
   await scanAt('full KEM + DEM round-trip, plaintext recovered');
 
-  // ── The empty-message error state ───────────────────────────────────────
-  // `#error-status` is a role="alert" painted in --error directly on the panel
-  // surface, and this is the only route to it.
+  // ── The empty-message round trip ────────────────────────────────────────
+  // Until d6ef5d0 an empty message raised the `#error-status` alert. AES-GCM
+  // authenticates an empty payload, so the page now encrypts it and shows the
+  // 16-byte tag over an empty payload instead; that output, and the distinct
+  // "Decrypted empty message" line, are the states this route now paints. No
+  // ordinary control reaches `#error-status` any more: encrypt and decrypt stay
+  // disabled until their prerequisites exist.
   await page.fill('#aes-message', '');
   await page.click('#btn-encrypt');
-  await expect(page.locator('#error-status')).toHaveText('Enter a message to encrypt.');
-  await scanAt('empty-message alert, the only state that paints #error-status');
+  await expect(page.locator('#out-aes')).toContainText('Encrypted payload (0 bytes): empty');
+  await expect(page.locator('#error-status')).toBeEmpty();
+  await expect(page.locator('#btn-decrypt')).toBeEnabled();
+  await scanAt('empty message encrypted: empty payload, 16-byte tag');
+  await page.click('#btn-decrypt');
+  await expect(page.locator('#out-aes')).toContainText('Decrypted empty message (0 UTF-8 bytes).');
+  await scanAt('empty message decrypted and authenticated');
   await page.fill('#aes-message', 'restored');
   await page.click('#btn-encrypt');
   await expect(page.locator('#error-status')).toBeEmpty();
   await expect(page.locator('#out-aes')).toContainText('Web Crypto output length:');
-  await scanAt('alert cleared by a successful re-encrypt');
+  await scanAt('non-empty message re-encrypted');
 
   // ── The tamper path: over the radius, and everything downstream relocks ──
   await page.click('#btn-tamper');
