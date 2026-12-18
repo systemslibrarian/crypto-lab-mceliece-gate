@@ -19,6 +19,14 @@ test('student review: research cost models account for the same computation', as
   expect(violations).toEqual([]);
 });
 
+test('student review: the toy search count is scoped to the comparison', async ({ page }) => {
+  await page.goto('./');
+  const panel = page.locator('#panel-3');
+  await expect(panel).toContainText('Its pattern count describes the classroom search space.');
+  await expect(panel).toContainText('Other decoding and structural methods can have different costs.');
+  await expect(panel.locator('#decoding-cost-scope')).toContainText('137 possible patterns');
+});
+
 test('student review: an empty AES payload has a tag and retry retires the old result', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('./');
