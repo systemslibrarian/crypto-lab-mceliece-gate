@@ -287,6 +287,12 @@ test('history dates name the construction or the submission used as their refere
   await expect(table.getByRole('row').filter({ hasText: 'ML-KEM-512' })).toContainText('2017 NIST submission');
   await expect(page.locator('#panel-4')).toContainText('current cryptanalytic evidence for the specific parameter set');
   await expect(page.locator('#panel-5')).toContainText('1978 McEliece construction was public-key encryption');
+  const amendment = page.locator('#panel-5 .timeline-item').filter({ hasText: 'June 2026' });
+  await expect(amendment).toContainText('ISO/IEC 18033-2:2006/Amd 2:2026');
+  await expect(amendment).toContainText('460896, 6688128, 6960119 and 8192128');
+  await expect(amendment).toContainText('348864 set used for the size comparisons is outside its scope');
+  await expect(page.getByRole('link', { name: 'Classic McEliece team’s list of ISO/IEC parameter sets' }))
+    .toHaveAttribute('href', 'https://classic.mceliece.org/iso.html');
   const milestone = page.locator('#panel-5 .timeline-item').filter({ hasText: 'Hemmert and Wiemers' });
   await expect(milestone).toContainText('August 2026');
   await expect(milestone).toContainText('experiments use smaller parameters');

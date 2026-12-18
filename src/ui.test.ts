@@ -414,7 +414,8 @@ describe("UI integration (jsdom)", () => {
     const isoEvent = Array.from(root.querySelectorAll(".timeline-item")).find(
       (row) => row.querySelector(".timeline-year")?.textContent === "June 2026"
     );
-    expect(isoEvent?.textContent).toContain("ISO/IEC standardizes Classic McEliece");
+    expect(isoEvent?.textContent).toContain("ISO/IEC 18033-2:2006/Amd 2:2026 standardizes selected Classic McEliece parameter sets");
+    expect(isoEvent?.textContent).toContain("348864 set used for the size comparisons is outside its scope");
     expect(root.querySelector('a[href="https://www.iso.org/standard/86890.html"]')).not.toBeNull();
     expect(root.querySelector<HTMLAnchorElement>('a[href="https://classic.mceliece.org/index.html"]')).not.toBeNull();
     expect(root.querySelector<HTMLAnchorElement>('a[href="https://csrc.nist.gov/pubs/ir/8545/final"]')).not.toBeNull();
