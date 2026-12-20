@@ -582,7 +582,7 @@ function renderPanel4(): string {
     <div class="callout" role="note" data-testid="bsi-guidance"><strong>BSI deployment guidance — October 1, 2026:</strong> <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/Classic-McEliece_261001.html" target="_blank" rel="noopener noreferrer">BSI advises against using Classic McEliece in new developments or when planning new cryptographic applications.</a> BSI reports no current practical attack on its recommended parameter sets. This is deployment guidance, not an ISO withdrawal or a change to NIST’s 2025 decision; earlier TR-02102-1 recommendations were limited to hybrid use.</div>
 
     <h3 class="panel-subtitle">Historical Use Cases and Current Deployment Guidance</h3>
-    <p>Quantum computers already exist. Q-Day would require one capable of compromising deployed public-key systems. Post-quantum schemes run on ordinary computers and aim to withstand that future capability. See <a href="https://www.rfc-editor.org/rfc/rfc9794.html#section-3">RFC 9794 §3</a> for the distinction between post-quantum/traditional and all-post-quantum hybrids.</p>
+    <p>Quantum computers already exist. Fault tolerance keeps errors in check during a calculation. Q-Day would require enough capacity and speed to break a deployed public-key system in practice. Post-quantum schemes run on ordinary computers and aim to withstand that future capability. See <a href="https://www.rfc-editor.org/rfc/rfc9794.html#section-3">RFC 9794 §3</a> for the distinction between post-quantum/traditional and all-post-quantum hybrids.</p>
     <div class="use-case-grid" role="list" aria-label="Use case matrix">
       ${renderUseCases()}
     </div>
