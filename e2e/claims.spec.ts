@@ -99,8 +99,10 @@ test('the intro does not claim impossibility that step 3 refutes on the same pag
   await page.locator('#btn-attack').click();
   await expect(page.locator('#out-attack')).toContainText('Brute force found');
 
-  // ...and the intro must already have said so rather than denying it.
-  await expect(panel.locator('p').first()).toContainText('has to search');
+  // The intro describes the classroom comparison without claiming it is the only method.
+  await expect(panel.locator('p').first()).toContainText(
+    'Step 3 uses exhaustive search as a comparison for this small code.',
+  );
 
   // The real-parameter figure must be labelled a search space, not a security level.
   // Since ee4ba24 that figure lives in the static #decoding-cost-scope note beside
