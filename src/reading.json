@@ -1,0 +1,37 @@
+[
+  {
+    "label": "Original McEliece construction",
+    "citation": "R. J. McEliece. A Public-Key Cryptosystem Based On Algebraic Coding Theory. DSN Progress Report 42-44, Jet Propulsion Laboratory, January–February 1978, pp. 114–116.",
+    "doi": null,
+    "catalogId": "CL18634",
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://ipnpr.jpl.nasa.gov/progress_report/42-44/44N.PDF",
+    "linkLabel": "Official publication",
+    "noDoiReason": "The selected official publication entry displays no DOI; its published identifier and URL are retained.",
+    "note": "The original code-based public-key encryption construction, separately identified from later Classic McEliece specifications."
+  },
+  {
+    "label": "SHAKE component",
+    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015.",
+    "doi": "10.6028/NIST.FIPS.202",
+    "catalogId": "CL11472",
+    "checkedUtc": "2026-12-21",
+    "note": "The extendable-output-function specification for the local component."
+  },
+  {
+    "label": "AES component",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining AES construction specification."
+  },
+  {
+    "label": "GCM component",
+    "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-21",
+    "note": "The authenticated-encryption mode specification for the local AES-GCM component."
+  }
+]

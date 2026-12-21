@@ -1,0 +1,92 @@
+{
+  "checkedUtc": "2026-12-21T15:08:14.279175+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL11472",
+      "catalogRowAtCheck": 35038,
+      "doi": "10.6028/NIST.FIPS.202",
+      "crossrefDoi": "10.6028/nist.fips.202",
+      "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+      "crossrefTitle": [
+        "SHA-3 standard :"
+      ],
+      "crossrefSubtitle": [
+        "permutation-based hash and extendable-output functions"
+      ],
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "crossrefAuthors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": 2015,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
+      "note": null
+    },
+    {
+      "catalogId": "CL11485",
+      "catalogRowAtCheck": 35051,
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "crossrefDoi": "10.6028/nist.fips.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2023",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
+      "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "catalogId": "CL11469",
+      "catalogRowAtCheck": 35035,
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": [
+        "Recommendation for block cipher modes of operation :"
+      ],
+      "subtitle": [
+        "GaloisCounter Mode (GCM) and GMAC"
+      ],
+      "authors": [
+        "M J Dworkin"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title."
+    }
+  ],
+  "otherReferences": [
+    {
+      "label": "Original McEliece construction",
+      "citation": "R. J. McEliece. A Public-Key Cryptosystem Based On Algebraic Coding Theory. DSN Progress Report 42-44, Jet Propulsion Laboratory, January–February 1978, pp. 114–116.",
+      "doi": null,
+      "catalogId": "CL18634",
+      "checkedUtc": "2026-12-21",
+      "officialSource": "https://ipnpr.jpl.nasa.gov/progress_report/42-44/44N.PDF",
+      "linkLabel": "Official publication",
+      "noDoiReason": "The selected official publication entry displays no DOI; its published identifier and URL are retained.",
+      "note": "The original code-based public-key encryption construction, separately identified from later Classic McEliece specifications.",
+      "title": "A Public-Key Cryptosystem Based On Algebraic Coding Theory",
+      "authors": [
+        "R. J. McEliece"
+      ],
+      "year": 1978,
+      "identifier": "DSN Progress Report 42-44",
+      "catalogRowAtCheck": 43667,
+      "catalogYearAtCheck": 1978,
+      "catalogPagesAtCheck": 3,
+      "editionNote": "The original three-page JPL report is selected. The catalog matches title, author and year; its private stored file was not compared byte-for-byte."
+    }
+  ]
+}
