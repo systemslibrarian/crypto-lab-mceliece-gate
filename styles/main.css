@@ -1254,10 +1254,63 @@ button.bit-btn:active {
   .bar-fill { transition: none; }
 }
 
+/* --- Student Challenge (the shared panel brings its own stylesheet) --- */
+.challenge-callout {
+  margin: 0 0 1.25rem;
+  border-radius: var(--radius);
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--primary);
+  --student-accent-hover: var(--primary);
+  --student-accent-ink: var(--primary-text);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--bg-surface-alt);
+  --student-surface: var(--bg-surface);
+  --student-surface-2: var(--code-bg);
+  --student-surface-3: var(--bg-surface-alt);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-secondary);
+  --student-text-muted: var(--text-secondary);
+  --student-neutral: var(--text-secondary);
+  --student-neutral-bg: var(--bg-surface-alt);
+  --student-ok: var(--success);
+  --student-ok-bg: var(--success-bg);
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warning);
+  --student-warning-bg: var(--warning-bg);
+  --student-alarm: var(--error);
+  --student-alarm-bg: var(--error-bg);
+  --student-alarm-ink: var(--text);
+  --student-display: var(--font-sans);
+  --student-mono: var(--font-mono);
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 5rem;
+}
+/* Many code fonts draw "->" and "==" as one sign. A beginner has to type both characters. */
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) {
+  font-variant-ligatures: none;
+}
+/* The page draws inline <code> as a chip. The game record has its own boxes, so no second box there. */
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
 /* --- Responsive: Tablet (640px+) ----------------------------- */
 @media (min-width: 640px) {
   .app-container { padding: 1.5rem; }
-  .panel { padding: 1.75rem; }
+  .panel, #challenge { padding: 1.75rem; }
   .size-grid { grid-template-columns: 1fr 1fr; }
   .use-case-grid { grid-template-columns: 1fr 1fr; }
   .matrix-grid { grid-template-columns: repeat(3, 1fr); }
@@ -1268,7 +1321,7 @@ button.bit-btn:active {
 /* --- Responsive: Desktop (1024px+) --------------------------- */
 @media (min-width: 1024px) {
   .app-container { padding: 2rem; }
-  .panel { padding: 2rem; }
+  .panel, #challenge { padding: 2rem; }
   .size-grid { grid-template-columns: repeat(3, 1fr); }
 }
 

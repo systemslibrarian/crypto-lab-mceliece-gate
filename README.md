@@ -6,6 +6,8 @@
 
 Robert McEliece proposed a code-based **public-key encryption** scheme in 1978. [Classic McEliece](https://classic.mceliece.org/index.html) is a later post-quantum **key encapsulation mechanism (KEM)** built from that line of work and submitted to NIST in 2017. [NIST IR 8545 (March 2025)](https://csrc.nist.gov/pubs/ir/8545/final) records NIST’s selection of HQC for further standardization. ISO/IEC standardized selected Classic McEliece parameter sets in June 2026 in [ISO/IEC 18033-2:2006/Amd 2:2026](https://www.iso.org/standard/86890.html). The [Classic McEliece team lists the covered variants](https://classic.mceliece.org/iso.html) in the 460896, 6688128, 6960119 and 8192128 families. The KEM uses binary Goppa codes over GF(2^m). Its security depends both on hard generic decoding and on the hidden Goppa structure resisting structural attacks; worst-case NP-hardness for random codes does not establish the security of these specific public keys. The smallest submitted parameter set (mceliece348864), which the June 2026 ISO amendment excludes, carries a 261,120-byte public key, roughly 220× that of ML-KEM-768.
 
+The lab also has a [Challenge](#challenge-find-the-error-vector-in-python). Students write a Python program that finds the two flipped bits of a toy ciphertext by information-set decoding, without the trapdoor, and count how many tries it needs.
+
 **TII challenge results (November 24, 2026).** In their revised preprint, Chai and Fan report recovering private keys for three more public TII Track-2 challenges (TII-237, TII-235 and TII-185). The authors limit that result to challenge sizes. Practical key recovery at Classic McEliece parameters remains undemonstrated, and Weis’s full-size costs below are heuristic estimates. The browser runs only its toy GF(16) Goppa demonstration. [Chai and Fan, ePrint 2026/2993](https://opencryptology.org/2026/2993)
 
 **Research update (October 6, 2026, version 0.5):** [Weis, ePrint 2026/1984](https://eprint.iacr.org/2026/1984), a preprint building on [Ghoshal, Ishai, Jain and Sun, ePrint 2026/1630](https://eprint.iacr.org/2026/1630) (GIJS), estimates each sparse linear-algebra run across five Classic McEliece candidate parameter sets at 2^89–2^98 bit operations without memory charges, 2^107–2^117 with square-root charges for the memory addressed by each operation, or 2^117–2^128 with the Classic McEliece security guide's whole-memory accounting. These are **per-run costs**: one recovery method needs 100–1,400 runs; another, building on GIJS key recovery, needs one. The production-scale estimates rest on four explicit heuristic assumptions tested on small keys. The recoveries Weis demonstrated are **toy-sized**; no production-sized key was recovered, and the estimated work remains impractical. This result is independent of the quantum-decoding discussion and does not change NIST's 2025 standardization decision.
@@ -37,7 +39,63 @@ Panel 3 hashes one message byte followed by two error-vector bytes, packed least
 
 The Patterson trace is one decoder design. [Fallnich et al., §§2.2.1–2.3](https://doi.org/10.46586/tches.v2024.i2.403-425) use inversionless Berlekamp–Massey for a constant-time hardware decoding core for mceliece6960119. Full decapsulation also requires plaintext checks and SHAKE256.
 
+After the five panels comes the [Challenge](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/#challenge), where students write their own attack on the toy code in Python and measure it.
+
 See **[LIMITATIONS.md](LIMITATIONS.md)** for a precise breakdown of what is cryptographically real versus simulated.
+
+## Challenge: Find the Error Vector in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/#challenge) lets
+students write and run Python in the page. It has one exercise, at advanced level: decode a toy
+ciphertext by information-set decoding, with the public key alone.
+
+| Call | What the program receives | Limit per game |
+| --- | --- | --- |
+| `oracle.info()` | the scrambled public key `G_pub` (8 rows of 16 bits), the ciphertext (16 bits) and the error weight 2 | 8 calls, free |
+| `oracle.shuffle()` | the 16 positions in a new random order; one call is one try | 64 calls |
+
+The information set of a shuffle is the first eight positions, read from left to right, whose
+columns in the public key are independent. Each shuffle has exactly one vector of 16 bits that has only
+zeros on the information set and that gives a codeword when its ones are flipped in the ciphertext.
+If the information set has no error, this is the error vector. The program returns a list with
+the vector of every shuffle. The last one is its answer.
+
+Every game makes a new scramble of the toy code, a new message and a new error vector. A game is won
+only when all of these are true:
+
+1. There is one vector for each shuffle, and at least one shuffle.
+2. For each vector, flipping its ones in the ciphertext gives a codeword.
+3. Each vector has only zeros on the information set of its shuffle.
+4. The last vector has exactly 2 ones.
+
+The program returns every vector because the toy code is so small. It has only 120 error patterns of
+weight 2 and 256 messages, so a full search is quick too and finds the error vector. Such a program
+could then shuffle until an information set misses both errors. But it does not know the vectors of the
+tries before that one, so it wins only when the first shuffle is already good.
+
+| Program | Predicted wins |
+| --- | --- |
+| Starter | 0% |
+| Full search without a shuffle, or decoding with orders that the program makes itself | 0% |
+| One try without the weight check | 7/30, about 23% |
+| Full search, then shuffles until an information set misses both errors | 7/30, about 23% |
+| Worked solution | 100%, with about 30/7 = 4.3 tries per game |
+
+One try works when both errors are among the eight positions left out: 28 of the 120 patterns.
+A wrong try is easy to recognize. The code has minimum distance 5, so it gives a vector with at
+least 3 ones. For mceliece348864 (3,488 positions, dimension 2,720, 64 errors) the same count gives
+about 2^143 tries for this simplest form of the method. Better forms need fewer. Real parameters are
+far outside this exercise, and its result says nothing about them.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An
+exception, a wrong return type or a timeout stops the run as an error and is never counted as a win.
+The code, the scramble, the encryption and the parity check are the ones that the panels use, in
+`src/toy/`. The rules of the game are in `src/challenge/error-recovery.ts`. Python runs in the
+browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `mceliece-gate-python-kit.zip`, which plays the same game on your
+own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -93,8 +151,10 @@ npm run dev
 ## Testing & Accessibility
 
 ```bash
-npm test         # Vitest: GF(16) laws, exhaustive Patterson decode, KEM round-trip, DOM + XSS
+npm test         # Python kit tests, then Vitest: GF(16) laws, exhaustive Patterson decode, KEM round-trip, DOM + XSS, Challenge
 npm run build    # tsc --noEmit && vite build
+npm run test:a11y                 # all browser tests, with real Python in the page
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 
 # Accessibility + responsive audit (requires: npx playwright install chromium)
 npm run preview  # in one terminal
@@ -104,6 +164,18 @@ npm run a11y     # in another: axe-core WCAG 2.1 AA scan at 320px + desktop, scr
 The `a11y` audit passes with **0 serious/critical WCAG 2.1 AA violations** and **0 horizontal overflow** at a 320px viewport.
 
 The test suite exhaustively verifies that the toy Goppa code corrects **every** error pattern of weight ≤ t at every position, cross-checked against a brute-force syndrome oracle; that the public-key scramble `G_pub = S·G·P` uses a genuinely invertible `S` and a real permutation `P` and that every scrambled row is still a codeword; plus a jsdom integration test that drives the full encapsulate → decapsulate flow and the new primer / scramble-toggle / Patterson-annotation UI. CI runs typecheck + tests before every deploy.
+
+- **49 unit tests**, 13 of them for the Challenge.
+- **9 tests for the Python kit**, which has its own separate Python version of the code and the game.
+- **40 browser tests**, 14 of them for the Challenge. The accessibility gate also scans the panel
+  after a finished run and after an error.
+- **56 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes
+  the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/information-set.json` holds encryptions, information sets and answers that the page
+and the kit must both judge in the same way. They were computed with the Python package `galois`, not
+with this lab's code.
 
 ---
 

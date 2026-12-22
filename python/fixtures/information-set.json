@@ -1,0 +1,774 @@
+{
+  "source": "The toy code of this page: a binary Goppa code over GF(16) with g(z) = z^2 + z + 8 and all 16 field elements as support. There is no published test vector for it.",
+  "computed_with": "The Python package galois 0.5.1 (field and matrix arithmetic, ranks, inverses) and exact fractions. Neither the lab's code nor this kit's code was used. A second script that only lists all 65,536 words and tests the definition of the code gave the same values and decisions.",
+  "goppa_polynomial": [8, 1, 1],
+  "parity_check": [
+    [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0],
+    [1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+    [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+    [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0],
+    [0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1],
+    [0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0],
+    [0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1]
+  ],
+  "generator": [
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1],
+    [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1],
+    [0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1],
+    [0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1]
+  ],
+  "weight_distribution": {
+    "0": 1,
+    "5": 24,
+    "6": 44,
+    "7": 40,
+    "8": 45,
+    "9": 40,
+    "10": 28,
+    "11": 24,
+    "12": 10
+  },
+  "counts": {
+    "error_patterns_of_weight_2": 120,
+    "messages": 256,
+    "position_sets": 12870,
+    "information_sets": 6813,
+    "error_free_share": "7/30",
+    "mean_tries": 4.286475547143886,
+    "all_64_tries_fail": 4.2575222456452854e-08,
+    "mceliece348864_tries_log2": 142.78322916621192
+  },
+  "encryptions": [
+    {
+      "scramble_rows": [
+        [0, 1, 1, 1, 0, 0, 1, 0],
+        [0, 1, 1, 0, 1, 0, 0, 0],
+        [1, 1, 0, 1, 0, 1, 1, 0],
+        [0, 0, 1, 0, 1, 1, 0, 1],
+        [1, 0, 0, 1, 1, 0, 0, 1],
+        [0, 0, 1, 0, 1, 0, 0, 0],
+        [0, 0, 0, 1, 1, 1, 1, 0],
+        [0, 1, 1, 0, 0, 1, 0, 0]
+      ],
+      "column_order": [15, 13, 12, 3, 1, 11, 0, 9, 8, 2, 14, 5, 6, 4, 7, 10],
+      "public_key": [
+        [0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1],
+        [1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1],
+        [0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1],
+        [1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0],
+        [0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0],
+        [1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0],
+        [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+      ],
+      "message": [1, 0, 1, 1, 0, 0, 1, 0],
+      "error": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "ciphertext": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0],
+      "shuffles": [
+        {
+          "order": [8, 9, 14, 6, 7, 2, 5, 15, 13, 11, 4, 0, 12, 10, 1, 3],
+          "information_set": [2, 5, 6, 7, 8, 9, 13, 14],
+          "error_free": false,
+          "vector": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+        },
+        {
+          "order": [3, 14, 13, 4, 11, 6, 2, 0, 10, 12, 15, 5, 8, 7, 1, 9],
+          "information_set": [0, 2, 3, 4, 6, 11, 13, 14],
+          "error_free": false,
+          "vector": [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1]
+        },
+        {
+          "order": [13, 1, 0, 8, 12, 7, 3, 5, 2, 6, 14, 10, 11, 15, 4, 9],
+          "information_set": [0, 1, 3, 5, 7, 8, 12, 13],
+          "error_free": false,
+          "vector": [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+        },
+        {
+          "order": [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10],
+          "information_set": [1, 3, 4, 5, 11, 12, 14, 15],
+          "error_free": true,
+          "vector": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "order": [8, 1, 4, 12, 5, 9, 6, 2, 14, 11, 0, 3, 10, 7, 13, 15],
+          "information_set": [1, 2, 4, 5, 6, 8, 9, 12],
+          "error_free": false,
+          "vector": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+        },
+        {
+          "order": [3, 15, 8, 14, 10, 9, 6, 12, 5, 0, 11, 1, 4, 7, 2, 13],
+          "information_set": [3, 6, 8, 9, 10, 12, 14, 15],
+          "error_free": false,
+          "vector": [0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+        }
+      ],
+      "judged": [
+        {
+          "name": "one try without an error",
+          "answer": [
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "Error vector recovered"
+        },
+        {
+          "name": "a try with an error, then one without",
+          "answer": [
+            [0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [3, 15, 8, 14, 10, 9, 6, 12, 5, 0, 11, 1, 4, 7, 2, 13],
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "Error vector recovered"
+        },
+        {
+          "name": "found by full search, without a shuffle",
+          "answer": [
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [],
+          "title": "No shuffle, so no try"
+        },
+        {
+          "name": "an empty list and no shuffle",
+          "answer": [],
+          "shuffles": [],
+          "title": "No shuffle, so no try"
+        },
+        {
+          "name": "an empty list after a shuffle",
+          "answer": [],
+          "shuffles": [
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "Not one vector for each shuffle"
+        },
+        {
+          "name": "only the last vector",
+          "answer": [
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [3, 15, 8, 14, 10, 9, 6, 12, 5, 0, 11, 1, 4, 7, 2, 13],
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "Not one vector for each shuffle"
+        },
+        {
+          "name": "one vector too many",
+          "answer": [
+            [0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [3, 15, 8, 14, 10, 9, 6, 12, 5, 0, 11, 1, 4, 7, 2, 13],
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "Not one vector for each shuffle"
+        },
+        {
+          "name": "no ones at all",
+          "answer": [
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "one error missing",
+          "answer": [
+            [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "one position moved",
+          "answer": [
+            [0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "the codeword instead of the vector",
+          "answer": [
+            [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0]
+          ],
+          "shuffles": [
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "an earlier vector is left empty",
+          "answer": [
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [3, 15, 8, 14, 10, 9, 6, 12, 5, 0, 11, 1, 4, 7, 2, 13],
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "the error vector for every shuffle",
+          "answer": [
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [3, 15, 8, 14, 10, 9, 6, 12, 5, 0, 11, 1, 4, 7, 2, 13],
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "A vector does not fit its shuffle"
+        },
+        {
+          "name": "the vectors in the wrong order",
+          "answer": [
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [3, 15, 8, 14, 10, 9, 6, 12, 5, 0, 11, 1, 4, 7, 2, 13],
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "A vector does not fit its shuffle"
+        },
+        {
+          "name": "the vector of another shuffle",
+          "answer": [
+            [0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10]
+          ],
+          "title": "A vector does not fit its shuffle"
+        },
+        {
+          "name": "one try with an error",
+          "answer": [
+            [0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [3, 15, 8, 14, 10, 9, 6, 12, 5, 0, 11, 1, 4, 7, 2, 13]
+          ],
+          "title": "The last try contains an error"
+        },
+        {
+          "name": "one try too many",
+          "answer": [
+            [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [4, 5, 12, 14, 15, 3, 8, 11, 6, 1, 7, 9, 0, 13, 2, 10],
+            [3, 15, 8, 14, 10, 9, 6, 12, 5, 0, 11, 1, 4, 7, 2, 13]
+          ],
+          "title": "The last try contains an error"
+        }
+      ]
+    },
+    {
+      "scramble_rows": [
+        [1, 1, 0, 1, 1, 0, 0, 0],
+        [1, 0, 0, 0, 0, 1, 0, 0],
+        [1, 1, 1, 0, 1, 0, 1, 1],
+        [1, 1, 1, 0, 1, 1, 0, 0],
+        [1, 1, 1, 0, 0, 1, 1, 0],
+        [1, 1, 0, 1, 0, 0, 0, 0],
+        [1, 0, 0, 1, 1, 1, 0, 1],
+        [1, 1, 0, 1, 1, 1, 0, 0]
+      ],
+      "column_order": [1, 5, 4, 0, 7, 11, 15, 14, 9, 12, 2, 8, 13, 3, 10, 6],
+      "public_key": [
+        [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0],
+        [0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0],
+        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1],
+        [1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0],
+        [1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1],
+        [1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0],
+        [0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0],
+        [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0]
+      ],
+      "message": [0, 0, 0, 1, 0, 0, 1, 1],
+      "error": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      "ciphertext": [0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0],
+      "shuffles": [
+        {
+          "order": [9, 5, 8, 14, 4, 3, 2, 1, 0, 7, 11, 10, 6, 12, 13, 15],
+          "information_set": [0, 2, 3, 4, 5, 8, 9, 14],
+          "error_free": false,
+          "vector": [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0]
+        },
+        {
+          "order": [14, 8, 3, 7, 1, 11, 6, 9, 10, 13, 5, 4, 0, 15, 2, 12],
+          "information_set": [1, 3, 6, 7, 8, 9, 11, 14],
+          "error_free": false,
+          "vector": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0]
+        },
+        {
+          "order": [11, 7, 4, 14, 1, 0, 9, 3, 2, 10, 6, 8, 5, 15, 13, 12],
+          "information_set": [0, 1, 2, 4, 7, 9, 11, 14],
+          "error_free": false,
+          "vector": [0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1]
+        },
+        {
+          "order": [5, 11, 7, 6, 15, 1, 9, 14, 2, 0, 13, 4, 3, 10, 12, 8],
+          "information_set": [1, 5, 6, 7, 9, 11, 14, 15],
+          "error_free": false,
+          "vector": [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0]
+        },
+        {
+          "order": [13, 14, 7, 10, 1, 2, 11, 8, 15, 3, 9, 4, 6, 0, 5, 12],
+          "information_set": [1, 2, 7, 8, 10, 11, 13, 14],
+          "error_free": false,
+          "vector": [1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "order": [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13],
+          "information_set": [0, 1, 2, 5, 7, 8, 9, 12],
+          "error_free": true,
+          "vector": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+        }
+      ],
+      "judged": [
+        {
+          "name": "one try without an error",
+          "answer": [
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+          ],
+          "shuffles": [
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "Error vector recovered"
+        },
+        {
+          "name": "a try with an error, then one without",
+          "answer": [
+            [1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+          ],
+          "shuffles": [
+            [13, 14, 7, 10, 1, 2, 11, 8, 15, 3, 9, 4, 6, 0, 5, 12],
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "Error vector recovered"
+        },
+        {
+          "name": "found by full search, without a shuffle",
+          "answer": [
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+          ],
+          "shuffles": [],
+          "title": "No shuffle, so no try"
+        },
+        {
+          "name": "an empty list and no shuffle",
+          "answer": [],
+          "shuffles": [],
+          "title": "No shuffle, so no try"
+        },
+        {
+          "name": "an empty list after a shuffle",
+          "answer": [],
+          "shuffles": [
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "Not one vector for each shuffle"
+        },
+        {
+          "name": "only the last vector",
+          "answer": [
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+          ],
+          "shuffles": [
+            [13, 14, 7, 10, 1, 2, 11, 8, 15, 3, 9, 4, 6, 0, 5, 12],
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "Not one vector for each shuffle"
+        },
+        {
+          "name": "one vector too many",
+          "answer": [
+            [1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+          ],
+          "shuffles": [
+            [13, 14, 7, 10, 1, 2, 11, 8, 15, 3, 9, 4, 6, 0, 5, 12],
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "Not one vector for each shuffle"
+        },
+        {
+          "name": "no ones at all",
+          "answer": [
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "one error missing",
+          "answer": [
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+          ],
+          "shuffles": [
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "one position moved",
+          "answer": [
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+          ],
+          "shuffles": [
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "the codeword instead of the vector",
+          "answer": [
+            [0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0]
+          ],
+          "shuffles": [
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "an earlier vector is left empty",
+          "answer": [
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+          ],
+          "shuffles": [
+            [13, 14, 7, 10, 1, 2, 11, 8, 15, 3, 9, 4, 6, 0, 5, 12],
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "the error vector for every shuffle",
+          "answer": [
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+          ],
+          "shuffles": [
+            [13, 14, 7, 10, 1, 2, 11, 8, 15, 3, 9, 4, 6, 0, 5, 12],
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "A vector does not fit its shuffle"
+        },
+        {
+          "name": "the vectors in the wrong order",
+          "answer": [
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+            [1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [13, 14, 7, 10, 1, 2, 11, 8, 15, 3, 9, 4, 6, 0, 5, 12],
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "A vector does not fit its shuffle"
+        },
+        {
+          "name": "the vector of another shuffle",
+          "answer": [
+            [1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13]
+          ],
+          "title": "A vector does not fit its shuffle"
+        },
+        {
+          "name": "one try with an error",
+          "answer": [
+            [1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [13, 14, 7, 10, 1, 2, 11, 8, 15, 3, 9, 4, 6, 0, 5, 12]
+          ],
+          "title": "The last try contains an error"
+        },
+        {
+          "name": "one try too many",
+          "answer": [
+            [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+            [1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [2, 8, 5, 1, 9, 12, 4, 0, 15, 7, 6, 10, 14, 3, 11, 13],
+            [13, 14, 7, 10, 1, 2, 11, 8, 15, 3, 9, 4, 6, 0, 5, 12]
+          ],
+          "title": "The last try contains an error"
+        }
+      ]
+    },
+    {
+      "scramble_rows": [
+        [0, 1, 0, 1, 0, 0, 0, 0],
+        [0, 0, 1, 1, 1, 0, 1, 1],
+        [0, 0, 1, 0, 1, 0, 0, 0],
+        [0, 0, 1, 0, 0, 0, 1, 0],
+        [0, 0, 1, 0, 0, 1, 1, 1],
+        [1, 0, 1, 1, 0, 0, 0, 1],
+        [1, 0, 1, 1, 1, 0, 1, 0],
+        [0, 1, 0, 1, 0, 0, 1, 0]
+      ],
+      "column_order": [15, 13, 9, 0, 8, 10, 14, 5, 2, 7, 6, 11, 1, 12, 3, 4],
+      "public_key": [
+        [1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0],
+        [1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1],
+        [1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0],
+        [1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+        [1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0],
+        [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1],
+        [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0]
+      ],
+      "message": [0, 0, 0, 0, 1, 1, 1, 0],
+      "error": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      "ciphertext": [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1],
+      "shuffles": [
+        {
+          "order": [4, 11, 5, 7, 13, 8, 14, 2, 6, 1, 15, 9, 12, 0, 10, 3],
+          "information_set": [2, 4, 5, 6, 7, 8, 11, 13],
+          "error_free": false,
+          "vector": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]
+        },
+        {
+          "order": [0, 7, 11, 14, 10, 3, 9, 5, 13, 6, 2, 1, 8, 4, 12, 15],
+          "information_set": [0, 3, 5, 7, 9, 10, 11, 14],
+          "error_free": false,
+          "vector": [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]
+        },
+        {
+          "order": [15, 10, 8, 13, 3, 2, 12, 4, 11, 7, 6, 0, 1, 14, 5, 9],
+          "information_set": [2, 3, 8, 10, 11, 12, 13, 15],
+          "error_free": false,
+          "vector": [0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0]
+        },
+        {
+          "order": [10, 11, 2, 15, 13, 4, 12, 9, 14, 6, 1, 0, 8, 3, 7, 5],
+          "information_set": [2, 4, 10, 11, 12, 13, 14, 15],
+          "error_free": false,
+          "vector": [0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "order": [12, 1, 7, 11, 4, 14, 8, 2, 3, 9, 5, 10, 15, 13, 6, 0],
+          "information_set": [1, 2, 4, 7, 8, 11, 12, 14],
+          "error_free": false,
+          "vector": [1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1]
+        },
+        {
+          "order": [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2],
+          "information_set": [0, 3, 4, 6, 7, 9, 12, 14],
+          "error_free": true,
+          "vector": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+        }
+      ],
+      "judged": [
+        {
+          "name": "one try without an error",
+          "answer": [
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "Error vector recovered"
+        },
+        {
+          "name": "a try with an error, then one without",
+          "answer": [
+            [1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1],
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [12, 1, 7, 11, 4, 14, 8, 2, 3, 9, 5, 10, 15, 13, 6, 0],
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "Error vector recovered"
+        },
+        {
+          "name": "found by full search, without a shuffle",
+          "answer": [
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [],
+          "title": "No shuffle, so no try"
+        },
+        {
+          "name": "an empty list and no shuffle",
+          "answer": [],
+          "shuffles": [],
+          "title": "No shuffle, so no try"
+        },
+        {
+          "name": "an empty list after a shuffle",
+          "answer": [],
+          "shuffles": [
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "Not one vector for each shuffle"
+        },
+        {
+          "name": "only the last vector",
+          "answer": [
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [12, 1, 7, 11, 4, 14, 8, 2, 3, 9, 5, 10, 15, 13, 6, 0],
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "Not one vector for each shuffle"
+        },
+        {
+          "name": "one vector too many",
+          "answer": [
+            [1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1],
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [12, 1, 7, 11, 4, 14, 8, 2, 3, 9, 5, 10, 15, 13, 6, 0],
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "Not one vector for each shuffle"
+        },
+        {
+          "name": "no ones at all",
+          "answer": [
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "one error missing",
+          "answer": [
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "one position moved",
+          "answer": [
+            [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "the codeword instead of the vector",
+          "answer": [
+            [0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1]
+          ],
+          "shuffles": [
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "an earlier vector is left empty",
+          "answer": [
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [12, 1, 7, 11, 4, 14, 8, 2, 3, 9, 5, 10, 15, 13, 6, 0],
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "A vector does not give a codeword"
+        },
+        {
+          "name": "the error vector for every shuffle",
+          "answer": [
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+          ],
+          "shuffles": [
+            [12, 1, 7, 11, 4, 14, 8, 2, 3, 9, 5, 10, 15, 13, 6, 0],
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "A vector does not fit its shuffle"
+        },
+        {
+          "name": "the vectors in the wrong order",
+          "answer": [
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+            [1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1]
+          ],
+          "shuffles": [
+            [12, 1, 7, 11, 4, 14, 8, 2, 3, 9, 5, 10, 15, 13, 6, 0],
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "A vector does not fit its shuffle"
+        },
+        {
+          "name": "the vector of another shuffle",
+          "answer": [
+            [1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1]
+          ],
+          "shuffles": [
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2]
+          ],
+          "title": "A vector does not fit its shuffle"
+        },
+        {
+          "name": "one try with an error",
+          "answer": [
+            [1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1]
+          ],
+          "shuffles": [
+            [12, 1, 7, 11, 4, 14, 8, 2, 3, 9, 5, 10, 15, 13, 6, 0]
+          ],
+          "title": "The last try contains an error"
+        },
+        {
+          "name": "one try too many",
+          "answer": [
+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+            [1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1]
+          ],
+          "shuffles": [
+            [14, 9, 6, 4, 0, 3, 12, 7, 13, 10, 1, 8, 11, 5, 15, 2],
+            [12, 1, 7, 11, 4, 14, 8, 2, 3, 9, 5, 10, 15, 13, 6, 0]
+          ],
+          "title": "The last try contains an error"
+        }
+      ]
+    }
+  ]
+}

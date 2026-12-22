@@ -193,7 +193,8 @@ function renderHeader(): string {
       <span class="cl-hero-why-label">WHY IT MATTERS</span>
       <p class="cl-hero-why-text">Classic McEliece has no practical break at production parameters, but a 2026 preprint estimates a structural key-recovery attack below earlier generic-decoding estimates. Its huge public key is not the only tradeoff; see the research-status note below.</p>
     </aside>
-  </header>`;
+  </header>
+  <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>`;
 }
 
 function renderChips(): string {
@@ -693,6 +694,7 @@ function buildPage(code: ToyGoppaCode, sc: ScrambledGenerator): string {
       ${renderPanel4()}
       ${renderPanel5()}
     </main>
+    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
     ${renderCrossLinks()}
     ${renderFooter()}
   </div>`;

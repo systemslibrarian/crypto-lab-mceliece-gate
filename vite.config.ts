@@ -1,6 +1,14 @@
 import { defineConfig } from "vitest/config";
+import pyodideAssets from "crypto-lab-hidden-bit/vite-pyodide";
+import pythonKit from "crypto-lab-hidden-bit/vite-python-kit";
 
 export default defineConfig({
+  build: { target: "es2022" },
+  worker: { format: "es" as const },
+  plugins: [
+    pyodideAssets(),
+    pythonKit({ directory: "python", fileName: "mceliece-gate-python-kit.zip", prefix: "mceliece-gate-python-kit" }),
+  ],
   base: "/crypto-lab-mceliece-gate/",
   // Pin the preview port. Without this, `vite preview` binds its default 4173 —
   // a port a dozen labs in this fleet used to share — so this lab could squat

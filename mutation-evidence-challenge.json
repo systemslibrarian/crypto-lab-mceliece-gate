@@ -1,0 +1,346 @@
+{
+  "recordedAt": "2026-12-22T12:44:28.949Z",
+  "testFile": "src/challenge/error-recovery.test.ts",
+  "sourceSha256": "02790f14ad1cb1526b99de96ad337e55e01adc3d135b1dbf8c7053ee5f45917e",
+  "baselineArtifactSha256": "2f67230eb8522de2fb6090c52135f45a4da5f231cacab498678900e8e1d29c1b",
+  "restoredArtifactSha256": "2f67230eb8522de2fb6090c52135f45a4da5f231cacab498678900e8e1d29c1b",
+  "mutations": [
+    {
+      "name": "the number of vectors is dropped from the win",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "018b11c5b22c64891d160982570731d6556ca10194cb1cd9555d5cc948820bde",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "the codeword check is dropped from the win",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "43cc8f8619bce5f4826e5b3ea7062d87bc1e2e4c85647b1f4bae75d2bfdab3ce",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "the information sets are dropped from the win",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "15bfa889b58401f542fea41c5744d46ecca88e7a2db7096af78a8197fad87340",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "the weight is dropped from the win",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "2a1c98d6dc67864d9e18f450932b0d1ec104a084f1b87a0e4980e6c60a3828c6",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "a full search may wait for a good shuffle",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "0b3f19a466ae410fb5d91590bcd1ab59f3c5ff4ccb8969cf32a4284d999b8f1f",
+      "failedTest": "does not let a full search win by waiting for a good shuffle"
+    },
+    {
+      "name": "a program may win without any shuffle",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "ec25c668dbe7f77e8ed5d03dd0664cec97b1519f526308ead51e17b8f55e9d06",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "missing vectors are accepted",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "d6af3c85ec7ddac9a1e69d145d3189c86a932d52e8ee24b11c08fe4f4777b701",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "extra vectors are accepted",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "625fcaf08bdea2dc31c8d9839365bf9d69fbd892c2f3e077ffe3370bbbb81cb9",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "any weight up to two is enough",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "4de533b47ce51c900744d15f59569c7e0baa6aa1b0c9ac97b21f4ac5912d04a2",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "the first vector decides about the weight",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "49672b9e2cc95b79c43e3e538742ed24856addbf5accda287726208f383d167f",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "part of the parity check is ignored",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "804aa4ec7aa0f565cdbbb46dc07f4883d50a6327beea5ec390648d67282a79fc",
+      "failedTest": "gives every fixture answer the required decision"
+    },
+    {
+      "name": "the ciphertext is checked without the returned bits",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "ce5062b6036d6387511f46ca61e357fa4ee118411913e0c0f27b0aa757b68d99",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "Bob's column order is ignored",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "e313c4aedbff9379a2460395ee0b198442b79992d4d7a4a4e82f3300ba5d1e19",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "only the last vector must give a codeword",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "64dad457fc4da34417ee45509f755e638571d8e8b44071e01e68a6cdc6dd1e12",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "only the last vector must fit its shuffle",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "3ae25fca565b9de1bb88e49e62a6026ba2aded4659c495635c331215248a0145",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "one position with a one in the information set is allowed",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "8bd98fb8fd9d7ff7583c449555c22d46181af55749aaba4a03816d9c4df62bf4",
+      "failedTest": "needs one vector for each shuffle, codewords, zeros on the information sets and the right weight, each on its own"
+    },
+    {
+      "name": "every vector is compared with the first shuffle",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "205ec420760075546aeec285320d5254960946fbae02aed39e5df2f2fef01eee",
+      "failedTest": "gives every fixture answer the required decision"
+    },
+    {
+      "name": "dependent columns are not skipped",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "3c525701a0c8c4a0e048240bdd9b76586b7d36d7e746369669e5dabd35d7b418",
+      "failedTest": "agrees with the independent computation of the code, the encryptions and the information sets"
+    },
+    {
+      "name": "the rows are not reduced",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "ccc4487d4f10ac0a9865915bffec18dabcb824dbcf4564ec6d973f220353f0ff",
+      "failedTest": "agrees with the independent computation of the code, the encryptions and the information sets"
+    },
+    {
+      "name": "the order of the positions is ignored",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "7be231d983d903d01621d6600fcd991120ec78ce6a87ed546d0e1eb328e2e2a4",
+      "failedTest": "agrees with the independent computation of the code, the encryptions and the information sets"
+    },
+    {
+      "name": "every game has the same public key",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "d33dd54063f90f8b858a54257344683f420dad7e95a37f646955a2494bd4ce0a",
+      "failedTest": "makes a new public key, message, error vector and order every time"
+    },
+    {
+      "name": "every game has the same error vector",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "e124ef166481fcc9c6236fd70dd0e36638262d086752b5d9bb3ff8795f3d14a4",
+      "failedTest": "makes a new public key, message, error vector and order every time"
+    },
+    {
+      "name": "every game has the same message",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "23451e1be24dcd12321a97010af393e3ad0af80cd106098077b5bcfb1aa2aaae",
+      "failedTest": "makes a new public key, message, error vector and order every time"
+    },
+    {
+      "name": "every shuffle gives the same order",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "4e9010f4065310fcbbffe7f82719ea2b59192522619984a1a415f4c0b260ca5d",
+      "failedTest": "makes a new public key, message, error vector and order every time"
+    },
+    {
+      "name": "a shuffle leaves a position out",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "2f761fbae1d5c58fd0ed5c1982461ed0c7845354fa6b58bfff4e7ce124536a34",
+      "failedTest": "makes a new public key, message, error vector and order every time"
+    },
+    {
+      "name": "the unscrambled generator is published",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "e1b1181a2e6f5b36310f7dadebab1deea41f74137a45a8e144674899c4f10450",
+      "failedTest": "pins the limits and the public values that a program receives"
+    },
+    {
+      "name": "the codeword is shown instead of the ciphertext",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "4f28b3257c2daa46f533da7ab283fc14e8e4b9775edfebe6ea611749f9958810",
+      "failedTest": "pins the limits and the public values that a program receives"
+    },
+    {
+      "name": "the stated error weight is wrong",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "83dc1f82a1b8e9d26a6188752a441f1b9d99c2eab54f7548bcf2ccf704e31c07",
+      "failedTest": "pins the limits and the public values that a program receives"
+    },
+    {
+      "name": "the error vector is given away",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "c2827e0d5a1343b7d73b95761d149698cd2622f2158fcf572a694bdf47c67038",
+      "failedTest": "pins the limits and the public values that a program receives"
+    },
+    {
+      "name": "the planned orders of a test are ignored",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "1b976556a8ffdcf85873aa3fa4dd6fcef0db24e9659bb2848f82ef6b23b339c8",
+      "failedTest": "pins the limits and the public values that a program receives"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "8e2580e0e30e9236c143532ca0f5b08d6af6d6947e8980c3fd3be03b6fce3f85",
+      "failedTest": "pins the limits and the public values that a program receives"
+    },
+    {
+      "name": "more tries than the page says",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "34f7131e76f0d6d191f11d05b59fbb428b337a7f936a1f9b6d25c98df7d9e7b6",
+      "failedTest": "pins the limits and the public values that a program receives"
+    },
+    {
+      "name": "the limit on tries is not used",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "053bca9aea57d54bf1e72ac871d1428103a475c045ad255a530fc0709dc0377d",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "the limit on info calls is not used",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "fe0e87d1f52bd4a344bae6bc1ef757bf3789a9fb5820f9261931608273be5641",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "info() uses up a try",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "6e3f14e4fa77024f1a8b7ef8e3013fc02e4f878ab447775a57e7d2d3510a9a0f",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "shuffle() is free",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "b24512afc5126324916544b0a76bdf758146d2cd72f0bea854cc40923bfacef6",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "660537772743bc56b3b3b0737a14f4362a484dfb460f7ca496f83418060c02b4",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "shuffle() accepts an argument",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "17f8aa437ae4feb778728ca4945ea70b30beae910c3310ba799e98fe6bba036b",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "a list with items counts as no argument",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "fe5cb55df0f61dbe6265b9b0eea429c3f44a219246e9cc0aea7447bebaa89741",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "text is read as a list",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "77c03fc75b8a578fabf52fe80715c20d10f412f732cd6157e1b3646eda6050cb",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "more vectors than shuffles are read",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "0dd28f0d04ed99e64337a4ffab4174249c21f2dcb7bad99f33dfe4cacacc6864",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "a list of 64 vectors is refused",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "21cd3bbee3d3e229146030f7aa62685829c3271f0e89d60cee4308f36a6c0050",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "bytes get no hint",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "b39c28426ce8ba26aad8dba33aed0e18b09ab5cd7edc170d20ae36f96cf0b3e3",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "text is read as a vector",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "dc32149c7ef061b4d04d1fb11da6f63ba5731d62a29feb6347d4c763eb580315",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "a long vector is accepted",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "13e23a0ca3dd90757eee0dc45347f637ec27a120ce5793b718ee4dd93928b49f",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "a short vector is accepted",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "be52884fcf38b9d79a2ef7af4f14ace3a92c4e216dc04fc392624c5827bdf291",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "other values than 0 and 1 are accepted",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "cc16a451cf0f6c54ed550633489a9e69358fd248aa579aed31a2572f633928f5",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "True counts as 1",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "9bfe84c4ab700f9fa404340df4fe8842d65bfeb317c81182164fd1ab2e259329",
+      "failedTest": "stops the game on a wrong return type, an argument or too many calls"
+    },
+    {
+      "name": "info calls are counted as tries",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "b9bddec0595ec12033d87da9d2656b68567507bbc187256d6f243f60d0c9bf95",
+      "failedTest": "records the positions, the tries and each decision after the game"
+    },
+    {
+      "name": "Bob's result is shown in his own order",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "20e14e7e4c32274cd81c07395b273df890d47e1a4ead41d3044a206a7d3e0b0a",
+      "failedTest": "gives every fixture answer the required decision"
+    },
+    {
+      "name": "the wrong error position is named",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "4e75beefd49668399268bea75f7547186d57f8e0bf043575c96fd034e6cf6fe4",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the wrong information set is named",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "e5123d7f9f1f5eff2a280b5881fb02a399f89dbea1dac0a0c47a2a7e49f938d4",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the wrong vector is named",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "5f8602253869f323f29cc4d1a23cb909a32439947b83c7b28c50f6771c26bd23",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a missing shuffle is not named",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "652ba67b82e6b928fa0846c5039194dd2ad9bdc98951e578b1801b3205982e58",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record shows the first information set",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "eb3fd60b1f4a5b518ab3332dca06fd32b29612d68fdc7241172ffcf25349ff16",
+      "failedTest": "records the positions, the tries and each decision after the game"
+    },
+    {
+      "name": "the record hides the error positions",
+      "file": "src/challenge/error-recovery.ts",
+      "artifactSha256": "8386fa0fc678d2b1dd6a91e449dd9e4160d2b5682704e6adb00582a3352ca060",
+      "failedTest": "records the positions, the tries and each decision after the game"
+    }
+  ],
+  "allKilled": true
+}

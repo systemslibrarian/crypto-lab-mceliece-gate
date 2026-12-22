@@ -237,7 +237,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  await page.addInitScript((t) => {
+    // The Challenge runs Python in a sandboxed frame, which has no storage of its own.
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -264,10 +268,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // Panel 1's generator grid carries one disclosure, its text alternative,
   // and it ships shut. Every other `<details>` on this page is minted by the
-  // decapsulation renderer, so the arrival document has exactly this one. The
+  // decapsulation renderer, so the exhibits arrive with exactly this one. (The
+  // Challenge after <main> has its own, driven at the end.) The
   // gate this replaces set `open = true` on "every <details>" instead of
   // opening each through its own summary.
-  await expect(page.locator('details')).toHaveCount(1);
+  await expect(page.locator('main details')).toHaveCount(1);
   await expect(page.locator('#scramble-figure > details.matrix-rows:not([open])')).toHaveCount(1);
 
   // ── Panel 1's three-way fork ships on its first branch ───────────────────
@@ -658,23 +663,25 @@ export async function scan(page: Page, label: string): Promise<void> {
 // ── The drive ───────────────────────────────────────────────────────────────
 
 /**
- * Open every VISIBLE shut disclosure by clicking its summary.
+ * Open every VISIBLE shut disclosure of the exhibits by clicking its summary.
+ * The Challenge stands after <main> and has its own disclosures, opened at the
+ * end of the drive.
  *
  * Apart from Panel 1's matrix-rows disclosure, which the Panel 1 drive opens
- * itself, there is no `<details>` on this page until decapsulation has run: the
+ * itself, there is no `<details>` in <main> until decapsulation has run: the
  * three or four `.pstep-why` annotations and the `.sigma-details` root table are
  * all minted by the Patterson renderer. `:visible` is load-bearing because
  * `.sigma-details` only exists when σ actually had roots, and every one of them
  * lives inside `#out-decap`, which is `display: none` until that same run.
  */
 async function openAllDisclosures(page: Page): Promise<number> {
-  const shut = page.locator('details:not([open]) > summary:visible');
+  const shut = page.locator('main details:not([open]) > summary:visible');
   let opened = 0;
   for (let i = await shut.count(); i > 0 && opened < 40; i = await shut.count()) {
     await shut.first().click();
     opened += 1;
   }
-  await expect(page.locator('details:not([open]) > summary:visible')).toHaveCount(0);
+  await expect(page.locator('main details:not([open]) > summary:visible')).toHaveCount(0);
   return opened;
 }
 
@@ -901,4 +908,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#out-decap .match-badge')).toBeVisible();
   await openAllDisclosures(page);
   await scanAt('final decode of the error-free ciphertext, page fully populated');
+
+  // ── The Challenge: every folded part open, once with a finished batch and
+  //    once with a run that stopped on an error ─────────────────────────────
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await expect(page.locator('#challenge details:not([open])')).toHaveCount(0);
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge result');
+  await page.locator('#student-code').fill('def recover(oracle) -> list[int]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge error');
 }
