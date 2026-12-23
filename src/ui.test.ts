@@ -458,6 +458,36 @@ describe("UI integration (jsdom)", () => {
     expect(page).not.toContain("No Quantum Shortcut");
   });
 
+  it("lays the page out in the shared order, with a strip that names and reaches every exhibit", async () => {
+    const { initUi } = await import("./ui");
+    const root = document.createElement("div");
+    document.body.appendChild(root);
+    await initUi(root);
+
+    // Hero, Challenge callout, exhibit strip, then the exhibits.
+    expect(root.querySelector(".cl-hero + .challenge-callout + nav.exhibit-strip + main")).not.toBeNull();
+
+    // One numbered cell per panel, by the panel's own heading, and the Challenge last.
+    const cells = Array.from(root.querySelectorAll<HTMLAnchorElement>(".exhibit-strip a.exhibit-strip-item"));
+    expect(cells.map((a) => a.getAttribute("href"))).toEqual(["#panel-1", "#panel-2", "#panel-3", "#panel-4", "#panel-5", "#challenge"]);
+    cells.forEach((a, i) => {
+      const num = a.querySelector(".exhibit-strip-num");
+      expect(num?.textContent).toBe(String(i + 1).padStart(2, "0"));
+      expect(num?.getAttribute("aria-hidden")).toBe("true");
+      const title = (a.textContent ?? "").replace(num?.textContent ?? "", "").trim();
+      const target = document.getElementById(a.hash.slice(1));
+      expect(target).not.toBeNull();
+      if (i < 5) expect(target?.querySelector(".panel-title")?.textContent).toBe(`${i + 1}. ${title}`);
+      else expect(title).toBe("Challenge");
+    });
+
+    // After <main>: the Challenge panel, Further reading, Related demos and the verse-only footer.
+    const tail = Array.from(root.querySelectorAll("main ~ *")).map((el) => el.id || el.className);
+    expect(tail).toEqual(["challenge", "further-reading", "related-demos", "scripture-footer"]);
+    const verse = root.querySelector("footer.scripture-footer > p:last-child");
+    expect(verse?.textContent).toBe("So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31");
+  });
+
   it("escapes HTML metacharacters in rendered output", async () => {
     // esc() is exercised indirectly; verify decrypted user text is set via textContent.
     const { initUi } = await import("./ui");

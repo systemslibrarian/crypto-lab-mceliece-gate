@@ -169,12 +169,6 @@ The test suite exhaustively verifies that the toy Goppa code corrects **every** 
 and the kit must both judge in the same way. They were computed with the Python package `galois`, not
 with this lab's code.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -206,3 +200,9 @@ The page and this list share `src/reading.json`, and Related demos below comes f
 - [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
