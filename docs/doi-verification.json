@@ -97,7 +97,7 @@
       "citation": "Pil Joong Lee, Ernest F. Brickell. An Observation on the Security of McEliece’s Public-Key Cryptosystem. Advances in Cryptology — EUROCRYPT ’88, Lecture Notes in Computer Science, pp. 275–280, 1988.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45961-8_25",
-      "note": "OpenAlex has no abstract for this paper; the note stays with the title and the catalog's attack classification. OpenAlex lists the first author as P. J. Lee."
+      "note": "OpenAlex has no abstract for this paper. The note says only that it is an information-set decoding attack on McEliece's cryptosystem, as the OpenAlex abstracts of 10.1109/isit50566.2022.9834696 (Lee-Brickell among the ISD algorithms), 10.1109/tit.2022.3143620 (the Information-Set Decoding algorithm of Lee and Brickell, 1988) and 10.1080/23799927.2023.2229278 (attacks on McEliece's cryptosystem proposed by Stern, and Lee and Brickell) state. OpenAlex lists the first author as P. J. Lee."
     },
     {
       "doi": "10.1007/978-3-540-88403-3_3",
@@ -115,7 +115,7 @@
       "citation": "Daniel J. Bernstein, Tanja Lange, Christiane Peters. Attacking and Defending the McEliece Cryptosystem. Post-Quantum Cryptography (PQCrypto 2008), Lecture Notes in Computer Science, pp. 31–46, 2008.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-88403-3_3",
-      "note": "OpenAlex has no abstract for this paper; the note stays with the title and the lab's own 2008 timeline entry. Catalog ePrint: 2008/318."
+      "note": "OpenAlex has no abstract on this DOI record; the note follows the abstract of OpenAlex's record of the same paper's ePrint version (https://api.openalex.org/works/W2949842450, IACR ePrint 2008/318), and the lab's own 2008 timeline entry. Catalog ePrint: 2008/318."
     },
     {
       "doi": "10.1007/978-3-032-35398-6_7",
@@ -132,7 +132,7 @@
       "citation": "Tobias Hemmert, Andreas Wiemers. Distinguishing Goppa Codes Using Higher-Order Vanishing. Advances in Cryptology — CRYPTO 2026, Lecture Notes in Computer Science, pp. 191–223, 2026.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-35398-6_7",
-      "note": "OpenAlex has no abstract for this paper; the note stays with the title and the lab's own distinguisher text. OpenAlex publication date 2026-08-16; catalog ePrint: 2025/1661."
+      "note": "OpenAlex has no abstract for this paper; the note stays with the title and the lab's own description of it (Panel 5 timeline and README: certain alternant and Goppa codes told apart from general linear codes). OpenAlex publication date 2026-08-16; catalog ePrint: 2025/1661."
     },
     {
       "doi": "10.46586/tches.v2026.i4.838-862",

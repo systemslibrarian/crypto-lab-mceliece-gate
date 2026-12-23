@@ -24,7 +24,7 @@
     "doi": "10.1007/3-540-45961-8_25",
     "catalogId": "CL17265",
     "checkedUtc": "2026-12-23",
-    "note": "An early attack analysis of McEliece’s cryptosystem by an attacker who holds only the public key and decodes from sets of positions that hold few or no errors, the information-set approach that the Challenge runs at toy size."
+    "note": "An early information-set decoding attack on McEliece’s cryptosystem, from the same family of attacks as the one the Challenge runs at toy size."
   },
   {
     "label": "Improved information-set decoding against McEliece",
@@ -32,7 +32,7 @@
     "doi": "10.1007/978-3-540-88403-3_3",
     "catalogId": "EP2008-0318",
     "checkedUtc": "2026-12-23",
-    "note": "Speeds up information-set decoding against McEliece’s original parameters and proposes larger ones in defence, the 2008 entry of the Panel 5 timeline and the kind of generic attack whose cost Panel 3 sets beside exhaustive search."
+    "note": "Improves Stern’s information-set decoding attack, reports that McEliece’s originally proposed parameters can be broken with it, and proposes new parameters against all known attacks; it is the 2008 entry of the Panel 5 timeline and the kind of generic attack that Panel 3 separates from exhaustive enumeration."
   },
   {
     "label": "Distinguisher for Goppa codes",
@@ -40,7 +40,7 @@
     "doi": "10.1007/978-3-032-35398-6_7",
     "catalogId": "CL6763",
     "checkedUtc": "2026-12-23",
-    "note": "Tells Goppa codes apart from general linear codes using higher-order vanishing, the August 2026 entry of the Panel 5 timeline; as Panel 1 explains, a distinguisher alone recovers no private key."
+    "note": "Tells certain alternant and Goppa codes apart from general linear codes using higher-order vanishing, the August 2026 entry of the Panel 5 timeline; as Panel 1 explains, a distinguisher alone recovers no private key."
   },
   {
     "label": "Power side-channel key recovery",
