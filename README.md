@@ -140,14 +140,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-bike-vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/) — BIKE QC-MDPC code-based KEM.
-- [crypto-lab-hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) — HQC code-based KEM with Reed-Muller/Reed-Solomon decoding.
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM / Kyber lattice-based KEM for size comparison.
-- [crypto-lab-syndrome-drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/) — decoding-failure and DOOM attacks on code-based schemes.
-- [crypto-lab-pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) — overview of the lattice, code, hash, multivariate, and isogeny PQ families.
-
 ## Testing & Accessibility
 
 ```bash
@@ -187,11 +179,30 @@ with this lab's code.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Original McEliece construction.** R. J. McEliece. A Public-Key Cryptosystem Based On Algebraic Coding Theory. DSN Progress Report 42-44, Jet Propulsion Laboratory, January–February 1978, pp. 114–116. [Official publication](https://ipnpr.jpl.nasa.gov/progress_report/42-44/44N.PDF). The original code-based public-key encryption construction, separately identified from later Classic McEliece specifications.
+- **NP-completeness of general decoding.** Elwyn R. Berlekamp, Robert J. McEliece, Henk C. A. van Tilborg. On the Inherent Intractability of Certain Coding Problems. IEEE Transactions on Information Theory 24(3), pp. 384–386, 1978. [doi:10.1109/tit.1978.1055873](https://doi.org/10.1109/tit.1978.1055873). Shows that the general decoding problem for linear codes is NP-complete, which suggests but does not prove that no polynomial-time decoder exists; this worst-case result stands behind the primer’s “Why a random code is hard to decode”, and it does not by itself make a particular Goppa public key hard to decode.
+- **Information-set attack on McEliece.** Pil Joong Lee, Ernest F. Brickell. An Observation on the Security of McEliece’s Public-Key Cryptosystem. Advances in Cryptology — EUROCRYPT ’88, Lecture Notes in Computer Science, pp. 275–280, 1988. [doi:10.1007/3-540-45961-8_25](https://doi.org/10.1007/3-540-45961-8_25). An early attack analysis of McEliece’s cryptosystem by an attacker who holds only the public key and decodes from sets of positions that hold few or no errors, the information-set approach that the Challenge runs at toy size.
+- **Improved information-set decoding against McEliece.** Daniel J. Bernstein, Tanja Lange, Christiane Peters. Attacking and Defending the McEliece Cryptosystem. Post-Quantum Cryptography (PQCrypto 2008), Lecture Notes in Computer Science, pp. 31–46, 2008. [doi:10.1007/978-3-540-88403-3_3](https://doi.org/10.1007/978-3-540-88403-3_3). Speeds up information-set decoding against McEliece’s original parameters and proposes larger ones in defence, the 2008 entry of the Panel 5 timeline and the kind of generic attack whose cost Panel 3 sets beside exhaustive search.
+- **Distinguisher for Goppa codes.** Tobias Hemmert, Andreas Wiemers. Distinguishing Goppa Codes Using Higher-Order Vanishing. Advances in Cryptology — CRYPTO 2026, Lecture Notes in Computer Science, pp. 191–223, 2026. [doi:10.1007/978-3-032-35398-6_7](https://doi.org/10.1007/978-3-032-35398-6_7). Tells Goppa codes apart from general linear codes using higher-order vanishing, the August 2026 entry of the Panel 5 timeline; as Panel 1 explains, a distinguisher alone recovers no private key.
+- **Power side-channel key recovery.** Andrei Alexei, Marios Omar Choudary, Vlad-Florin Drăgoi. Key-Recovery Side-Channel Attack on the Berlekamp-Massey Decoding Algorithm in the Classic McEliece KEM. IACR Transactions on Cryptographic Hardware and Embedded Systems 2026(4), pp. 838–862, 2026. [doi:10.46586/tches.v2026.i4.838-862](https://doi.org/10.46586/tches.v2026.i4.838-862). Recovers the secret Goppa support, and then the Goppa polynomial, of the first Classic McEliece parameter set from the power consumption of unprotected Berlekamp–Massey decoding, using chosen ciphertexts and a template attack on an ARM Cortex-M4; this is the published version of the leakage work cited in Panel 3’s implementation note, and a reason the lab’s visible, variable-time decoder is for teaching only.
 - **SHAKE component.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The extendable-output-function specification for the local component.
 - **AES component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES construction specification.
 - **GCM component.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The authenticated-encryption mode specification for the local AES-GCM component.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+The page and this list share `src/reading.json`, and Related demos below comes from `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [BIKE Vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/)
+- [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+- [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/)
+- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
+
+<!-- END GENERATED RELATED DEMOS -->

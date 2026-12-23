@@ -29,6 +29,7 @@ import {
 import { encapsulate, decapsulate, type ToyEncapsulation } from "./toy/toy-kem";
 import { toNibble } from "./toy/gf16";
 import { polyEval, type Poly } from "./toy/poly";
+import { renderFurtherReading, renderRelatedDemos } from "./further-reading";
 
 /* ======================================================================
    Helpers
@@ -637,36 +638,12 @@ function renderPanel5(): string {
   </section>`;
 }
 
-/* --- Cross Links & Footer ------------------------------------- */
-
-function renderCrossLinks(): string {
-  const links = [
-    { href: "https://systemslibrarian.github.io/crypto-lab-bike-vault/", label: "crypto-lab-bike-vault" },
-    { href: "https://systemslibrarian.github.io/crypto-lab-hqc-vault/", label: "crypto-lab-hqc-vault" },
-    { href: "https://systemslibrarian.github.io/crypto-lab-kyber-vault/", label: "crypto-lab-kyber-vault" },
-    { href: "https://systemslibrarian.github.io/crypto-compare/", label: "crypto-compare (KEM category)" }
-  ];
-  const badges = links.map((l) =>
-    `<a href="${l.href}" class="badge-link" target="_blank" rel="noopener noreferrer" aria-label="Open ${l.label}">${esc(l.label)}</a>`
-  ).join("");
-
-  return `
-  <nav class="cross-links" aria-label="Related demos">
-    <h2>Related Demos</h2>
-    <div class="badge-grid">${badges}</div>
-  </nav>`;
-}
+/* --- Footer --------------------------------------------------- */
 
 function renderFooter(): string {
   return `
   <footer class="demo-footer" aria-label="Footer">
-    <p class="footer-related">Related demos:
-      <a href="https://systemslibrarian.github.io/crypto-lab-bike-vault/" class="badge-link" target="_blank" rel="noopener noreferrer" aria-label="Open crypto-lab-bike-vault">crypto-lab-bike-vault</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/" class="badge-link" target="_blank" rel="noopener noreferrer" aria-label="Open crypto-lab-hqc-vault">crypto-lab-hqc-vault</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/" class="badge-link" target="_blank" rel="noopener noreferrer" aria-label="Open crypto-lab-kyber-vault">crypto-lab-kyber-vault</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/" class="badge-link" target="_blank" rel="noopener noreferrer" aria-label="Open crypto-lab-syndrome-drain">crypto-lab-syndrome-drain</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-pq-families/" class="badge-link" target="_blank" rel="noopener noreferrer" aria-label="Open crypto-lab-pq-families">crypto-lab-pq-families</a>
-    </p>
+    <p class="footer-links"><a href="https://systemslibrarian.github.io/crypto-compare/" class="badge-link" target="_blank" rel="noopener noreferrer" aria-label="Open crypto-compare (KEM category)">crypto-compare (KEM category)</a></p>
     <p class="scripture">&ldquo;So whether you eat or drink or whatever you do, do it all for the glory of God.&rdquo; &mdash; 1 Corinthians 10:31</p>
     <a href="https://github.com/systemslibrarian/crypto-lab-mceliece-gate" class="github-badge"
        target="_blank" rel="noopener noreferrer" aria-label="systemslibrarian/crypto-lab-mceliece-gate: view source on GitHub">
@@ -695,7 +672,8 @@ function buildPage(code: ToyGoppaCode, sc: ScrambledGenerator): string {
       ${renderPanel5()}
     </main>
     <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
-    ${renderCrossLinks()}
+    ${renderFurtherReading()}
+    ${renderRelatedDemos()}
     ${renderFooter()}
   </div>`;
 }

@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-21T15:08:14.279175+00:00",
-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions, secure-implementation standards, and the decoding-hardness, information-set decoding, Goppa-distinguisher and side-channel research papers added to Further reading on 2026-12-23. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
       "catalogId": "CL11472",
@@ -64,6 +64,93 @@
       "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
       "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title."
+    },
+    {
+      "doi": "10.1109/tit.1978.1055873",
+      "title": "On the Inherent Intractability of Certain Coding Problems",
+      "authors": [
+        "Elwyn R. Berlekamp",
+        "Robert J. McEliece",
+        "Henk C. A. van Tilborg"
+      ],
+      "year": 1978,
+      "venue": "IEEE Transactions on Information Theory 24(3)",
+      "pages": "384-386",
+      "catalogId": "CL30812",
+      "citation": "Elwyn R. Berlekamp, Robert J. McEliece, Henk C. A. van Tilborg. On the Inherent Intractability of Certain Coding Problems. IEEE Transactions on Information Theory 24(3), pp. 384–386, 1978.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tit.1978.1055873",
+      "note": "OpenAlex appends “(Corresp.)” to the title and lists the third author as Henk van Tilborg; the catalog title and full name are used."
+    },
+    {
+      "doi": "10.1007/3-540-45961-8_25",
+      "title": "An Observation on the Security of McEliece’s Public-Key Cryptosystem",
+      "authors": [
+        "Pil Joong Lee",
+        "Ernest F. Brickell"
+      ],
+      "year": 1988,
+      "venue": "Advances in Cryptology — EUROCRYPT ’88 (Lecture Notes in Computer Science)",
+      "publisher": "Springer",
+      "pages": "275-280",
+      "catalogId": "CL17265",
+      "citation": "Pil Joong Lee, Ernest F. Brickell. An Observation on the Security of McEliece’s Public-Key Cryptosystem. Advances in Cryptology — EUROCRYPT ’88, Lecture Notes in Computer Science, pp. 275–280, 1988.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45961-8_25",
+      "note": "OpenAlex has no abstract for this paper; the note stays with the title and the catalog's attack classification. OpenAlex lists the first author as P. J. Lee."
+    },
+    {
+      "doi": "10.1007/978-3-540-88403-3_3",
+      "title": "Attacking and Defending the McEliece Cryptosystem",
+      "authors": [
+        "Daniel J. Bernstein",
+        "Tanja Lange",
+        "Christiane Peters"
+      ],
+      "year": 2008,
+      "venue": "Post-Quantum Cryptography, PQCrypto 2008 (Lecture Notes in Computer Science)",
+      "publisher": "Springer",
+      "pages": "31-46",
+      "catalogId": "EP2008-0318",
+      "citation": "Daniel J. Bernstein, Tanja Lange, Christiane Peters. Attacking and Defending the McEliece Cryptosystem. Post-Quantum Cryptography (PQCrypto 2008), Lecture Notes in Computer Science, pp. 31–46, 2008.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-88403-3_3",
+      "note": "OpenAlex has no abstract for this paper; the note stays with the title and the lab's own 2008 timeline entry. Catalog ePrint: 2008/318."
+    },
+    {
+      "doi": "10.1007/978-3-032-35398-6_7",
+      "title": "Distinguishing Goppa Codes Using Higher-Order Vanishing",
+      "authors": [
+        "Tobias Hemmert",
+        "Andreas Wiemers"
+      ],
+      "year": 2026,
+      "venue": "Advances in Cryptology — CRYPTO 2026 (Lecture Notes in Computer Science)",
+      "publisher": "Springer",
+      "pages": "191-223",
+      "catalogId": "CL6763",
+      "citation": "Tobias Hemmert, Andreas Wiemers. Distinguishing Goppa Codes Using Higher-Order Vanishing. Advances in Cryptology — CRYPTO 2026, Lecture Notes in Computer Science, pp. 191–223, 2026.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-35398-6_7",
+      "note": "OpenAlex has no abstract for this paper; the note stays with the title and the lab's own distinguisher text. OpenAlex publication date 2026-08-16; catalog ePrint: 2025/1661."
+    },
+    {
+      "doi": "10.46586/tches.v2026.i4.838-862",
+      "title": "Key-Recovery Side-Channel Attack on the Berlekamp-Massey Decoding Algorithm in the Classic McEliece KEM",
+      "authors": [
+        "Andrei Alexei",
+        "Marios Omar Choudary",
+        "Vlad-Florin Drăgoi"
+      ],
+      "year": 2026,
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems 2026(4)",
+      "publisher": "International Association for Cryptologic Research",
+      "pages": "838-862",
+      "catalogId": "CL1352",
+      "citation": "Andrei Alexei, Marios Omar Choudary, Vlad-Florin Drăgoi. Key-Recovery Side-Channel Attack on the Berlekamp-Massey Decoding Algorithm in the Classic McEliece KEM. IACR Transactions on Cryptographic Hardware and Embedded Systems 2026(4), pp. 838–862, 2026.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2026.i4.838-862",
+      "note": "Published version of ePrint 2025/2043, which Panel 3 cites. OpenAlex lists the authors as Andrei Alexei, Omar Choudary and Vlad Drăgoi."
     }
   ],
   "otherReferences": [

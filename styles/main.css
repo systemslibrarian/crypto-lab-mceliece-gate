@@ -1146,21 +1146,7 @@ button.bit-btn:active {
   font-size: 0.875rem;
 }
 
-/* --- Cross Links ---------------------------------------------- */
-.cross-links {
-  padding: 1.25rem 0;
-}
-.cross-links h2 {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 0.75rem;
-}
-.badge-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
+/* --- Footer links -------------------------------------------- */
 .badge-link {
   display: inline-flex;
   align-items: center;
@@ -1330,19 +1316,36 @@ button.bit-btn:active {
 [data-theme="dark"] .bit-cell.flipped { background-color: #cc4744; } /* was #ef5350 on #ffffff = 3.49:1 → 4.61:1 */
 [data-theme="light"] .bit-cell.flipped { background-color: #cc4744; } /* was #ef5350 on #ffffff = 3.49:1 → 4.61:1 */
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* --- Further reading and Related demos (scripts/reading-sync.mjs markup, drawn by src/further-reading.ts) --- */
+#further-reading,
+.related-demos { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--bg-surface);
   color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+/* Pills take the control boundary token, like .badge-link (see the note there). */
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--primary);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--primary); text-decoration: underline; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
