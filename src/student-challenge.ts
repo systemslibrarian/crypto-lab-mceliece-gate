@@ -1,3 +1,4 @@
+import { addNativeKitNotice } from "./native-kit-notice";
 import "crypto-lab-hidden-bit/experiments/style.css";
 import {
   mountStudentWorkspace,
@@ -103,6 +104,7 @@ export function mountMcElieceChallenge(panel: HTMLElement): StudentWorkspace {
     pythonKit: { href: "mceliece-gate-python-kit.zip", label: "Download the Python kit" },
     exportFilename: "mceliece-gate-challenge.json",
     onMount: (mounted) => {
+      addNativeKitNotice(mounted);
       // The shared quick reference says that recover returns bytes. In this lab it returns a list of vectors.
       for (const item of mounted.querySelectorAll("#student-python-reference li")) {
         const text = item.textContent ?? "";
