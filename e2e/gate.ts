@@ -732,24 +732,16 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await scanAt('first paint, all four output areas absent and five controls locked');
 
-  // This page carries TWO skip links, and only the first is where a skip link
-  // is supposed to be. The shared bar's `.cl-skip-link` (→ `#app`) is the first
-  // focusable element in the document. The lab's own `.skip-link`
-  // (→ `#main-content`) sits AFTER the whole `.cl-topbar`, so it is the SIXTH
-  // tab stop — behind the brand link, Menu, GitHub and the theme toggle. It
-  // therefore bypasses nothing a reader has not already tabbed through. Both are
-  // real states a keyboard reader lands on, and both are scanned; the count is
-  // asserted rather than assumed so the day either moves, this fails loudly
-  // instead of silently scanning the wrong element.
+  // This page carries ONE skip link: the shared bar's `.cl-skip-link`
+  // (→ `#main-content`), the first focusable element in the document. The lab's
+  // own second link was removed on purpose ("Use one working skip link"), so its
+  // absence is asserted here, and skip-to-lesson.spec.ts checks where the link goes.
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur?.());
   await page.keyboard.press('Tab');
   await expect(page.locator('a.cl-skip-link')).toBeFocused();
+  await expect(page.locator('a.cl-skip-link')).toHaveAttribute('href', '#main-content');
+  await expect(page.locator('a.skip-link')).toHaveCount(0);
   await scanAt('shared skip link focused (tab stop 1)');
-  // Four, not five: the shared bar used to carry a theme toggle between the
-  // brand and the lab's own skip link, and removing it removed a tab stop.
-  for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
-  await expect(page.locator('a.skip-link')).toBeFocused();
-  await scanAt("the lab's own skip link focused (tab stop 5)");
 
   // ── Panel 1: all three branches of the S·G·P fork ───────────────────────
   await page.click('#scramble-mixed');
