@@ -159,7 +159,7 @@ The `a11y` audit passes with **0 serious/critical WCAG 2.1 AA violations** and *
 The test suite exhaustively verifies that the toy Goppa code corrects **every** error pattern of weight ≤ t at every position, cross-checked against a brute-force syndrome oracle; that the public-key scramble `G_pub = S·G·P` uses a genuinely invertible `S` and a real permutation `P` and that every scrambled row is still a codeword; plus a jsdom integration test that drives the full encapsulate → decapsulate flow and the new primer / scramble-toggle / Patterson-annotation UI. CI runs typecheck + tests before every deploy.
 
 - **49 unit tests**, 13 of them for the Challenge.
-- **9 tests for the Python kit**, which has its own separate Python version of the code and the game.
+- **16 tests for the Python kit**, which has its own separate Python version of the code and the game.
 - **40 browser tests**, 14 of them for the Challenge. The accessibility gate also scans the panel
   after a finished run and after an error.
 - **56 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes
