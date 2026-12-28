@@ -160,7 +160,7 @@ The test suite exhaustively verifies that the toy Goppa code corrects **every** 
 
 - **49 unit tests**, 13 of them for the Challenge.
 - **16 tests for the Python kit**, which has its own separate Python version of the code and the game.
-- **40 browser tests**, 14 of them for the Challenge. The accessibility gate also scans the panel
+- **44 browser tests**, 14 of them for the Challenge. The accessibility gate also scans the panel
   after a finished run and after an error.
 - **56 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes
   the production build and makes a named test fail. The measured hashes are in
