@@ -57,12 +57,21 @@ vectors is the number of tries, and this tells you the cost of the method.
 `run_game.py` prints the number of tries of every game that you win, then your success rate with a 95%
 interval. Add `--trials 20` to play more games.
 
+Your program runs in a separate Python process. The runner keeps the game state and exposes the
+oracle methods through the classroom interface. The file you select still runs with your local
+account’s permissions, including its access to files and the network. Run only your own or
+trusted Python files.
+
+Your program may use 4 seconds for each game. An error, a broken rule or more time than that ends
+the whole run. Stopped games are excluded from the win and loss counts.
+
 ## What is in the kit
 
 - `starters/`: the program for you to finish.
 - `solutions/`: one worked answer. Try it yourself first.
 - `oracle.py`: Bob's code, Alice's encryption and the rules of the game.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions. You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.

@@ -305,3 +305,17 @@ test('history dates name the construction or the submission used as their refere
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(axe.violations).toEqual([]);
 });
+
+test('the page has its own icon, so the browser does not ask for a missing one', async ({ page }) => {
+  await page.goto('.');
+  const icon = page.locator('link[rel="icon"]');
+  await expect(icon).toHaveCount(1);
+  // The icon must also load as a picture: a "#" that is not written as %23 would cut it off.
+  const width = await icon.evaluate(async (link: HTMLLinkElement) => {
+    const image = new Image();
+    image.src = link.href;
+    await image.decode();
+    return image.naturalWidth;
+  });
+  expect(width).toBeGreaterThan(0);
+});
